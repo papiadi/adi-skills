@@ -1,0 +1,12 @@
+# B419 · kitchen counter close
+
+![B419 · kitchen counter close](k-counter.webp)
+
+- **Slot:** `K_COUNTER`
+- **Higgsfield Element:** `f308876d-6ab3-4976-8196-172ba8be6121` (tag it in a prompt as `<<<f308876d-6ab3-4976-8196-172ba8be6121>>>`)
+- **Group:** locations
+
+## Used in
+- 1B-BR (the kitchen sink and counter, on the screen)
+- 3 (the kitchen counter it stands on; keep it exactly)
+- 9 (the counter behind her; keep it exactly)

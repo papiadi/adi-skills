@@ -1,0 +1,19 @@
+# B419 · E5 THIRST (cat)
+
+![B419 · E5 THIRST (cat)](thirst.webp)
+
+- **Slot:** `THIRST`
+- **Higgsfield Element:** `4e57e9f7-5cf0-4311-bfd5-5cbea3dd32f5` (tag it in a prompt as `<<<4e57e9f7-5cf0-4311-bfd5-5cbea3dd32f5>>>`)
+- **Group:** characters
+
+## Used in
+- 1A-BR-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
+- 1B-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
+- 1B-BR-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
+- 1C-BR-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
+- 3-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
+- 4 (THIRST, in his pose 2 (gripping and pulling the lever))
+- 11-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
+- 13-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
+- 16 (THIRST, in his pose 3 (pointing up at the wall))
+- 17-THIRST (THIRST; match his face, fur, colours, uniform and name card exactly; his pose comes from the scene)
