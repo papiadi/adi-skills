@@ -1,6 +1,6 @@
 # B419 · E7 KIDNEYS (cat)
 
-![B419 · E7 KIDNEYS (cat)](kidneys.webp)
+Picture: [B419 · E7 KIDNEYS (cat)](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `KIDNEYS`
 - **Higgsfield Element:** `cf9d36dd-c01f-4ff6-9aad-2f5d65ac6881` (tag it in a prompt as `<<<cf9d36dd-c01f-4ff6-9aad-2f5d65ac6881>>>`)

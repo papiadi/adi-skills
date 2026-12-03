@@ -1,6 +1,6 @@
 # AquaOne Cartoon · Three-quarter left, high
 
-![AquaOne Cartoon · Three-quarter left, high](aq-3ql.webp)
+Picture: [AquaOne Cartoon · Three-quarter left, high](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `AQ_3QL`
 - **Higgsfield Element:** `561a99a0-72db-43a1-990d-5cffd9f4b0cb` (tag it in a prompt as `<<<561a99a0-72db-43a1-990d-5cffd9f4b0cb>>>`)

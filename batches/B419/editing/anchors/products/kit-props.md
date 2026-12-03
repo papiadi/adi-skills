@@ -1,6 +1,6 @@
 # B419 · filter pack, toothbrush, old pump
 
-![B419 · filter pack, toothbrush, old pump](kit-props.webp)
+Picture: [B419 · filter pack, toothbrush, old pump](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `KIT_PROPS`
 - **Higgsfield Element:** `05fce089-7865-466a-af4f-891b1968ff91` (tag it in a prompt as `<<<05fce089-7865-466a-af4f-891b1968ff91>>>`)

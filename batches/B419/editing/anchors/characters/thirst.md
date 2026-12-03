@@ -1,6 +1,6 @@
 # B419 · E5 THIRST (cat)
 
-![B419 · E5 THIRST (cat)](thirst.webp)
+Picture: [B419 · E5 THIRST (cat)](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `THIRST`
 - **Higgsfield Element:** `4e57e9f7-5cf0-4311-bfd5-5cbea3dd32f5` (tag it in a prompt as `<<<4e57e9f7-5cf0-4311-bfd5-5cbea3dd32f5>>>`)

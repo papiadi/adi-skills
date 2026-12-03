@@ -1,6 +1,6 @@
 # B419 · control room wide
 
-![B419 · control room wide](cr-wide.webp)
+Picture: [B419 · control room wide](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `CR_WIDE`
 - **Higgsfield Element:** `40a41a1c-bd8b-4649-b1da-b59193c98cf9` (tag it in a prompt as `<<<40a41a1c-bd8b-4649-b1da-b59193c98cf9>>>`)

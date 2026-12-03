@@ -1,6 +1,6 @@
 # B419 · E4 NOSE (cat)
 
-![B419 · E4 NOSE (cat)](nose.webp)
+Picture: [B419 · E4 NOSE (cat)](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `NOSE`
 - **Higgsfield Element:** `04e3aedc-347d-4a93-a511-4c74c3305acb` (tag it in a prompt as `<<<04e3aedc-347d-4a93-a511-4c74c3305acb>>>`)

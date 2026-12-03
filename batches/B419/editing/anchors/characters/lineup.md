@@ -1,6 +1,6 @@
 # B419 · E1 four workers lineup (cats)
 
-![B419 · E1 four workers lineup (cats)](lineup.webp)
+Picture: [B419 · E1 four workers lineup (cats)](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `LINEUP`
 - **Higgsfield Element:** `8b8f43a9-e755-4223-8aba-65736a62227b` (tag it in a prompt as `<<<8b8f43a9-e755-4223-8aba-65736a62227b>>>`)

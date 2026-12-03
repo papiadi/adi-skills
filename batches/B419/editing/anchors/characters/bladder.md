@@ -1,6 +1,6 @@
 # B419 · E6 BLADDER (cat)
 
-![B419 · E6 BLADDER (cat)](bladder.webp)
+Picture: [B419 · E6 BLADDER (cat)](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `BLADDER`
 - **Higgsfield Element:** `5f8c098b-855b-43bb-8a0b-1fdeafa63d9c` (tag it in a prompt as `<<<5f8c098b-855b-43bb-8a0b-1fdeafa63d9c>>>`)

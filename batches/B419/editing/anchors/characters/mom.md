@@ -1,6 +1,6 @@
 # B419 · Mom
 
-![B419 · Mom](mom.webp)
+Picture: [B419 · Mom](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c) (references sheet in Frame.io)
 
 - **Slot:** `MOM`
 - **Higgsfield Element:** `08d3e67d-801f-4205-8f7e-6a28c5fc4e2f` (tag it in a prompt as `<<<08d3e67d-801f-4205-8f7e-6a28c5fc4e2f>>>`)
