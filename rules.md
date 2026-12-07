@@ -9,6 +9,6 @@ Claude reads this file before every batch. Each batch keeps its own `editing/mis
 | # | Mistake | Applies to | Seen in | Times | What it cost | The rule |
 |---|---|---|---|---|---|---|
 | 1 | Black glowing background on a close-up | Flat 2D looks | B419 and earlier | 3 | Re-makes | Always name the background ("plain flat magenta, never black, no glow") |
-| 2 | Graphics (arrows, loop symbols) drawn by the model | All | B410, B411, B419 | 3 | Re-makes, and wrong arrow counts | Graphics are added in the edit; generate the shot without them |
+| 2 | Graphics (arrows, loop symbols) drawn by the model | All | B410, B411, B419, B422 | 4 | Re-makes, and wrong arrow counts | Graphics are added in the edit; generate the shot without them |
 | 3 | A product drawn from a description instead of its picture | All | B411, B419 | 2 | 3 failed tries on one B411 frame | Every product is tagged as its Element, even on a screen; never described in words |
 | 4 | Script lines with no shot (bridges, reactions, "so drink") | All | B419, B422 | 2 | A late extra round | Before the frame round, every script line is mapped to a frame, a reused frame or a talking clip |
