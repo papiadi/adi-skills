@@ -6,13 +6,13 @@
 
 | | |
 |---|---|
-| **Status** | 👀 review on the [ClickUp card](https://app.clickup.com/t/14ykpqu2hyv) · day-14 verdict: not yet (see `verdict.md`) |
+| **Status** | 👀 review on the [ClickUp card](https://app.clickup.com/t/14ykpqu2hyv) · day-14 verdict: not yet (see `5_verdict.md`) |
 | **Ad names** | not on the card yet (B419's card is on the old board); hooks are H1A, H1B, H1C until Leonard's names exist |
 | **Delivered** | 3 hooks on 1 body · 19 blocks · 64 shots ([shot sheet](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/e71b9756-4770-4293-8fa0-4bf0311592b9)) |
 | **References** | 23 Elements: 7 characters, 10 location angles, 6 products ([references sheet](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c)) |
-| **Cost** | about 1,781 credits ≈ **$116** (+ voice changes) · `log.csv` |
+| **Cost** | about 1,781 credits ≈ **$116** (+ voice changes) · `4_log.csv` |
 | **Re-makes** | **1.4 per frame** vs 2.4 on B410 (about 40% fewer) · 15 of 38 frames right first time · 23 of 24 talking clips first time |
-| **Mistakes** | 21 logged in `mistakes.md` · 4 repeat across batches, now in [`rules.md`](../../../rules.md) |
+| **Mistakes** | 21 logged in `3_mistakes.md` · 4 repeat across batches, now in [`rules.md`](../../../rules.md) |
 | **Brief** | [Miro board](https://miro.com/app/board/uXjVEJPhwck=/) · script word for word in `../strategy/brief.md` |
 
 ## How it was made
@@ -48,11 +48,11 @@ flowchart LR
 
 | File | For | What's in it |
 |---|---|---|
-| `guideline.md` | the editor | how it was made, the principles to keep, every shot in order |
+| `2_guideline.md` | the editor | how it was made, the principles to keep, every shot in order |
 | `prompts/` | Claude | every prompt sent, and one skeleton per frame |
 | `anchors/` | Claude | each reference as a card with its Element id |
-| `mistakes.md` | Claude | what went wrong, what it cost, the rule it left |
-| `log.csv` | Claude and ops | credits and $ per round |
-| `verdict.md` | everyone | Leonard's day-14 verdict and the editing-side note |
+| `3_mistakes.md` | Claude | what went wrong, what it cost, the rule it left |
+| `4_log.csv` | Claude and ops | credits and $ per round |
+| `5_verdict.md` | everyone | Leonard's day-14 verdict and the editing-side note |
 
 Images live in Frame.io ([B419 folder](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/bf3878fa-b09a-40bc-abdd-e92821e40f6e)), not in the repo.

@@ -6,14 +6,14 @@
 
 | | |
 |---|---|
-| **Status** | launched in the ad account (Adi, 2026-12-07) · day-14 verdict: not yet (see `verdict.md`) |
+| **Status** | launched in the ad account (Adi, 2026-12-07) · day-14 verdict: not yet (see `5_verdict.md`) |
 | **Ad names** | not recorded here yet; hooks are H1, H2, H3 until the ad names are added |
 | **Delivered** | 3 hooks on 1 body (blocks 2 to 13) · 41 approved b-roll clips in `broll-in-order` and 2 owner a-rolls plus the closing-line POV in `aroll`, on Adi's SSD (`1. ASSETS/30. B422 · Where-The-Slime-Actually-Goes`) |
 | **References** | 3 product groups (Catit: 6 shared interior Elements; Mogobaba: 3 Elements; AquaOne: the 5 original renders) · owner Element `b422-owner` · the stage, the kitchen and the cat as approved jobs · slime look D (see `anchors/`) |
-| **Cost** | about **3,238 credits ≈ $211**, plus about 1,615 ElevenLabs credits for the transcription and the owner voice · `log.csv` |
+| **Cost** | about **3,238 credits ≈ $211**, plus about 1,615 ElevenLabs credits for the transcription and the owner voice · `4_log.csv` |
 | **Jobs** | 408 jobs in this session (226 stills, 182 clips) plus about 60 in the reference round · 51 stills and 34 clips approved on the board |
 | **Re-makes** | about 4.4 clip jobs per approved clip (182 for about 41 delivered), against 1.4 re-makes per frame on B419. The clips, not the stills, drove the cost |
-| **Mistakes** | 17 logged in `mistakes.md` · 2 already shared rules (graphics in the edit; every line mapped to a shot) · 5 proposed as new shared rules |
+| **Mistakes** | 17 logged in `3_mistakes.md` · 2 already shared rules (graphics in the edit; every line mapped to a shot) · 5 proposed as new shared rules |
 | **Brief** | [Miro board](https://miro.com/app/board/uXjVEJPhwZs=/) · script word for word in `../strategy/brief.md` |
 
 ## How it was made
@@ -50,12 +50,12 @@ flowchart LR
 
 | File | For | What's in it |
 |---|---|---|
-| `guideline.md` | the editor | how it was made, the principles to keep, every shot in order |
+| `2_guideline.md` | the editor | how it was made, the principles to keep, every shot in order |
 | `video_rules.md` | Claude and the editor | every rule each clip was checked against, gathered from Adi's notes |
 | `prompts/all_prompts.md` | Claude | every prompt sent, by round, with the approved versions marked |
 | `anchors/` | Claude | each reference as a card with its Element id or job id |
-| `mistakes.md` | Claude | what went wrong, what it cost, the rule it left |
-| `log.csv` | Claude and ops | credits and $ per round |
-| `verdict.md` | everyone | the day-14 verdict and the editing-side note |
+| `3_mistakes.md` | Claude | what went wrong, what it cost, the rule it left |
+| `4_log.csv` | Claude and ops | credits and $ per round |
+| `5_verdict.md` | everyone | the day-14 verdict and the editing-side note |
 
 Images live on Adi's SSD and in the batch folder `asset-generation/batches/B422/` (`img/` in each round folder), not in the repo. They are not in Frame.io yet.

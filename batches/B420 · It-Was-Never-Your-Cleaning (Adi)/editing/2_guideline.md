@@ -16,7 +16,7 @@ B420 is the first rough handmade clay batch: a calm narrator, a clay mom and her
 9. **Delivery.** Approved clips go into `broll` named `<code> <description> (B420).mp4`, with `, omni` added when both models of a clip were approved. The voiceover goes into `vo`. Captions are made with `/caption` on the final cut, then the three hooks are exported.
 
 ## Principles you have to keep in mind yourself
-The AI checks most mistakes for you (see `mistakes.md`). These are the ones only the editor can catch:
+The AI checks most mistakes for you (see `3_mistakes.md`). These are the ones only the editor can catch:
 - **Compare the first stills with the reference ad.** If the look reads as a CG cartoon instead of the reference's material, say so after the pilot, before the full round.
 - **Check that every action makes sense.** A part someone is holding or cleaning can't also be in a running product on the counter.
 - **Check product size and shape on the still,** not on the video. H2's oversized tank was approved as a still and cost two clips.

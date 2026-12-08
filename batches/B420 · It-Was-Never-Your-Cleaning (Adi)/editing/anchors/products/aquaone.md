@@ -14,7 +14,7 @@ Pictures: the approved takes are on the B420 review board (https://claude.ai/art
 From the brand file (`asset-generation/prompter/brands/purestream.md`, the owner's guide): two sealed clear tanks, 2.6 L clean and 1.35 L used. The clean tank is the deep one at the back, with the pump on its floor under water; the used tank is the narrow one at the front, filled lower and murky grey-brown. The front face is plain, with no divider line; the divider shows only from the side and three-quarters. Every 6, 9 or 12 hours the tray drains into the used tank and refills from the clean tank; between refreshes the tray holds still water and the spout is dry. There is no filter and no sponge. Never write "left" and "right" chambers in a prompt.
 
 ## Why it took ten versions
-Round 2 described the tanks as a larger left and a smaller right chamber split by a partition wall, the way B422 did, and the model drew the wall as a line on the front face and the pump in a small open corner box that read as a hole. Versions 3 to 9 were each built on the one before, and the shape drifted. v10 went back to v1 and made one clean edit (`mistakes.md` 2 and 3).
+Round 2 described the tanks as a larger left and a smaller right chamber split by a partition wall, the way B422 did, and the model drew the wall as a line on the front face and the pump in a small open corner box that read as a hole. Versions 3 to 9 were each built on the one before, and the shape drifted. v10 went back to v1 and made one clean edit (`3_mistakes.md` 2 and 3).
 
 ## Used in
 B11 to B18, the B14 drain-then-refill clip, and the hallway and B14 close-up stills.

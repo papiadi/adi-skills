@@ -12,7 +12,7 @@ B419 is the first batch made start to finish with the reference-round method. Us
 5. **Delivery.** Clips go into `broll-in-order`, named by block and order, ready to drop into the edit.
 
 ## Principles you have to keep in mind yourself
-The AI checks most mistakes for you (see `mistakes.md`). These are the ones only the editor can catch:
+The AI checks most mistakes for you (see `3_mistakes.md`). These are the ones only the editor can catch:
 - **Read the script for its beats.** "So drink" or "the whole room cheers" each needs a shot. If the board is missing one, say so in your notes.
 - **Problem half sad, product half happy.** Flag any smile in the problem half.
 - **One voice per character.** When a clip has the voice you like, name it: "THIRST: B4". Claude then clones that voice onto all the others.
@@ -94,7 +94,7 @@ All 64 frames, with their codes, are on one sheet in Frame.io: [B419 shot sheet]
 - `prompts/scenes/`: one skeleton per frame: the script line, what it shows, the slots it fills from `anchors/`, the scene and the camera.
 - `prompts/all_prompts.md`: every prompt sent, by round.
 - `anchors/`: every Element (characters, locations, products and the look), each a card with its Element id; the pictures are on the [references sheet](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c).
-- `mistakes.md`: what went wrong and the rule that now prevents it.
-- `log.csv`: every round with its jobs, credits and $ cost at $0.065 per credit (about 1,780 credits, about $116, plus voice changes). B419 predates per-job logging, so its log is per round.
-- `verdict.md`: Leonard's day-14 verdict, copied from the card, with the editing-side note.
+- `3_mistakes.md`: what went wrong and the rule that now prevents it.
+- `4_log.csv`: every round with its jobs, credits and $ cost at $0.065 per credit (about 1,780 credits, about $116, plus voice changes). B419 predates per-job logging, so its log is per round.
+- `5_verdict.md`: Leonard's day-14 verdict, copied from the card, with the editing-side note.
 - Images live in Frame.io, not here: [shot sheet](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/e71b9756-4770-4293-8fa0-4bf0311592b9) · [references sheet](https://next.frame.io/project/d5cd7ce5-649d-4632-843d-12ce4112e003/view/36527601-d10b-4468-a94e-bc4e97c3ba0c).

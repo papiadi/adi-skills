@@ -6,14 +6,14 @@
 
 | | |
 |---|---|
-| **Status** | finished, not yet approved (this record was made early, on 2026-12-08, to test `/batch-dna`; re-run the save when B420 is approved): the cut is done: the three hook exports were rendered on 2026-12-08 (`2. RENDERS/31. B420 · It-Was-Never-Your-Cleaning/export`, HOOK 1 to 3) from the captioned cut `sub/B420-4 captions.mp4` · not launched yet as far as this record knows · day-14 verdict: not yet (see `verdict.md`) |
+| **Status** | finished, not yet approved (this record was made early, on 2026-12-08, to test `/batch-dna`; re-run the save when B420 is approved): the cut is done: the three hook exports were rendered on 2026-12-08 (`2. RENDERS/31. B420 · It-Was-Never-Your-Cleaning/export`, HOOK 1 to 3) from the captioned cut `sub/B420-4 captions.mp4` · not launched yet as far as this record knows · day-14 verdict: not yet (see `5_verdict.md`) |
 | **Ad names** | not recorded here yet; the exports are named HOOK 1, HOOK 2 and HOOK 3 until the ad names are added |
 | **Delivered** | 3 hooks on 1 body (blocks 2 to 18) · 34 approved shots as 37 clip files in `broll` on Adi's SSD (`4. PURESTREAM Oct-Nov/1. ASSETS/31. B420 · It-Was-Never-Your-Cleaning`), including two Omni alternates (B2B, H3A) and both versions of the H2 extra · the Jennifer voiceover (2 takes, originals and rough cuts) in `vo` |
 | **References** | 7 clay Elements (the mom, the cat, the clay Mogobaba, the see-through Mogobaba, the slime look and its clay version, the clay AquaOne) and 13 approved room angles as jobs (see `anchors/`) |
-| **Cost** | about **2,737 credits ≈ $178** on Higgsfield, plus about 4,416 ElevenLabs credits for the voiceover (2 takes of the hooks and body) · `log.csv` |
+| **Cost** | about **2,737 credits ≈ $178** on Higgsfield, plus about 4,416 ElevenLabs credits for the voiceover (2 takes of the hooks and body) · `4_log.csv` |
 | **Jobs** | 309 charged jobs (228 stills, 81 clips) and 2 failed submissions with no charge. 26 of the 81 clips were Omni versions of round 1, made because Adi asked for every card on both Omni and FLUX; FLUX won 23 of the 26 cards |
 | **Re-makes** | 99 still re-makes and 20 clip re-makes, about **956 credits ≈ $62** (35% of the spend). Eight of the 20 clip re-makes, about 429 credits, were on one shot, B14. About 2.2 clip jobs per delivered clip, against 4.4 on B422 |
-| **Mistakes** | 17 logged in `mistakes.md` · 3 already shared rules (graphics in the edit; a product from words; every line mapped to a shot) · 9 proposed as new shared rules, waiting for Adi's yes or no |
+| **Mistakes** | 17 logged in `3_mistakes.md` · 3 already shared rules (graphics in the edit; a product from words; every line mapped to a shot) · 9 proposed as new shared rules, waiting for Adi's yes or no |
 | **Brief** | [Miro board](https://miro.com/app/board/uXjVEJIamVA=/) · script word for word in `../strategy/brief.md` |
 
 ## How it was made
@@ -54,11 +54,11 @@ Each hook has a bridge line ("Because the filter was never the problem.", "You'v
 
 | File | For | What's in it |
 |---|---|---|
-| `guideline.md` | the editor | how it was made, the principles to keep, every shot in order |
+| `2_guideline.md` | the editor | how it was made, the principles to keep, every shot in order |
 | `prompts/all_prompts.md` | Claude | every prompt sent, by round, with the approved versions marked |
 | `anchors/` | Claude | each reference as a card with its Element id or job id |
-| `mistakes.md` | Claude | what went wrong, what it cost, the rule it left |
-| `log.csv` | Claude and ops | credits and $ per job, with a TOTAL row |
-| `verdict.md` | everyone | the day-14 verdict and the editing-side note |
+| `3_mistakes.md` | Claude | what went wrong, what it cost, the rule it left |
+| `4_log.csv` | Claude and ops | credits and $ per job, with a TOTAL row |
+| `5_verdict.md` | everyone | the day-14 verdict and the editing-side note |
 
 Images are not in the repo. A Frame.io folder for B420 exists under PureStream › 1.1. Ads Review (folder id `97b5af23`), but the batch's images and clips have not been copied there, and there is no B420 folder under Ads Review › 5. batch-dna yet. They live on Adi's SSD (`1. ASSETS/31. B420 · It-Was-Never-Your-Cleaning/broll`, `vo` and `mats`, and the renders in `2. RENDERS/31. B420 · It-Was-Never-Your-Cleaning`), in the batch folder `asset-generation/batches/B420/` in Adi's workspace (`r1` to `r11`, `f1` to `f7`, `v1`), and on the B420 review board (https://claude.ai/artifact/7bPC3eRKDjfhKJw7sqtSaq).

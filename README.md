@@ -10,15 +10,15 @@ This repo is a test of how every finished ad batch gets stored, so the next batc
 batches/<batch> · <name from the brief> (<editor>)/   e.g. B420 · It-Was-Never-Your-Cleaning (Adi)
   strategy/brief.md        the script and brief, word for word
   editing/
-    guideline.md           for the editor: how it was made, the principles to keep, every shot in order
-    prompts/scenes/        for Claude: one skeleton per frame (action, camera, slots that point at anchors)
-    prompts/all_prompts.md for Claude: every prompt sent, by round
-    anchors/               for Claude: look, characters, locations, products (a card each, with the Higgsfield Element id)
-    mistakes.md            for Claude: read before every batch; each prompt is checked against it
-    log.csv                for Claude and ops: one row per job or round: credits and $ cost
-    video_rules.md         (B422) every rule each clip was checked against
-    verdict.md             Leonard's day-14 verdict and the editing-side note
-    overview.md            one page on the whole batch
+    anchors/                for Claude: look, characters, locations, products (a card each, with the Higgsfield Element id)
+    prompts/scenes/         for Claude: one skeleton per frame (action, camera, slots that point at anchors)
+    prompts/all_prompts.md  for Claude: every prompt sent, by round
+    1_overview.md           start here: one page on the whole batch
+    2_guideline.md          for the editor: how it was made, the principles to keep, every shot in order
+    3_mistakes.md           for Claude: read before every batch; each prompt is checked against it
+    4_log.csv               for Claude and ops: one row per job or round: credits and $ cost
+    5_verdict.md            the day-14 verdict and the editing-side note
+    video_rules.md          (B422) every rule each clip was checked against
 rules.md                   the shared rules: mistakes that repeat across batches; Claude reads it before every batch
 ```
 

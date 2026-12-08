@@ -13,7 +13,7 @@ B422 is the first photoreal 3D cutaway batch: a competitor fountain cut open on 
 6. **Delivery.** Approved clips go into `broll-in-order` and `broll/New Clips`, named `<block>.<n>. <what> - <a few words of the line> (B422).mp4`. New takes go into `broll` until approved.
 
 ## Principles you have to keep in mind yourself
-The AI checks most mistakes for you (see `mistakes.md` and `video_rules.md`). These are the ones only the editor can catch:
+The AI checks most mistakes for you (see `3_mistakes.md` and `video_rules.md`). These are the ones only the editor can catch:
 - **Pick a look for anything abstract before the clips.** Slime, smoke, bacteria: ask for reference stills from real photos, and pick one.
 - **Watch for parts that grow.** A pipe, a stem or a whole fountain that gets taller during a clip means the start and end stills disagree. Ask for a cut or a different shot, not another re-run.
 - **Notes change only what they name.** Say what to keep if a clip is mostly right.

@@ -2,9 +2,9 @@
 
 > **How it works:** Everything that slowed delivery, added re-makes or cost extra credits, with the rule that now stops it. Claude reads this before a similar batch, and a mistake that repeats moves up to the shared `rules.md`.
 
-This file is mainly for Claude. Before every batch, the skill reads it and checks each prompt against these rules before anything is generated, so no mistake is made twice. Editors read it to stay aware; the few rules an editor has to act on themselves are repeated in `guideline.md`.
+This file is mainly for Claude. Before every batch, the skill reads it and checks each prompt against these rules before anything is generated, so no mistake is made twice. Editors read it to stay aware; the few rules an editor has to act on themselves are repeated in `2_guideline.md`.
 
-Each entry gives what went wrong, what it cost, and the rule that now prevents it. Credits are priced at the batch's rates: GPT Image 2.6 at 0.75 a still, Omni Flash 1.2 at 2.25 a second, and FLUX 3 Video at 6 a second (30 credits for its 5 s minimum). One credit is about $0.065. The costs come from `log.csv`, whose `reason` column says for every job whether it was a first try or a re-make and why. A mistake counts here only if it slowed delivery, added revisions or regenerations, or cost extra credits.
+Each entry gives what went wrong, what it cost, and the rule that now prevents it. Credits are priced at the batch's rates: GPT Image 2.6 at 0.75 a still, Omni Flash 1.2 at 2.25 a second, and FLUX 3 Video at 6 a second (30 credits for its 5 s minimum). One credit is about $0.065. The costs come from `4_log.csv`, whose `reason` column says for every job whether it was a first try or a re-make and why. A mistake counts here only if it slowed delivery, added revisions or regenerations, or cost extra credits.
 
 Two costs are not mistakes and are left out of the list. Adi asked for every round-1 card on both Omni and FLUX (26 Omni clips, 375.75 credits, 3 of them used), and he asked for the B14 mom composite and then chose the clip without her (61.5 credits).
 

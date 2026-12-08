@@ -4,7 +4,7 @@ Claude reads this file before every batch. Each batch keeps its own `editing/mis
 
 **What counts as a mistake:** only something that slowed down getting the ads delivered, added revisions or regenerations, or cost more credits than it should have. Each rule says which of the three it was and how much.
 
-**How a rule gets in:** at export, `/batch-dna` compares the batch's `mistakes.md` with this file. If a mistake is already here, its count goes up. If it's new and could happen in another batch, it waits for the lead editor's yes or no. Each rule says when it applies (format, look, model or product), so Claude only uses the rules that match the batch in front of it.
+**How a rule gets in:** at export, `/batch-dna` compares the batch's `3_mistakes.md` with this file. If a mistake is already here, its count goes up. If it's new and could happen in another batch, it waits for the lead editor's yes or no. Each rule says when it applies (format, look, model or product), so Claude only uses the rules that match the batch in front of it.
 
 | # | Mistake | Applies to | Seen in | Times | What it cost | The rule |
 |---|---|---|---|---|---|---|

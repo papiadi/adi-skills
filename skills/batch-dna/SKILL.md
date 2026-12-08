@@ -25,7 +25,7 @@ Before every read, `git checkout main && git pull --ff-only` in `dna_folder`. A 
 Run this before writing any prompt for a new batch, whether it is asked for or not, when a new batch brief arrives.
 
 1. Read `<dna_folder>/rules.md` and keep only the rules whose "Applies to" matches this batch (its format, look, model or product).
-2. Read `mistakes.md` of the past batches with the same format or look (look at each record's `overview.md` to find them). B422 also has `video_rules.md`, the rules every 3D product clip was checked against.
+2. Read `3_mistakes.md` of the past batches with the same format or look (look at each record's `1_overview.md` to find them). B422 also has `video_rules.md`, the rules every 3D product clip was checked against.
 3. Tell the editor in a few sentences which rules apply and how the prompts will follow them, then follow them in every prompt.
 
 ## /batch-dna save <batch> (when a batch is finished)
@@ -43,11 +43,11 @@ Gather from the batch folder (the /batch-gen board state, `prompts.md`, the cred
 
 Every `.md` file starts with its heading and then one short line, `> **How it works:** …`, saying in plain words what the file is and how it's used. Copy the wording from the same file in an existing record (for example the verdict's: "How the ads did. Fourteen days after the first spend, the strategist's verdict (one of six labels), the spend, the ROAS and the learning are copied here from the ClickUp card. Until then it says "Not yet". The editing side (credits, re-makes) is filled in when the batch is saved.").
 
-Images are never copied into the record. They go in Frame.io (Ads Review › 5. batch-dna › one folder per batch), and the record links them. Where they aren't in Frame.io yet, link where they already live (the batch folder on disk or Drive) and say so in `overview.md`.
+Images are never copied into the record. They go in Frame.io (Ads Review › 5. batch-dna › one folder per batch), and the record links them. Where they aren't in Frame.io yet, link where they already live (the batch folder on disk or Drive) and say so in `1_overview.md`.
 
 Then update the shared rules:
 
-1. Compare this batch's `mistakes.md` with `rules.md`.
+1. Compare this batch's `3_mistakes.md` with `rules.md`.
 2. If a mistake is already a rule, add this batch to "Seen in" and raise "Times".
 3. If a mistake is new and could happen in another batch, list it for the editor with a one-sentence reason, and add it only when they say yes.
 4. **Wrap up as a pull request.** From an up-to-date `main`, make a branch `wrap-up/<batch>`, commit only the batch's folder and `rules.md`, push the branch, and open a PR with `gh pr create --base main --title "<batch> wrap-up: record, mistakes, rule changes"`. The PR body lists the batch's mistakes (one line each, with what they cost), every proposed change to `rules.md` (a count raised, or a new rule with its one-sentence reason), and the totals. Adi reviews and merges it; nothing reaches `main` without that. If the push or the PR is refused (no access yet), keep the branch and commit, and tell the editor to ask Adi for access.
@@ -55,4 +55,4 @@ Then update the shared rules:
 
 ## Beta limits
 
-The record is written by Claude from the batch files and the chat, so check `mistakes.md` and `overview.md` before you trust them. The full version (reading the finished ad itself, scene skeletons, the shared team repo) comes later.
+The record is written by Claude from the batch files and the chat, so check `3_mistakes.md` and `1_overview.md` before you trust them. The full version (reading the finished ad itself, scene skeletons, the shared team repo) comes later.
