@@ -31,3 +31,7 @@ Images (frames and reference pictures) live in Frame.io (Ads Review › 5. batch
 
 ## Status
 This is a beta. `/batch-dna` (beta) writes a batch's folder from its batch files and the chat. B419's folder was assembled by hand; B422's was written by the skill. The full version (reading the finished ad itself, scene skeletons) comes later.
+
+## The skills
+
+`skills/` holds the latest version of every skill Adi uses (/batch-gen, /prompter, /srt, /fountain-parts, /caption, /batch-dna). It is updated at the end of each day or batch. To install or update: tell Claude Code "Install the skills from https://github.com/papiadi/batch-dna-test, following skills/INSTALL.md".
