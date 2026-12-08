@@ -7,11 +7,11 @@ description: (Beta) Save every finished ad batch as a record on this computer (b
 
 Every finished batch leaves a record. Before the next batch, Claude reads the shared rules and the past mistakes that fit it, so each batch starts from what worked and from what went wrong. Every record is saved to the team's private GitHub repo, so every editor reads the same past batches and the same shared rules.
 
-The team repo's `batches/B419/` (made by hand) and `batches/B422/` (made by this skill) are full records of real batches. Copy their layout and their level of detail. The repo's `rules.md` holds the team's shared rules; `rules_seed.md` here is only a fallback copy.
+The team repo's `batches/B419 · Mission-Control-Inside-Your-Cat (Adi)/` (made by hand) and `batches/B422 · Where-The-Slime-Actually-Goes (Adi)/` (made by this skill) are full records of real batches. Copy their layout and their level of detail. The repo's `rules.md` holds the team's shared rules; `rules_seed.md` here is only a fallback copy.
 
 ## Where the records live
 
-All records live in one private team repo on GitHub: **https://github.com/papiadi12/batch-dna-beta**. It already holds B419 (a 2D cartoon dialogue ad) and B422 (a photoreal 3D cutaway demo). Read them as the examples to copy: `batches/B419/` and `batches/B422/`. `example/B419/` in this folder is an offline copy of B419.
+All records live in one private team repo on GitHub: **https://github.com/papiadi12/batch-dna-beta**. It already holds B419 (a 2D cartoon dialogue ad) and B422 (a photoreal 3D cutaway demo). Read them as the examples to copy. `example/B419/` in this folder is an offline copy of B419.
 
 Read `settings.json` in this skill folder (`{"repo": "https://github.com/papiadi12/batch-dna-beta", "dna_folder": "...", "editor": "..."}`). If it is missing, or `dna_folder` has no clone of the repo:
 1. Ask once for the editor's name.
@@ -30,7 +30,7 @@ Run this before writing any prompt for a new batch, whether it is asked for or n
 
 ## /batch-dna save <batch> (when a batch is finished)
 
-Gather from the batch folder (the /batch-gen board state, `prompts.md`, the credit log, the Element ids) and from this chat. Write `<dna_folder>/batches/<batch>/` with the same layout as `batches/B419/` and `batches/B422/`:
+Gather from the batch folder (the /batch-gen board state, `prompts.md`, the credit log, the Element ids) and from this chat. Write `<dna_folder>/batches/<batch> · <Name-From-The-Brief> (<editor>)/` (the batch code and name exactly as the brief names them, then the editor from `settings.json` in brackets, for example `B420 · It-Was-Never-Your-Cleaning (Adi)`), with the same layout as the B419 and B422 records:
 
 - `strategy/brief.md`: the script and brief, word for word.
 - `editing/overview.md`: one page on the batch, in the B419 and B422 format: a table with **Status** (the review card, or launched), **Ad names**, **Delivered**, **References**, **Cost** (credits and dollars), **Re-makes**, **Mistakes** and **Brief**; a flowchart of how it was made; the hooks; the four costliest mistakes; the files.
@@ -48,7 +48,7 @@ Then update the shared rules:
 1. Compare this batch's `mistakes.md` with `rules.md`.
 2. If a mistake is already a rule, add this batch to "Seen in" and raise "Times".
 3. If a mistake is new and could happen in another batch, list it for the editor with a one-sentence reason, and add it only when they say yes.
-4. **Wrap up as a pull request.** From an up-to-date `main`, make a branch `wrap-up/<batch>`, commit only `batches/<batch>/` and `rules.md`, push the branch, and open a PR with `gh pr create --base main --title "<batch> wrap-up: record, mistakes, rule changes"`. The PR body lists the batch's mistakes (one line each, with what they cost), every proposed change to `rules.md` (a count raised, or a new rule with its one-sentence reason), and the totals. Adi reviews and merges it; nothing reaches `main` without that. If the push or the PR is refused (no access yet), keep the branch and commit, and tell the editor to ask Adi for access.
+4. **Wrap up as a pull request.** From an up-to-date `main`, make a branch `wrap-up/<batch>`, commit only the batch's folder and `rules.md`, push the branch, and open a PR with `gh pr create --base main --title "<batch> wrap-up: record, mistakes, rule changes"`. The PR body lists the batch's mistakes (one line each, with what they cost), every proposed change to `rules.md` (a count raised, or a new rule with its one-sentence reason), and the totals. Adi reviews and merges it; nothing reaches `main` without that. If the push or the PR is refused (no access yet), keep the branch and commit, and tell the editor to ask Adi for access.
 5. Report the PR link, the totals, and which rules it proposes to change.
 
 ## Beta limits

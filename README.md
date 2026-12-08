@@ -5,7 +5,7 @@ This repo is a test of how every finished ad batch gets stored, so the next batc
 ## Layout
 
 ```
-batches/<batch>/
+batches/<batch> · <name from the brief> (<editor>)/   e.g. B420 · It-Was-Never-Your-Cleaning (Adi)
   strategy/brief.md        the script and brief, word for word
   editing/
     guideline.md           for the editor: how it was made, the principles to keep, every shot in order
@@ -23,7 +23,7 @@ rules.md                   the shared rules: mistakes that repeat across batches
 Images (frames and reference pictures) live in Frame.io (Ads Review › 5. batch-dna › one folder per batch), linked from each batch's files.
 
 ## Using it
-- **Start here:** `batches/<batch>/editing/overview.md`, one page on each batch (`B419`, `B422`).
+- **Start here:** `batches/<batch>/editing/overview.md`, one page on each batch (B419, B420, B422).
 - **Editors:** `batches/<batch>/editing/guideline.md`.
 - **With Claude:** the `/batch-dna` skill reads `rules.md` and the past batches that match before every new batch, and saves each finished batch here. On first use it clones this repo to `~/batch-dna`; it pulls before reading and pushes after saving.
 
