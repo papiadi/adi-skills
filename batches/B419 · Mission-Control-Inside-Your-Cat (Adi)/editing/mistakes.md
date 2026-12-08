@@ -1,5 +1,7 @@
 # B419 · Mistakes and the rules they left
 
+> **How it works:** Everything that slowed delivery, added re-makes or cost extra credits, with the rule that now stops it. Claude reads this before a similar batch, and a mistake that repeats moves up to the shared `rules.md`.
+
 This file is mainly for Claude. Before every batch, the skill reads it and checks each prompt against these rules before anything is generated, so no mistake is made twice. Editors read it to stay aware; the few rules an editor has to act on themselves are repeated in `guideline.md`.
 
 Each entry gives what went wrong, what it cost, and the rule that now prevents it. "Cost" is the extra generations it took.

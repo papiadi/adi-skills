@@ -1,5 +1,7 @@
 # B420 · It-Was-Never-Your-Cleaning
 
+> **How it works:** The script and brief, copied word for word, so the record always shows what was asked for.
+
 Copied word for word from the Miro brief: https://miro.com/app/board/uXjVEJIamVA=/ (read 2026-12-07). The batch name is Claude's placeholder; the board gives no name.
 
 ## Ad brief

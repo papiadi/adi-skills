@@ -1,5 +1,7 @@
 # B422 · every prompt sent, by round
 
+> **How it works:** Every prompt sent, round by round, with the approved version of each shot marked. Copy a prompt that worked from here.
+
 Rebuilt from the session's job history (2026-12-03 to 2026-12-05). Each line is one job: the first 8 characters of its Higgsfield job id, the model, the mode, the length, the reference media it was given, and the prompt word for word. **✅ approved** marks the version Adi approved, read from the review board (92 approved cards) and the SSD. Rejected and failed takes are kept, because the mistakes are part of the record.
 
 The reference round (2026-12-02) came first, in an earlier session. Its prompts are in `ref_prompts.py` in the batch folder and are listed at the end of this file.

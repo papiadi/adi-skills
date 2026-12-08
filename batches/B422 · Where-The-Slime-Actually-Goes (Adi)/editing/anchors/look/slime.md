@@ -1,5 +1,7 @@
 # B422 · Slime look D (the slime reference)
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 - **Slot:** `SLIME`
 - **Higgsfield media (not an Element):** take 1 `5e14bf95-e2be-4526-85da-b698a3176429`, and its close-up, a crop of the same take upscaled with no redraw, `6556ff91-ca64-4758-a474-5878cb4d47b2`. Attach both as references on every still or clip with pink slime in the water.
 - **Strength reference:** the B3b start still v2, take 1 (`e4cffec3-2194-42c4-a9e4-2f92cb72c35e`). Adi said "I like this the most". Every clip with slime matches its strength.

@@ -1,5 +1,7 @@
 # 1A-BR · Hook bridge
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Thirst: "How? Mom just changed the filter."
 
 **What it shows:** Same wide from behind; on the screen (the cat's eyes) Mom presses a new filter pad into the old fountain. THIRST turns to NOSE, palms up, talking.

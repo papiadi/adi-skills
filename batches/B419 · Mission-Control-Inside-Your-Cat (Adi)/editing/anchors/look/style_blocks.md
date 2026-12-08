@@ -1,5 +1,7 @@
 # Style blocks (the look, written once and pasted into every prompt)
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 ## Kitchen and outside (STYLE_K)
 STYLE: flat 2D vector cartoon, like a modern animated explainer ad. Bold, even, dark-brown outlines on every shape, slightly rounded and hand-drawn. Flat colour fills only: no gradients, no texture, no 3D, no rendering, no soft shadows; at most one flat darker shadow shape per object. Simple, chunky geometric shapes. Warm, cosy palette: cream, peach, warm orange, terracotta, mustard yellow and soft sage green, lit by a warm window. Original design, not a copy of any existing cartoon.
 

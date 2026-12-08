@@ -1,5 +1,7 @@
 # 1C · Hook · Fact
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "That pink slime in our fountain is bacteria. We drink it every day, and it's making us sick."
 
 **What it shows:** Same wide; here the screen is NOT the cat's view (the brief asks to show the cat): it shows the cat drinking from the slimed fountain.

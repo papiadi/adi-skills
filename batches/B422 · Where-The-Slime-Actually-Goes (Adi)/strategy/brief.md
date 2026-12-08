@@ -1,5 +1,7 @@
 # B422 · Where-The-Slime-Actually-Goes
 
+> **How it works:** The script and brief, copied word for word, so the record always shows what was asked for.
+
 Copied word for word from the Miro brief: https://miro.com/app/board/uXjVEJPhwZs=/ (read 2026-12-02).
 
 ## Ad brief

@@ -1,5 +1,7 @@
 # 8-KIDNEYS · KIDNEYS talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Kidneys: "And a UTI can climb all the way up here to me. I can't keep doing nights like this."
 
 **What it shows:** Talking close-up of KIDNEYS at her desk station for this line: exhausted, slumped in her chair, one hand on her lower back, heavy eyelids.

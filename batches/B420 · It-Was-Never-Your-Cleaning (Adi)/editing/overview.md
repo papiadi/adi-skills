@@ -1,5 +1,7 @@
 # B420 · It-Was-Never-Your-Cleaning
 
+> **How it works:** One page on the whole batch. Read this first; every other file in this folder goes deeper on one part.
+
 **One page on the whole batch.** A calm narrator tells a rough handmade clay story about "your cat": the small chores her owner lives with (a new filter, scrubbing the pump with a toothbrush, the pink film coming back), then a see-through Mogobaba fountain shows the same water going round through the pump, so it was never her cleaning. Then the AquaOne with its two sealed tanks, its tray that drains and refills, and nothing to replace. Imitates DIRTS' clay-look story ad (foot alignment socks). PureStream · editor Adi.
 
 | | |

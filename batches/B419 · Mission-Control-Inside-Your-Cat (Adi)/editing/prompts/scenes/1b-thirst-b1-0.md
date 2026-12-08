@@ -1,5 +1,7 @@
 # 1B-THIRST · THIRST talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Thirst: "Why do we keep getting sick?"
 
 **What it shows:** Talking close-up of THIRST at his desk station for this line: confused, both palms up, eyebrows raised.

@@ -1,5 +1,7 @@
 # B420 · PureStream AquaOne in clay
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 - **Slot:** `AQ`
 - **Higgsfield Element:** `b420-aquaone-clay` `4e34f75d-cea1-47ba-9f83-e6b644ef572a`, from E17 v10 take 1 `3b0a5638-b32e-4b47-90d8-0763f9c7153a`, a single edit of E17 v1 take 1 `421a5c95-d49f-4daa-bc45-817c817ec8d4` (the divider line removed and everything turned to clay).
 - **The real product, for its shape:** the original renders `purestream-aquaone-sidefront` `ffad9207-a25f-4440-aade-b60ba6000b96` · `-front` `c15b37e4-ab58-46df-90a8-c0f3701d94e5` · `-top` `284e0dd8-fdad-475a-97fd-952c461fba82`.

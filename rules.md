@@ -1,5 +1,7 @@
 # Shared rules
 
+> **How it works:** The mistakes that keep happening across batches. Claude reads it before every batch and uses the rules that fit; a batch's mistake moves up here only when it repeats, and only with Adi's yes.
+
 Claude reads this file before every batch. Each batch keeps its own `editing/mistakes.md`; a mistake comes here only when it could happen again in another batch.
 
 **What counts as a mistake:** only something that slowed down getting the ads delivered, added revisions or regenerations, or cost more credits than it should have. Each rule says which of the three it was and how much.

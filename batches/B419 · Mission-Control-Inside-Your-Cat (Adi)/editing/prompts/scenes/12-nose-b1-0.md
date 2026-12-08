@@ -1,5 +1,7 @@
 # 12-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "This one keeps fresh water in a sealed tank, and the pump only ever touches that clean water."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: enthusiastic, explaining with both hands apart.

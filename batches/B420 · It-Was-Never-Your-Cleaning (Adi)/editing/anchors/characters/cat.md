@@ -1,5 +1,7 @@
 # B420 · The cat
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 - **Slot:** `CAT`
 - **Higgsfield Element (used in every frame):** `b420-cat-clay` `7da96444-7f75-43d3-9e9f-2ea4eb857150`, made from the rough clay restyle, job `e60ba789-4931-4acb-bf5a-36ae716360e9` (E2 v2 take 1).
 - **Earlier Element, not used in frames:** `b420-cat` `683c28a8-29a3-461d-8b9e-3566a2525a87`, from the round 1 pilot `815cbbe7-93ba-4df8-8fff-7e387aa1d211`.

@@ -1,5 +1,7 @@
 # 6-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "Spit and crumbs from three days ago. And that's where the number-one bacteria behind cat UTIs can grow."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: grimacing in disgust, leaning towards the camera.

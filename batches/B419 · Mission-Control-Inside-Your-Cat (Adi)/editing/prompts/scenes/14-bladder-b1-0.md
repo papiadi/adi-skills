@@ -1,5 +1,7 @@
 # 14-BLADDER · BLADDER talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Bladder: "So nothing sits for three days?"
 
 **What it shows:** Talking close-up of BLADDER at his desk station for this line: hopeful, his sleepy eyes opening wide.

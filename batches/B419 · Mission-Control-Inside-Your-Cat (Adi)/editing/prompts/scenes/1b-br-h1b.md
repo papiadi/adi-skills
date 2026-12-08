@@ -1,5 +1,7 @@
 # 1B-BR · Hook bridge
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Thirst: "Already? It's only been three days."
 
 **What it shows:** Same wide from behind; on the screen, last Sunday: Mom scrubs the little pump with the old toothbrush at the sink. NOSE points up at it as she says Mom scrubbed it on Sunday; THIRST throws up his hands for the bridge.

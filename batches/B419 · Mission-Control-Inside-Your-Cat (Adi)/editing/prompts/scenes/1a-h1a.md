@@ -1,5 +1,7 @@
 # 1A · Hook · Failed solution
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Mom: "I put a new filter in this fountain last week." Nose: "And the water is still making us sick."
 
 **What it shows:** The workers look up at the big screen, which is the cat's eyes: from the cat's low view, Mom stands by the fountain frowning at a new filter pack. Her line plays from the screen.

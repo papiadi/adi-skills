@@ -1,5 +1,7 @@
 # 1B-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "Look at the fountain. The pink slime is back, and Mom scrubbed it on Sunday."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: annoyed, pointing up towards the big screen.

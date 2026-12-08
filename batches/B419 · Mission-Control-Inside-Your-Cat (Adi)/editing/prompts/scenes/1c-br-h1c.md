@@ -1,5 +1,7 @@
 # 1C-BR · Hook bridge
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Thirst: "Then why is it still in our water?"
 
 **What it shows:** Same wide from behind; on the screen, the cat looks down into the fountain's bowl: a thin pink film floats on the water. THIRST jabs a finger up at it, talking.

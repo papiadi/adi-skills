@@ -1,5 +1,7 @@
 # B420 · The look: rough handmade clay
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 - **Slot:** `LOOK_CLAY` (written in words on every still; no look image is attached)
 - **Source:** DIRTS' clay-look story ad, saved on Adi's SSD in `mats/example-ad/dirts-clay-story-1800964324448239.mp4`. Adi's two texture screenshots (the sofa cloth with holes and cracks, the kitchen wall molded from clay) are in `mats/adi-notes/`.
 - **The block word for word** is `LOOK_CLAY` in the batch's `ref_prompts.py`, and it is repeated in every frame prompt in `prompts/all_prompts.md`.

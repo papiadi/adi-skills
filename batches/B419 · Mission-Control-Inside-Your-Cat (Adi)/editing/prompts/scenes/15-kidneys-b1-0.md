@@ -1,5 +1,7 @@
 # 15-KIDNEYS · KIDNEYS talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Kidneys: "What about the filter Mom keeps changing?"
 
 **What it shows:** Talking close-up of KIDNEYS at her desk station for this line: sceptical, arms crossed.

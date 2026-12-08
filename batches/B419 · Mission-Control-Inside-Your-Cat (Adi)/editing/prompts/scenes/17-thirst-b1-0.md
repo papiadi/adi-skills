@@ -1,5 +1,7 @@
 # 17-THIRST · THIRST talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Thirst: "Where are you going?"
 
 **What it shows:** Talking close-up of THIRST at his desk station for this line: surprised, turning in his chair to look off to the side.

@@ -1,5 +1,7 @@
 # B419 · Mission Control Inside Your Cat · Editor guideline
 
+> **How it works:** For the editor: how this batch was made, the principles to keep, and every shot in order. Read it before making a batch like this one.
+
 B419 is the first batch made start to finish with the reference-round method. Use it as the model for the next dialogue or song ad. The script is in `../strategy/brief.md`.
 
 ## How the batch was made

@@ -1,5 +1,7 @@
 # 1C-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "That pink slime in our fountain is bacteria. We drink it every day, and it's making us sick."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: serious, explaining, one finger raised.

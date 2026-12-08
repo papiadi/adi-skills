@@ -1,5 +1,7 @@
 # 13-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "It drains into its own tank. Used water never comes back."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: confident, one flat hand making a firm chop.

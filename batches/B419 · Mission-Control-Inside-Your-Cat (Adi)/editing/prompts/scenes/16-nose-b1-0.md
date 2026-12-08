@@ -1,5 +1,7 @@
 # 16-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "I already told you. Mom did. Just like the moms of more than 15,000 cats."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: fond, rolling her eyes with a smile.

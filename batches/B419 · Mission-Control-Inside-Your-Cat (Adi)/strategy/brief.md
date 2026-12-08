@@ -1,5 +1,7 @@
 # B419 · Mission-Control-Inside-Your-Cat
 
+> **How it works:** The script and brief, copied word for word, so the record always shows what was asked for.
+
 Copied word for word from the Miro brief: (private link removed for the public repo) (read 2026-12-02).
 
 ## Ad brief

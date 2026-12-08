@@ -1,5 +1,7 @@
 # Every prompt sent for B419, by round
 
+> **How it works:** Every prompt sent, round by round, with the approved version of each shot marked. Copy a prompt that worked from here.
+
 Generated from the round request files. Indexes match the Higgsfield job indexes in the frames log.
 
 ## round3

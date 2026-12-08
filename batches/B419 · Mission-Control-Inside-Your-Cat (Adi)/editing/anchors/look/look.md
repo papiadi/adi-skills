@@ -1,5 +1,7 @@
 # B419 · Look card
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 Two looks share one drawing style. The control room (inside the cat) is near-monochrome purple and magenta. The kitchen cutaways (Mom and the cat) use the same lines on a warm palette, the way the imitated ad cuts from its purple control room to a warm, orange-lit real world. Each block below is pasted word for word into every prompt that uses it (`references.md` shows where).
 
 Taken from the imitated ad (Black Girl Vitamins' control room): the format and the kind of look, meaning flat 2D, thick even outlines, a curved control desk, workers with headsets and name tags, a lever, a wall gauge, a corridor with doors, and a monochrome purple-magenta room with small accent colours. Not taken: its characters, faces, hair, skin colours or exact room design. Our proportions are our own (head about a third of the body height, not half), and the room is drawn as the inside of a cat, with soft rounded organic walls and pipes.

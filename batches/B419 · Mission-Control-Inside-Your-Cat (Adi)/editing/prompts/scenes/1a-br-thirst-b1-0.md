@@ -1,5 +1,7 @@
 # 1A-BR-THIRST · THIRST talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Thirst: "How? Mom just changed the filter."
 
 **What it shows:** Talking close-up of THIRST at his desk station for this line: baffled, both palms up.

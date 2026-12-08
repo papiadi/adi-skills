@@ -1,5 +1,7 @@
 # B422 · Where-The-Slime-Actually-Goes · Editor guideline
 
+> **How it works:** For the editor: how this batch was made, the principles to keep, and every shot in order. Read it before making a batch like this one.
+
 B422 is the first photoreal 3D cutaway batch: a competitor fountain cut open on a stand, its pump slimy, each fix shown failing, then the AquaOne. Use it as the model for the next 3D product demo. The script is in `../strategy/brief.md`.
 
 ## How the batch was made

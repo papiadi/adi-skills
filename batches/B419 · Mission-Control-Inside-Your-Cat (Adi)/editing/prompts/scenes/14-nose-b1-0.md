@@ -1,5 +1,7 @@
 # 14-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "Nothing. The steel tray empties and refills every 6, 9 or 12 hours."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: cheerful, counting on her fingers.

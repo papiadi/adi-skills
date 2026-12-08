@@ -1,5 +1,7 @@
 # B420 · every prompt sent, by round
 
+> **How it works:** Every prompt sent, round by round, with the approved version of each shot marked. Copy a prompt that worked from here.
+
 Rebuilt from the Claude Code session's Higgsfield calls (2026-12-07 to 2026-12-08) and the batch's prompt scripts (`ref_prompts.py`, `frame_prompts.py`, `aqua_frame_prompts.py`, used where a batch was sent by reference from the Higgsfield sandbox). Each line is one job: the first 8 characters of its Higgsfield job id, the model, the length for clips, the reference media it was given (first 8 characters), and the prompt word for word. **✅ approved** marks the version Adi approved, read from the review board (37 approved clips, the same 37 files that are in the SSD `broll` folder). Rejected and failed takes are kept, because the mistakes are part of the record. Retried calls that returned the same job are listed once.
 
 Two jobs are not listed with a prompt here: the B14 mom composite was drawn and animated (jobs 16dc6e2d and 30a68348) and pasted into the approved clip in ffmpeg, and B14's final clip was frozen in its used-tank region from 3.6 s and re-timed to 12 fps on twos in ffmpeg. Adi kept B14 without the mom.

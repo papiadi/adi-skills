@@ -1,5 +1,7 @@
 # B420 · It-Was-Never-Your-Cleaning · Editor guideline
 
+> **How it works:** For the editor: how this batch was made, the principles to keep, and every shot in order. Read it before making a batch like this one.
+
 B420 is the first rough handmade clay batch: a calm narrator, a clay mom and her tabby in a clay American home, a see-through Mogobaba that shows the water going round, then the AquaOne. It imitates DIRTS' clay-look story ad. Use it as the model for the next clay or stop-motion story. The script is in `../strategy/brief.md`.
 
 ## How the batch was made

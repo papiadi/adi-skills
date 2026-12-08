@@ -1,5 +1,7 @@
 # B422 · Look card
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 **Photoreal 3D product visualisation on a royal-blue studio background, with every fountain on a large dark round stand.** Taken from the imitated ad (Slivor's 3D ear model on a stand): the model on a stand, the one-take feel, the order (each fix fails, the sum-up, "That's why"), the short captions, and the hard cut to a real person. Not taken: the ear, its tools or its exact stand.
 
 Pictures: the approved takes are on the B422 review board and in the batch folder on Adi's SSD (`1. ASSETS/30. B422 · Where-The-Slime-Actually-Goes/mats` and `broll-in-order`), and in the batch folder `asset-generation/batches/B422/` in Adi's workspace.

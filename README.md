@@ -1,5 +1,7 @@
 # batch-dna (beta)
 
+> **How it works:** Every finished batch gets a folder here (its brief, how it was made, every prompt, its mistakes and credits, and later its results). Before the next batch, Claude reads the shared rules and past mistakes, so the same mistake isn't made twice. New records arrive as pull requests that Adi merges.
+
 This repo is a test of how every finished ad batch gets stored, so the next batch starts from what worked and what went wrong. B419 (Mission Control Inside Your Cat, PureStream, a 2D cartoon dialogue ad) is patient zero: the first batch exported into this layout. B422 (Where-The-Slime-Actually-Goes, PureStream, a photoreal 3D cutaway demo) is the second, and the first one saved by the `/batch-dna` skill.
 
 ## Layout

@@ -1,5 +1,7 @@
 # B422 · Where-The-Slime-Actually-Goes
 
+> **How it works:** One page on the whole batch. Read this first; every other file in this folder goes deeper on one part.
+
 **One page on the whole batch.** A photoreal 3D model of a normal cat fountain, cut open on a stand, shows each fix an owner tries failing: the toothbrush, the new filter, the steel fountain. The same water keeps going round through a pink, slimy pump. Then the AquaOne's two sealed tanks, and a hard cut to an owner at home who shows the tray emptying and refilling. Imitates Slivor's 3D model demo. PureStream · editor Adi.
 
 | | |

@@ -1,5 +1,7 @@
 # 5-NOSE · NOSE talks
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Nose: "That filter catches hair. It can't stop the same water from coming back around."
 
 **What it shows:** Talking close-up of NOSE at her desk station for this line: unimpressed, arms folded, one eyebrow raised.

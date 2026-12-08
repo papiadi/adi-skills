@@ -1,5 +1,7 @@
 # B422 · Catit Flower Fountain (lime), the plastic fountain
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 - **Slot:** `CATIT`
 - **Higgsfield Elements (shared, no batch prefix):** `catit-flower-fountain` `5069178d-94b7-4b3e-947f-585948c97447` · `-exploded-parts` `26546234-b157-47c7-b71f-2db59248975b` · `-pump-parts` `fd66f2a7-339f-4577-aced-86f62ec4546d` · `-pump` `e8b7a338-2bd8-43b2-9815-fd99b55244d8` · `-pump-impeller` `48674081-80c9-42fe-b9d8-da29a2163219` · `-top-underside` `d99d41f8-2753-486d-b5b9-4672afd78680`. Tag one as `<<<id>>>`.
 - **Approved foundation jobs:** F1 solid `5fa4e5ec-5fec-4f58-be9a-9bf27d564a2f` · F2 see-through `e8594fbf-cd31-4353-96ef-da55dec3f010` · F3 pump `808fa7f0` · F4 filter `9194f2ae` · H2 v2, the see-through inside every later shot copies, `3c5bf09e-bf51-4e37-9b50-b2977c84ae2b` · B3 v3, the real filter, `5241ef8b-4d9b-4c8a-9d34-6a49ed2cdb48`.

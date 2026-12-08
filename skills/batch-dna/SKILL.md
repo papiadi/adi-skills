@@ -41,6 +41,8 @@ Gather from the batch folder (the /batch-gen board state, `prompts.md`, the cred
 - `editing/log.csv`: the batch's credit log (`date,editor,batch,shot,model,reason,credits,cost_usd`), with the dollar cost on every row and a TOTAL row. One credit is about $0.065 (B419's rate); say so if a price is estimated.
 - `editing/verdict.md`: the day-14 verdict, left blank as "Not yet" with the editing-side note (credits, re-makes) filled in. The strategist's verdict, spend, ROAS and learning are copied in from the card 14 days after the first spend.
 
+Every `.md` file starts with its heading and then one short line, `> **How it works:** …`, saying in plain words what the file is and how it's used. Copy the wording from the same file in an existing record (for example the verdict's: "How the ads did. Fourteen days after the first spend, the strategist's verdict (one of six labels), the spend, the ROAS and the learning are copied here from the ClickUp card. Until then it says "Not yet". The editing side (credits, re-makes) is filled in when the batch is saved.").
+
 Images are never copied into the record. They go in Frame.io (Ads Review › 5. batch-dna › one folder per batch), and the record links them. Where they aren't in Frame.io yet, link where they already live (the batch folder on disk or Drive) and say so in `overview.md`.
 
 Then update the shared rules:

@@ -1,5 +1,7 @@
 # 1B · Hook · Question
 
+> **How it works:** A skeleton of one frame: the action, camera and timing stay, and the look is left as slots that point at the anchors, so the frame can be remade in another style.
+
 **Script:** Thirst: "Why do we keep getting sick?" Nose: "Look at the fountain. The pink slime is back, and Mom scrubbed it on Sunday."
 
 **What it shows:** Same wide; on the screen, from the cat's same low view, Mom has lifted the fountain's top off and looks inside at the pink slime. She doesn't speak.

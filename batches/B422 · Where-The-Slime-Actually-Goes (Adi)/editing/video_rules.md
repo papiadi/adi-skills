@@ -1,5 +1,7 @@
 # B422 · video rules (every clip, every round)
 
+> **How it works:** The rules every product clip in this batch was checked against before it went on the board.
+
 Gathered from all of Adi's notes, 2026-12-03 to 2026-12-04. Every new clip is checked against every line here, frame by frame, before it goes on the board. Check from frames at least 360 px wide, never a thumbnail strip, and compare each frame with the start still for anything added, moved or reshaped. A clip that breaks any line goes on the board as `revise`, with the broken line named, and is never marked `video_ready`.
 
 ## Reference first (Adi, 2026-12-04, to be confirmed by the slime test)

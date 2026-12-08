@@ -1,5 +1,7 @@
 # B420 · The Mogobaba stainless fountain (the old fountain)
 
+> **How it works:** One card for a reference this batch used (a look, character, location or product), with its Higgsfield Element id. A prompt points at the Element instead of describing it.
+
 - **Slot:** `MOGO` and `SEE`
 - **Higgsfield Elements:** `b420-mogobaba-clay2` `39b98f0a-10e5-4bda-98c4-93028ca129db`, from the clay restyle `cd368710-2547-4a77-9d5a-7a1f415a5bbc` (E4 v2) · `b420-mogobaba-see-through-clay` `246f1b5b-b4d9-4a3c-a3cd-7783d37856e3`, from `ebf1d879-4520-4db1-9806-997b05de4c40` (E16 v2).
 - **The real product, for its shape:** `mogobaba-front` `b62207fc-504a-498c-9baa-8e14b21f17f9` · `mogobaba-top` `2dac7109-c6dd-4a93-83ab-2c4b69d8dddb` · `b405-mogobaba-parts` `71e89971-c056-45a1-b4a9-cf146b8e5df9`.

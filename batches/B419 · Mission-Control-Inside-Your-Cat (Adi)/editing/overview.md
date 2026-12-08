@@ -1,5 +1,7 @@
 # B419 · Mission Control Inside Your Cat
 
+> **How it works:** One page on the whole batch. Read this first; every other file in this folder goes deeper on one part.
+
 **One page on the whole batch.** A 2D cartoon control room inside a cat: four workers (NOSE, THIRST, BLADDER, KIDNEYS) put up with water that keeps coming back, until Mom sets down an AquaOne. Imitates Black Girl Vitamins' ad. PureStream · editor Adi · strategist Leonard.
 
 | | |
