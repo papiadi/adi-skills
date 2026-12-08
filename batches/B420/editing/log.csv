@@ -1,0 +1,313 @@
+date,editor,batch,shot,model,reason,credits,cost_usd
+2026-12-07,Adi,B420,mom-sheet-1,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,mom-sheet-2,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,cat-sheet-1,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,cat-sheet-2,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-wide-1,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-wide-2,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,mogo-clay-3q-1,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,mogo-clay-3q-2,gpt_image_2_6,first,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-sink-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-sink-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-counter-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-counter-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-reverse-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-reverse-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-floor-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-floor-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-table-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,kitchen-table-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,living-wide-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,living-wide-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,living-floor-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,living-floor-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,bedroom-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,bedroom-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,window-nook-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,window-nook-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,mogo-side-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,mogo-side-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,mogo-top-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,mogo-top-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,aqua-clay-3q-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,aqua-clay-3q-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,mogo-see-through-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,mogo-see-through-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,slime-loop-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,slime-pump-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,slime-filter-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,slime-floor-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,slime-heavy-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,aqua-see-through-1,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,aqua-see-through-2,gpt_image_2_6,ref round 2,0.75,0.0488
+2026-12-07,Adi,B420,e1-mom-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e1-mom-clay-2,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e2-cat-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e2-cat-clay-2,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e3-kitchen-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e3-kitchen-clay-2,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e4-mogo-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e4-mogo-clay-2,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e17-aqua-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e17-aqua-clay-2,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e5-kitchen-sink-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e6-kitchen-counter-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e7-kitchen-reverse-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e8-kitchen-floor-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e9-kitchen-table-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e10-living-wide-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e11-living-floor-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e12-bedroom-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e13-window-nook-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e14-mogo-side-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e15-mogo-top-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e16-mogo-see-through-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e23-slime-heavy-clay-1,gpt_image_2_6,ref round 3 rough clay,0.75,0.0488
+2026-12-07,Adi,B420,e19-clay,gpt_image_2_6,slime clay restyle (Adi then retracted the note; not posted),0.75,0.0488
+2026-12-07,Adi,B420,e20-clay,gpt_image_2_6,slime clay restyle (Adi then retracted the note; not posted),0.75,0.0488
+2026-12-07,Adi,B420,e21-clay,gpt_image_2_6,slime clay restyle (Adi then retracted the note; not posted),0.75,0.0488
+2026-12-07,Adi,B420,e22-clay,gpt_image_2_6,slime clay restyle (Adi then retracted the note; not posted),0.75,0.0488
+2026-12-07,Adi,B420,e23-clay-v3,gpt_image_2_6,slime clay restyle (Adi then retracted the note; not posted),0.75,0.0488
+2026-12-07,Adi,B420,e17-look-a,gpt_image_2_6,E17 AquaOne five looks (enclosed pump),0.75,0.0488
+2026-12-07,Adi,B420,e17-look-b,gpt_image_2_6,E17 AquaOne five looks (enclosed pump),0.75,0.0488
+2026-12-07,Adi,B420,e17-look-c,gpt_image_2_6,E17 AquaOne five looks (enclosed pump),0.75,0.0488
+2026-12-07,Adi,B420,e17-look-d,gpt_image_2_6,E17 AquaOne five looks (enclosed pump),0.75,0.0488
+2026-12-07,Adi,B420,e17-look-e,gpt_image_2_6,E17 AquaOne five looks (enclosed pump),0.75,0.0488
+2026-12-07,Adi,B420,h1a-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h1a-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h1b-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h1b-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h2-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h2-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h3a-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h3a-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h3b-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,h3b-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b2a-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b2a-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b2b-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b2b-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b3-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b3-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b4-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b4-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b5-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b5-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b6-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b6-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b7a-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b7a-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b7b-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b7b-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b8-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b8-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b9-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b9-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b10-1,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b10-2,gpt_image_2_6,frame round 1,0.75,0.0488
+2026-12-07,Adi,B420,b9-2fix,gpt_image_2_6,frame round 1 re-make: tongue touched the pink rim,0.75,0.0488
+2026-12-07,Adi,B420,e17-v4-1,gpt_image_2_6,"E17 note: front used tank murky and lower, back clear",0.75,0.0488
+2026-12-07,Adi,B420,e17-v4-2,gpt_image_2_6,"E17 note: front used tank murky and lower, back clear",0.75,0.0488
+2026-12-07,Adi,B420,h3b-end-1,gpt_image_2_6,"H3B end, edit of approved start",0.75,0.0488
+2026-12-07,Adi,B420,h3b-end-2,gpt_image_2_6,"H3B end, edit of approved start",0.75,0.0488
+2026-12-07,Adi,B420,b2c-1,gpt_image_2_6,"B2C pink again, edit of approved B2A (too faint, re-made)",0.75,0.0488
+2026-12-07,Adi,B420,b2c-2,gpt_image_2_6,"B2C pink again, edit of approved B2A (too faint, re-made)",0.75,0.0488
+2026-12-07,Adi,B420,b2c-3,gpt_image_2_6,"B2C pink again, edit of approved B2A",0.75,0.0488
+2026-12-07,Adi,B420,b2c-4,gpt_image_2_6,"B2C pink again, edit of approved B2A",0.75,0.0488
+2026-12-07,Adi,B420,e17-v5-1,gpt_image_2_6,E17 hole repair (clean tank read as open),0.75,0.0488
+2026-12-07,Adi,B420,e17-v5-2,gpt_image_2_6,E17 hole repair (clean tank read as open),0.75,0.0488
+2026-12-07,Adi,B420,e17-v5-3,gpt_image_2_6,E17 hole repair (clean tank read as open),0.75,0.0488
+2026-12-07,Adi,B420,e17-v5-4,gpt_image_2_6,E17 hole repair (clean tank read as open),0.75,0.0488
+2026-12-07,Adi,B420,e17-v6-1,gpt_image_2_6,"E17 option 1: front/back tanks, three-quarter",0.75,0.0488
+2026-12-07,Adi,B420,e17-v6-2,gpt_image_2_6,"E17 option 1: front/back tanks, three-quarter",0.75,0.0488
+2026-12-07,Adi,B420,e17-v7-1,gpt_image_2_6,E17 option 2: exact side profile,0.75,0.0488
+2026-12-07,Adi,B420,e17-v7-2,gpt_image_2_6,E17 option 2: exact side profile,0.75,0.0488
+2026-12-07,Adi,B420,e17-side-1,gpt_image_2_6,"E17 side view, pipe under the spout",0.75,0.0488
+2026-12-07,Adi,B420,e17-side-2,gpt_image_2_6,"E17 side view, pipe under the spout",0.75,0.0488
+2026-12-07,Adi,B420,e17-look-a,gpt_image_2_6,E17 five 3/4 looks on the side layout,0.75,0.0488
+2026-12-07,Adi,B420,e17-look-b,gpt_image_2_6,E17 five 3/4 looks on the side layout,0.75,0.0488
+2026-12-07,Adi,B420,e17-look-c,gpt_image_2_6,E17 five 3/4 looks on the side layout,0.75,0.0488
+2026-12-07,Adi,B420,e17-look-d,gpt_image_2_6,E17 five 3/4 looks on the side layout,0.75,0.0488
+2026-12-07,Adi,B420,e17-look-e,gpt_image_2_6,E17 five 3/4 looks on the side layout,0.75,0.0488
+2026-12-07,Adi,B420,e17-v10-1,gpt_image_2_6,E17 restart from v1: line removed + clay,0.75,0.0488
+2026-12-07,Adi,B420,e17-v10-2,gpt_image_2_6,E17 restart from v1: line removed + clay,0.75,0.0488
+2026-12-07,Adi,B420,b11,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b11,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b12,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b12,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b13,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b13,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b14,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b14,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b15,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b15,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b16a,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b16a,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b17,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b17,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b18,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b18,gpt_image_2_6,frame round 2 (AquaOne),0.75,0.0488
+2026-12-07,Adi,B420,b18,gpt_image_2_6,failed submit (wrong room id; no charge),0,0
+2026-12-07,Adi,B420,b18,gpt_image_2_6,failed submit (wrong room id; no charge),0,0
+2026-12-07,Adi,B420,b12,gpt_image_2_6,re-make: used tank murky and lower,0.75,0.0488
+2026-12-07,Adi,B420,b12,gpt_image_2_6,re-make: used tank murky and lower,0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,re-make: pour only the lifted-out used tank,0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,re-make: pour only the lifted-out used tank,0.75,0.0488
+2026-12-07,Adi,B420,b12,gpt_image_2_6,"Adi notes: clumps out, divider in",0.75,0.0488
+2026-12-07,Adi,B420,b12,gpt_image_2_6,"Adi notes: clumps out, divider in",0.75,0.0488
+2026-12-07,Adi,B420,b13,gpt_image_2_6,Adi notes: murky lower front tank,0.75,0.0488
+2026-12-07,Adi,B420,b13,gpt_image_2_6,Adi notes: murky lower front tank,0.75,0.0488
+2026-12-07,Adi,B420,b14,gpt_image_2_6,"Adi notes: flat lid, clumps out",0.75,0.0488
+2026-12-07,Adi,B420,b14,gpt_image_2_6,"Adi notes: flat lid, clumps out",0.75,0.0488
+2026-12-07,Adi,B420,b15,gpt_image_2_6,Adi notes: murky lower front tank,0.75,0.0488
+2026-12-07,Adi,B420,b15,gpt_image_2_6,Adi notes: murky lower front tank,0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,"Adi notes: less water, thinner pour",0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,"Adi notes: less water, thinner pour",0.75,0.0488
+2026-12-07,Adi,B420,b12,gpt_image_2_6,board note: divider moved left,0.75,0.0488
+2026-12-07,Adi,B420,b12,gpt_image_2_6,board note: divider moved left,0.75,0.0488
+2026-12-07,Adi,B420,b13,gpt_image_2_6,board note: murky tank full front width,0.75,0.0488
+2026-12-07,Adi,B420,b13,gpt_image_2_6,board note: murky tank full front width,0.75,0.0488
+2026-12-07,Adi,B420,b14,gpt_image_2_6,"board note: shorter, B15 proportions",0.75,0.0488
+2026-12-07,Adi,B420,b14,gpt_image_2_6,"board note: shorter, B15 proportions",0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,"board note: v2 tank, v3 water",0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,"board note: v2 tank, v3 water",0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,board note: v2 less water + corner AquaOne fixed,0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,board note: v2 less water + corner AquaOne fixed,0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,Adi: remove the whole AquaOne from the corner,0.75,0.0488
+2026-12-07,Adi,B420,b16b,gpt_image_2_6,Adi: remove the whole AquaOne from the corner,0.75,0.0488
+2026-12-07,Adi,B420,h1a-video,gemini_omni_flash_1_2,video round 1 (9s 720p),20.25,1.3163
+2026-12-07,Adi,B420,h1a-video,flux_3_video,video round 1 (9s 720p),54,3.5100
+2026-12-07,Adi,B420,h1b-video,gemini_omni_flash_1_2,video round 1 (7s 720p),15.75,1.0237
+2026-12-07,Adi,B420,h1b-video,flux_3_video,video round 1 (7s 720p),42,2.7300
+2026-12-07,Adi,B420,h2-video,gemini_omni_flash_1_2,video round 1 (10s 720p),22.5,1.4625
+2026-12-07,Adi,B420,h2-video,flux_3_video,video round 1 (10s 720p),60,3.9000
+2026-12-07,Adi,B420,h3a-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,h3a-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,h3b-video,gemini_omni_flash_1_2,video round 1 (9s 720p),20.25,1.3163
+2026-12-07,Adi,B420,h3b-video,flux_3_video,video round 1 (9s 720p),54,3.5100
+2026-12-07,Adi,B420,b2a-video,gemini_omni_flash_1_2,video round 1 (4s 720p),9.0,0.5850
+2026-12-07,Adi,B420,b2a-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b2b-video,gemini_omni_flash_1_2,video round 1 (3s 720p),6.75,0.4388
+2026-12-07,Adi,B420,b2b-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b2c-video,gemini_omni_flash_1_2,video round 1 (4s 720p),9.0,0.5850
+2026-12-07,Adi,B420,b2c-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b3-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b3-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b4-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b4-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b5-video,gemini_omni_flash_1_2,video round 1 (6s 720p),13.5,0.8775
+2026-12-07,Adi,B420,b5-video,flux_3_video,video round 1 (6s 720p),36,2.3400
+2026-12-07,Adi,B420,b6-video,gemini_omni_flash_1_2,video round 1 (4s 720p),9.0,0.5850
+2026-12-07,Adi,B420,b6-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b7a-video,gemini_omni_flash_1_2,video round 1 (7s 720p),15.75,1.0237
+2026-12-07,Adi,B420,b7a-video,flux_3_video,video round 1 (7s 720p),42,2.7300
+2026-12-07,Adi,B420,b7b-video,gemini_omni_flash_1_2,video round 1 (4s 720p),9.0,0.5850
+2026-12-07,Adi,B420,b7b-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b8-video,gemini_omni_flash_1_2,video round 1 (6s 720p),13.5,0.8775
+2026-12-07,Adi,B420,b8-video,flux_3_video,video round 1 (6s 720p),36,2.3400
+2026-12-07,Adi,B420,b9-video,gemini_omni_flash_1_2,video round 1 (15s 720p),33.75,2.1938
+2026-12-07,Adi,B420,b9-video,flux_3_video,video round 1 (15s 720p),90,5.8500
+2026-12-07,Adi,B420,b10-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b10-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b11-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b11-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b12-video,gemini_omni_flash_1_2,video round 1 (9s 720p),20.25,1.3163
+2026-12-07,Adi,B420,b12-video,flux_3_video,video round 1 (9s 720p),54,3.5100
+2026-12-07,Adi,B420,b13-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b13-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b14-video,gemini_omni_flash_1_2,video round 1 (11s 720p),24.75,1.6088
+2026-12-07,Adi,B420,b14-video,flux_3_video,video round 1 (11s 720p),66,4.2900
+2026-12-07,Adi,B420,b15-video,gemini_omni_flash_1_2,video round 1 (4s 720p),9.0,0.5850
+2026-12-07,Adi,B420,b15-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b16-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b16-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b16b-video,gemini_omni_flash_1_2,video round 1 (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b16b-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,b17-video,gemini_omni_flash_1_2,video round 1 (6s 720p),13.5,0.8775
+2026-12-07,Adi,B420,b17-video,flux_3_video,video round 1 (6s 720p),36,2.3400
+2026-12-07,Adi,B420,b18-video,gemini_omni_flash_1_2,video round 1 (4s 720p),9.0,0.5850
+2026-12-07,Adi,B420,b18-video,flux_3_video,video round 1 (5s 720p),30,1.9500
+2026-12-07,Adi,B420,h2-still-1,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,h2-still-2,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b5-still-1,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b5-still-2,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b13-still-1,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b13-still-2,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b14-still-1,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b14-still-2,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b18-still-1,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b18-still-2,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b18-still-3,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,b18-still-4,gpt_image_2_6,video-card note re-make,0.75,0.0488
+2026-12-07,Adi,B420,h3b-video,flux_3_video,note: tap still (9s 720p),54,3.5100
+2026-12-07,Adi,B420,h3a-video,gemini_omni_flash_1_2,queued re-roll (5s 720p),11.25,0.7313
+2026-12-07,Adi,B420,b8-video,flux_3_video,note: arrows flow (6s 720p),36,2.3400
+2026-12-07,Adi,B420,b8-video,flux_3_video,note: calm water (6s 720p),36,2.3400
+2026-12-07,Adi,B420,b8-video-a,flux_3_video,note: slime not moving (6s 720p),36,2.3400
+2026-12-07,Adi,B420,b8-video-b,flux_3_video,note: slime not moving (6s 720p),36,2.3400
+2026-12-08,Adi,B420,H2,flux_3_video,round 3 video from approved still,60,3.9
+2026-12-08,Adi,B420,B5,flux_3_video,round 3 video from approved still,36,2.34
+2026-12-08,Adi,B420,B13,flux_3_video,round 3 video from approved still,30,1.95
+2026-12-08,Adi,B420,B18,flux_3_video,round 3 video from approved still,30,1.95
+2026-12-08,Adi,B420,B14,flux_3_video,round 3 video take A (levels reverted),66,4.29
+2026-12-08,Adi,B420,B14,flux_3_video,"round 3 video take B (one way only), used",66,4.29
+2026-12-08,Adi,B420,H1 bridge A,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H1 bridge B,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H1 bridge C,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H2 bridge A,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H2 bridge B,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H2 bridge C,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H3 bridge A,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H3 bridge B,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H3 bridge C,gpt_image_2_6,hook bridge idea still,0.75,0.0488
+2026-12-08,Adi,B420,H1 bridge A,gpt_image_2_6,"re-make: filters were paper fans, now the square fountain filter",0.75,0.0488
+2026-12-08,Adi,B420,H2,flux_3_video,re-make: tank scrubbed must be open and hollow (no lower lid),60,3.9
+2026-12-08,Adi,B420,B14,flux_3_video,"re-make: drain first with dry spout, then gentle refill, clean tank drops",66,4.29
+2026-12-08,Adi,B420,H1 bridge A,flux_3_video,bridge video from approved idea,30,1.95
+2026-12-08,Adi,B420,H2 bridge A,flux_3_video,"bridge video: cat concerned, zoom in",30,1.95
+2026-12-08,Adi,B420,H3 bridge C,flux_3_video,bridge video from approved idea,30,1.95
+2026-12-08,Adi,B420,H1 extra pose t1,gpt_image_2_6,new clip still,0.75,0.0488
+2026-12-08,Adi,B420,H1 extra pose t2,gpt_image_2_6,new clip still,0.75,0.0488
+2026-12-08,Adi,B420,H2 extra sick t1,gpt_image_2_6,new clip still,0.75,0.0488
+2026-12-08,Adi,B420,H2 extra sick t2,gpt_image_2_6,new clip still,0.75,0.0488
+2026-12-08,Adi,B420,H1 extra front t1,gpt_image_2_6,new clip still,0.75,0.0488
+2026-12-08,Adi,B420,H1 extra front t2,gpt_image_2_6,new clip still,0.75,0.0488
+2026-12-08,Adi,B420,B14,gpt_image_2_6,still edit: spout dry for the drain shot,0.75,0.0488
+2026-12-08,Adi,B420,B14,gpt_image_2_6,still edit: spout dry for the drain shot,0.75,0.0488
+2026-12-08,Adi,B420,H2 extra sick,gpt_image_2_6,edit: cat as sick as H1B,0.75,0.0488
+2026-12-08,Adi,B420,H2 extra sick,gpt_image_2_6,edit: cat as sick as H1B,0.75,0.0488
+2026-12-08,Adi,B420,B14,flux_3_video,shot 1 drain from dry-spout still,30,1.95
+2026-12-08,Adi,B420,H1 extra pose,flux_3_video,video from approved still,30,1.95
+2026-12-08,Adi,B420,H2 extra sick,flux_3_video,video from approved still,30,1.95
+2026-12-08,Adi,B420,B14,flux_3_video,"shot 2 refill from drain last frame: failed, stream went into the used tank",36,2.34
+2026-12-08,Adi,B420,B14,gpt_image_2_6,refill close-up still t1,0.75,0.0488
+2026-12-08,Adi,B420,B14,gpt_image_2_6,refill close-up still t2,0.75,0.0488
+2026-12-08,Adi,B420,B14,flux_3_video,"drain re-make, visible stream (superseded by the one-clip version)",30,1.95
+2026-12-08,Adi,B420,B14,flux_3_video,"one clip: visible drain then gentle refill, sideways angle",66,4.29
+2026-12-08,Adi,B420,B14,flux_3_video,close-up one clip: small drain under the tray then refill (used tank held still and on-twos in ffmpeg),66,4.29
+2026-12-08,Adi,B420,h2-sick,gpt_image_2_6,redo: two torsos - fresh draw t1,0.75,0.0488
+2026-12-08,Adi,B420,h2-sick,gpt_image_2_6,redo: two torsos - fresh draw t2,0.75,0.0488
+2026-12-08,Adi,B420,h2-sick,flux_3_video,redo: video from one-body still v2 t1,30,1.95
+2026-12-08,Adi,B420,b14,gpt_image_2_6,redo: add mom smiling behind fountain t1,0.75,0.0488
+2026-12-08,Adi,B420,b14,gpt_image_2_6,redo: add mom smiling behind fountain t2,0.75,0.0488
+2026-12-08,Adi,B420,b14,flux_3_video,redo: animate mom only for composite,60,3.9
+2026-12-08,Adi,B420,b9-uti-a,gpt_image_2_6,new idea A macro bacteria,0.75,0.0488
+2026-12-08,Adi,B420,b9-uti-b,gpt_image_2_6,new idea B litter box,0.75,0.0488
+2026-12-08,Adi,B420,b9-uti-c,gpt_image_2_6,new idea C see-through cat,0.75,0.0488
+2026-12-08,Adi,B420,b9-vet,gpt_image_2_6,new vet visit t1,0.75,0.0488
+2026-12-08,Adi,B420,b9-vet,gpt_image_2_6,new vet visit t2,0.75,0.0488
+2026-12-08,Adi,B420,b9-sofa,gpt_image_2_6,new mom on sofa t1,0.75,0.0488
+2026-12-08,Adi,B420,b9-sofa,gpt_image_2_6,new mom on sofa t2,0.75,0.0488
+2026-12-08,Adi,B420,b9-uti-c,gpt_image_2_6,redo: centre the tap (full-frame edit; ignored the note),0.75,0.0488
+2026-12-08,Adi,B420,b9-vet,gpt_image_2_6,redo: real vet clinic t1,0.75,0.0488
+2026-12-08,Adi,B420,b9-vet,gpt_image_2_6,redo: real vet clinic t2,0.75,0.0488
+2026-12-08,Adi,B420,b9-uti-c,gpt_image_2_6,wasted: crop edit sent without the crop attached,0.75,0.0488
+2026-12-08,Adi,B420,b9-uti-c,gpt_image_2_6,wasted: crop edit sent without the crop attached,0.75,0.0488
+2026-12-08,Adi,B420,b9-uti-c,gpt_image_2_6,"redo: centre the tap (crop edit, pasted back) t1",0.75,0.0488
+2026-12-08,Adi,B420,b9-uti-c,gpt_image_2_6,redo: centre the tap (crop edit) t2,0.75,0.0488
+2026-12-08,Adi,B420,b9-sofa,flux_3_video,new: slow push-in on mom at night,30,1.95
+2026-12-08,Adi,B420,b9-uti-c,flux_3_video,new: see-through cat video,30,1.95
+2026-12-08,Adi,B420,b9-vet,flux_3_video,new: vet visit in the clinic,30,1.95
+TOTAL,,B420,,,,2736.75,177.90
