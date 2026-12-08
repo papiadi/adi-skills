@@ -1,0 +1,11 @@
+# Generation presets used so far
+
+Settings recent batches used. At the start of each batch, `/batch-gen` shows these, recommends one from the script and brief, and asks which settings this batch uses. A row is added whenever a batch settles on its settings.
+
+| Batch | Look | Stills | Videos | Notes |
+|---|---|---|---|---|
+| B403 (2026-11-24, example) | flat 2D cartoon song ad | GPT Image 2.6, 9:16, 1K, 1 per card (Nano Banana Pro only when GPT refuses) | Gemini Omni Flash 1.2, image-to-video, 720p, 9:16, silent, the clip's length (3 s minimum) | about 14 credits per 3–4 s video |
+| DEMO-B403 (2026-11-25) | flat 2D cartoon (B403 demo) | GPT Image 2.6, 9:16, 1K, 1 per frame | Gemini Omni Flash 1.2, image-to-video, 720p, 9:16, silent, 5–6 s per card | demo run |
+| B410 (2026-11-26) | flat 2D cartoon song ad (B403 re-cut: new hooks only) | Nano Banana Pro + GPT Image 2.6 pair, 9:16, 1K, 1 each (hooks and references) | Gemini Omni Flash 1.2, image-to-video, 720p, 9:16, silent, 4 s (H5-1 5 s), trimmed to the clip plan; Seedance only as a fallback | B403's Elements reused; one new reference (scene-bathroom) |
+| 2026-11-27 | B410 body re-cut (V2) | Nano Banana Pro + GPT Image 2.6 pair, 9:16, 1K, 1 each | Omni Flash 1.2 only, image-to-video, 720p, 3–4 s, silent (hooks and body) | flat 2D cat comic, B403 Elements |
+| B420 (2026-12-07) | soft clay 3D story (DIRTS imitation), American home | GPT Image 2.6, 9:16, 1K, 2 takes per card | not settled yet | clay look described in words, never the DIRTS frames attached |
