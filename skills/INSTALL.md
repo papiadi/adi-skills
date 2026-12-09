@@ -5,7 +5,7 @@ The editor asked you to install Adi's skills, or to update them. The latest vers
 The editor may already have older versions of these skills, or skills of their own that do the same job in their own way. Their setup is theirs: **look first, propose, and change nothing until they say yes.**
 
 ## 1. Get the latest
-If `~/adi-skills` holds a clone of the repo, run `git -C ~/adi-skills pull`. If not, clone it there: `gh repo clone papiadi/adi-skills ~/adi-skills` (or `git clone`). The skills are in `~/adi-skills/skills/`: batch-gen, prompter, srt, fountain-parts, caption, batch-dna.
+If `~/adi-skills` holds a clone of the repo, run `git -C ~/adi-skills pull`. If not, clone it there: `gh repo clone papiadi/adi-skills ~/adi-skills` (or `git clone`). The skills are in `~/adi-skills/skills/`: batch-gen, prompter, srt, fountain-parts, caption, batch-dna, and update-skills (always install this one: it's how they get updates later).
 
 ## 2. Ask them first (a short interview)
 Before scanning anything, ask the editor in one message, listing Adi's six skills with one line each on what it does (from the repo's README):
@@ -48,4 +48,4 @@ Then ask: "Which of these should I do?" Do only what they approve, skill by skil
 - **Caption:** /caption needs ffmpeg and its own Python; its SKILL.md says how to set them up the first time it runs.
 
 ## 7. Check and report
-Run the tests for whatever you changed, each from inside `~/.claude/skills/`: `python3 batch-gen/test_batch_gen.py`, `python3 srt/test_srt_retext.py`, `python3 prompter/tools/test_tools.py`. Then report what was added, updated, merged and skipped, what of theirs was kept, any conflicts left for them, the test results, and where the backup is. Tell them to restart Claude Code. Most skill folders have a guide PDF; batch-dna and caption are explained in their SKILL.md.
+Run the tests for whatever you changed, each from inside `~/.claude/skills/`: `python3 batch-gen/test_batch_gen.py`, `python3 srt/test_srt_retext.py`, `python3 prompter/tools/test_tools.py`. Then report what was added, updated, merged and skipped, what of theirs was kept, any conflicts left for them, the test results, and where the backup is. Write today's date to `~/.claude/skills/update-skills/last_update.txt` and any pairings they told you ("my /gen-batch is my /batch-gen") to `pairings.md` beside it. Tell them to restart Claude Code, and that from now on `/update-skills` gets them Adi's latest. Most skill folders have a guide PDF; batch-dna and caption are explained in their SKILL.md.
