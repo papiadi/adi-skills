@@ -1,11 +1,11 @@
 # Install or update these skills (for Claude)
 
-The editor asked you to install Adi's skills, or to update them. The latest versions are always in the `skills/` folder of **https://github.com/papiadi/batch-dna-test** (private; if it won't open, the editor asks Adi to add their GitHub username). The batch records are a different repo, Creative-Engine (step 5).
+The editor asked you to install Adi's skills, or to update them. The latest versions are always in the `skills/` folder of **https://github.com/papiadi/adi-skills** (private; if it won't open, the editor asks Adi to add their GitHub username). The batch records are a different repo, Creative-Engine (step 5).
 
 The editor may already have older versions of these skills, or skills of their own that do the same job in their own way. Their setup is theirs: **look first, propose, and change nothing until they say yes.**
 
 ## 1. Get the latest
-If `~/adi-skills` holds a clone of the repo, run `git -C ~/adi-skills pull`. If not, clone it there: `gh repo clone papiadi/batch-dna-test ~/adi-skills` (or `git clone`). The skills are in `~/adi-skills/skills/`: batch-gen, prompter, srt, fountain-parts, caption, batch-dna.
+If `~/adi-skills` holds a clone of the repo, run `git -C ~/adi-skills pull`. If not, clone it there: `gh repo clone papiadi/adi-skills ~/adi-skills` (or `git clone`). The skills are in `~/adi-skills/skills/`: batch-gen, prompter, srt, fountain-parts, caption, batch-dna.
 
 ## 2. Look at what they already have (read only)
 Read every skill in `~/.claude/skills/` (each SKILL.md's name and description) and their `~/.claude/CLAUDE.md`. For each of Adi's skills, find one of these four cases:
