@@ -11,14 +11,14 @@ The team repo's `batches/B419 · Mission-Control-Inside-Your-Cat (Adi)/` (made b
 
 ## Where the records live
 
-All records live in one private team repo on GitHub: **https://github.com/papiadi12/batch-dna-beta**. It already holds B419 (a 2D cartoon dialogue ad) and B422 (a photoreal 3D cutaway demo). Read them as the examples to copy. `example/B419/` in this folder is an offline copy of B419.
+All records live in one private team repo on GitHub: **https://github.com/PureStream-Company/Creative-Engine**. It already holds B419 (a 2D cartoon dialogue ad), B420 (a rough clay story) and B422 (a photoreal 3D cutaway demo). Read them as the examples to copy. `example/B419/` in this folder is an offline copy of B419.
 
-Read `settings.json` in this skill folder (`{"repo": "https://github.com/papiadi12/batch-dna-beta", "dna_folder": "...", "editor": "..."}`). If it is missing, or `dna_folder` has no clone of the repo:
+Read `settings.json` in this skill folder (`{"repo": "https://github.com/PureStream-Company/Creative-Engine", "dna_folder": "...", "editor": "..."}`). If it is missing, or `dna_folder` has no clone of the repo:
 1. Ask once for the editor's name.
-2. Clone the repo with `gh repo clone papiadi12/batch-dna-beta ~/batch-dna` (or `git clone`). If the clone is refused, the editor hasn't been given access yet: tell them to ask Adi to add their GitHub username to the repo, and stop.
+2. Clone the repo with `gh repo clone PureStream-Company/Creative-Engine ~/batch-dna` (or `git clone`). If the clone is refused, the editor hasn't been given access yet: tell them to ask Victoria or Adi to add their GitHub username to the repo, and stop.
 3. Write `settings.json` with the repo, `dna_folder` = the clone, and the editor's name.
 
-Before every read, `git checkout main && git pull --ff-only` in `dna_folder`. A save never goes straight to `main`: it goes to a branch and a pull request that Adi approves (see the wrap-up at the end of the save). Never force-push.
+Before every read, `git checkout main && git pull --ff-only` in `dna_folder`. A save pushes the batch's record straight to `main`; only changes to the shared `rules.md` go to a pull request that Adi merges (see the end of the save). Never force-push.
 
 ## /batch-dna read (at the start of every batch)
 
@@ -33,25 +33,27 @@ Run this before writing any prompt for a new batch, whether it is asked for or n
 Gather from the batch folder (the /batch-gen board state, `prompts.md`, the credit log, the Element ids) and from this chat. Write `<dna_folder>/batches/<batch> · <Name-From-The-Brief> (<editor>)/` (the batch code and name exactly as the brief names them, then the editor from `settings.json` in brackets, for example `B420 · It-Was-Never-Your-Cleaning (Adi)`), with the same layout as the B419 and B422 records:
 
 - `strategy/brief.md`: the script and brief, word for word.
-- `editing/overview.md`: one page on the batch, in the B419 and B422 format: a table with **Status** (the review card, or launched), **Ad names**, **Delivered**, **References**, **Cost** (credits and dollars), **Re-makes**, **Mistakes** and **Brief**; a flowchart of how it was made; the hooks; the four costliest mistakes; the files.
-- `editing/guideline.md`: for the editor: how it was made, the principles to keep, every shot in order.
+- `editing/1_overview.md`: one page on the batch, in the B419 and B422 format: a table with **Status** (the review card, or launched), **Ad names**, **Delivered**, **References**, **Cost** (credits and dollars), **Re-makes**, **Mistakes** and **Brief**; a flowchart of how it was made; the hooks; the four costliest mistakes; the files.
+- `editing/2_guideline.md`: for the editor: how it was made, the principles to keep, every shot in order.
 - `editing/prompts/all_prompts.md`: every prompt sent, by round. Mark the version that was approved for each shot.
 - `editing/anchors/`: one card for each look, character, location and product, each with its Higgsfield Element id.
-- `editing/mistakes.md`: what went wrong, what it cost, and the rule that now prevents it. A mistake counts only if it slowed delivery, added revisions or regenerations, or cost extra credits.
-- `editing/log.csv`: the batch's credit log (`date,editor,batch,shot,model,reason,credits,cost_usd`), with the dollar cost on every row and a TOTAL row. One credit is about $0.065 (B419's rate); say so if a price is estimated.
-- `editing/verdict.md`: the day-14 verdict, left blank as "Not yet" with the editing-side note (credits, re-makes) filled in. The strategist's verdict, spend, ROAS and learning are copied in from the card 14 days after the first spend.
+- `editing/3_mistakes.md`: what went wrong, what it cost, and the rule that now prevents it. A mistake counts only if it slowed delivery, added revisions or regenerations, or cost extra credits.
+- `editing/4_log.csv`: the batch's credit log (`date,editor,batch,shot,model,reason,credits,cost_usd`), with the dollar cost on every row and a TOTAL row. One credit is about $0.065 (B419's rate); say so if a price is estimated.
+- `editing/5_verdict.md`: the day-14 verdict, left blank as "Not yet" with the editing-side note (credits, re-makes) filled in. The strategist's verdict, spend, ROAS and learning are copied in from the card 14 days after the first spend.
 
 Every `.md` file starts with its heading and then one short line, `> **How it works:** …`, saying in plain words what the file is and how it's used. Copy the wording from the same file in an existing record (for example the verdict's: "How the ads did. Fourteen days after the first spend, the strategist's verdict (one of six labels), the spend, the ROAS and the learning are copied here from the ClickUp card. Until then it says "Not yet". The editing side (credits, re-makes) is filled in when the batch is saved.").
 
 Images are never copied into the record. They go in Frame.io (Ads Review › 5. batch-dna › one folder per batch), and the record links them. Where they aren't in Frame.io yet, link where they already live (the batch folder on disk or Drive) and say so in `1_overview.md`.
 
-Then update the shared rules:
+**Post the record.** From an up-to-date `main`, commit only the batch's folder ("<batch> record"), `git pull --rebase`, and `git push` to `main`. No review: the record is the editor's own, and it reaches everyone on their next pull. If the push is refused (no access yet), keep the commit and tell the editor to ask Victoria or Adi for access.
+
+Then suggest changes to the shared rules. They are the one file every editor's Claude reads before every batch, so they get Adi's quick look:
 
 1. Compare this batch's `3_mistakes.md` with `rules.md`.
-2. If a mistake is already a rule, add this batch to "Seen in" and raise "Times".
-3. If a mistake is new and could happen in another batch, list it for the editor with a one-sentence reason, and add it only when they say yes.
-4. **Wrap up as a pull request.** From an up-to-date `main`, make a branch `wrap-up/<batch>`, commit only the batch's folder and `rules.md`, push the branch, and open a PR with `gh pr create --base main --title "<batch> wrap-up: record, mistakes, rule changes"`. The PR body lists the batch's mistakes (one line each, with what they cost), every proposed change to `rules.md` (a count raised, or a new rule with its one-sentence reason), and the totals. Adi reviews and merges it; nothing reaches `main` without that. If the push or the PR is refused (no access yet), keep the branch and commit, and tell the editor to ask Adi for access.
-5. Report the PR link, the totals, and which rules it proposes to change.
+2. If a mistake is already a rule, the change is: add this batch to "Seen in" and raise "Times".
+3. If a mistake is new and could happen in another batch, list it for the editor with a one-sentence reason; it is suggested only when they say yes.
+4. **If there is any change, open a small PR for it.** From `main`, make a branch `rules/<batch>`, change only `rules.md`, push the branch, and open a PR with `gh pr create --base main --title "<batch>: suggested rule changes"`. The PR body lists each change (a count raised, or a new rule with its one-sentence reason and the batches it was seen in). Adi merges it or says no. If nothing changes, there is no PR.
+5. Report the record's link on GitHub, the totals, and the rules PR link (or "no rule changes").
 
 ## Beta limits
 

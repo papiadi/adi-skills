@@ -1,11 +1,11 @@
 # Install or update these skills (for Claude)
 
-The editor asked you to install Adi's skills, or to update them. The latest versions are always in the `skills/` folder of the team repo, **https://github.com/papiadi/batch-dna-test** (private; if it won't open, the editor asks Adi to add their GitHub username).
+The editor asked you to install Adi's skills, or to update them. The latest versions are always in the `skills/` folder of **https://github.com/papiadi/batch-dna-test** (private; if it won't open, the editor asks Adi to add their GitHub username). The batch records are a different repo, Creative-Engine (step 5).
 
 The editor may already have older versions of these skills, or skills of their own that do the same job in their own way. Their setup is theirs: **look first, propose, and change nothing until they say yes.**
 
 ## 1. Get the latest
-If `~/batch-dna` holds a clone of the repo, run `git -C ~/batch-dna pull`. If not, clone it there: `gh repo clone papiadi/batch-dna-test ~/batch-dna` (or `git clone`). The skills are in `~/batch-dna/skills/`: batch-gen, prompter, srt, fountain-parts, caption, batch-dna.
+If `~/adi-skills` holds a clone of the repo, run `git -C ~/adi-skills pull`. If not, clone it there: `gh repo clone papiadi/batch-dna-test ~/adi-skills` (or `git clone`). The skills are in `~/adi-skills/skills/`: batch-gen, prompter, srt, fountain-parts, caption, batch-dna.
 
 ## 2. Look at what they already have (read only)
 Read every skill in `~/.claude/skills/` (each SKILL.md's name and description) and their `~/.claude/CLAUDE.md`. For each of Adi's skills, find one of these four cases:
@@ -36,7 +36,7 @@ Then ask: "Which of these should I do?" Do only what they approve, skill by skil
 
 ## 5. Setup lines (ask before adding)
 - **Credits:** if they don't use /batch-gen to generate, offer to add the block in `skills/credit-logging.md` to `~/.claude/CLAUDE.md`, so their credits are logged the same way.
-- **Batch-dna:** offer to add this line to `~/.claude/CLAUDE.md`: "When a new ad batch starts, run `/batch-dna read` before writing any prompt. When a batch is finished, offer `/batch-dna save <batch>`." Then run the first-time setup in `batch-dna/SKILL.md`; the records live in the same clone, `~/batch-dna`.
+- **Batch-dna:** offer to add this line to `~/.claude/CLAUDE.md`: "When a new ad batch starts, run `/batch-dna read` before writing any prompt. When a batch is finished, offer `/batch-dna save <batch>`." Then run the first-time setup in `batch-dna/SKILL.md`: it clones the team's records repo, https://github.com/PureStream-Company/Creative-Engine, to `~/batch-dna` (access comes from Victoria or Adi).
 - **Caption:** /caption needs ffmpeg and its own Python; its SKILL.md says how to set them up the first time it runs.
 
 ## 6. Check and report
