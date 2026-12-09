@@ -1,6 +1,6 @@
 # Adi's skills
 
-> **How it works:** The latest version of every skill Adi uses to make PureStream ads. It updates at the end of each day or batch. To install or update, tell Claude Code: "Install the skills from https://github.com/papiadi/adi-skills, following skills/INSTALL.md". It checks what you already have, shows you a plan, and changes nothing until you say yes.
+> **How it works:** The latest version of every skill Adi uses to make PureStream ads. It updates at the end of each day or batch. To install or update, tell Claude Code: "Install the skills from https://github.com/papiadi/adi-skills, following skills/INSTALL.md". It checks what you already have, shows you a plan, and changes nothing until you say yes. After that, `/update-skills` keeps you current.
 
 ## Getting started, step by step
 
@@ -14,6 +14,7 @@
 5. **Read its plan.** Claude scans only what you named, compares your version with Adi's feature by feature, and shows one line per skill: add it, update it, fill in what yours is missing, or leave it alone, with what of yours stays.
 6. **Say which ones to do.** Nothing changes until you say yes, skill by skill. Everything it touches is backed up first.
 7. **Restart Claude Code.** Then open each skill's guide below to see it in action.
+8. **From then on, type `/update-skills`** whenever you want Adi's latest. It shows what changed and asks first.
 
 ## FAQ
 
@@ -24,7 +25,7 @@ No. You tell Claude which of your skills matches which of Adi's. It lists what e
 Claude updates it to the latest and keeps every change you made yourself. If one of your changes clashes with the new version, it keeps yours and asks you.
 
 **How do I get updates later?**
-Say the same line again: "Install the skills from https://github.com/papiadi/adi-skills, following skills/INSTALL.md". It only offers what changed.
+Type `/update-skills` in Claude Code. It pulls Adi's latest, tells you in plain words what changed since your last update ("/prompter: AquaOne facts corrected"), and asks which ones to take. Your own changes stay. If nothing changed, it says so.
 
 **How often does this repo change?**
 At the end of Adi's day or batch, when a skill changed. Not after every small edit.
@@ -53,6 +54,7 @@ Each skill below says what it does and how it helped on a real PureStream batch.
 | [/srt](#srt) | fixes auto captions to the script's exact words |
 | [/caption](#caption) | burns captions into the finished ad in Adi's style |
 | [/batch-dna](#batch-dna) | saves each finished batch so the next one learns from it |
+| `/update-skills` | gets Adi's latest versions, asks before changing anything |
 
 ---
 
