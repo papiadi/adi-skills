@@ -30,6 +30,9 @@ Type `/update-skills` in Claude Code. It pulls Adi's latest, tells you in plain 
 **How often does this repo change?**
 At the end of Adi's day or batch, when a skill changed. Not after every small edit.
 
+**Can I pick which skills to install?**
+Yes. Claude's plan lists each skill on its own line, and you say which ones to install, for example "just /srt and /caption". The rest are left out, and you can add them any time with `/update-skills`. Updates work the same way: you pick which ones to take.
+
 **Do I have to use all of them?**
 No. Install the ones you want. If you generate with your own tool instead of /batch-gen, Claude can add a short credit-logging note to your setup so your credits are still counted the same way.
 
