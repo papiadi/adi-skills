@@ -1,6 +1,6 @@
 # Adi's skills
 
-> **How it works:** The latest version of every skill Adi uses to make PureStream ads. It updates at the end of each day or batch. To install or update, tell Claude Code: "Install the skills from https://github.com/papiadi/batch-dna-test, following skills/INSTALL.md". It checks what you already have, shows you a plan, and changes nothing until you say yes.
+> **How it works:** The latest version of every skill Adi uses to make PureStream ads. It updates at the end of each day or batch. To install or update, tell Claude Code: "Install the skills from https://github.com/papiadi/adi-skills, following skills/INSTALL.md". It checks what you already have, shows you a plan, and changes nothing until you say yes.
 
 Each skill below says what it does and how it helped on a real PureStream batch. Click a guide's picture for the full PDF.
 
