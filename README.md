@@ -2,6 +2,47 @@
 
 > **How it works:** The latest version of every skill Adi uses to make PureStream ads. It updates at the end of each day or batch. To install or update, tell Claude Code: "Install the skills from https://github.com/papiadi/adi-skills, following skills/INSTALL.md". It checks what you already have, shows you a plan, and changes nothing until you say yes.
 
+## Getting started, step by step
+
+1. **Get access.** Send Adi your GitHub username so he can add you to this repo. For `/batch-dna` you also need access to [Creative-Engine](https://github.com/PureStream-Company/Creative-Engine); ask Victoria or Adi.
+2. **Connect the tools** in claude.ai › Settings › Connectors: Higgsfield, Miro, ClickUp and Frame.io. ElevenLabs, HeyGen and Suno are optional.
+3. **Tell Claude Code:** "Install the skills from https://github.com/papiadi/adi-skills, following skills/INSTALL.md".
+4. **Answer its three questions.** Before it looks at anything, Claude asks:
+   - Do you already have any of these skills, maybe an older version from Adi?
+   - Do you use a skill, a saved prompt or a Claude project of your own that does the same job as one of these? Which one matches which?
+   - Is there anything in your own version you'd never want to lose?
+5. **Read its plan.** Claude scans only what you named, compares your version with Adi's feature by feature, and shows one line per skill: add it, update it, fill in what yours is missing, or leave it alone, with what of yours stays.
+6. **Say which ones to do.** Nothing changes until you say yes, skill by skill. Everything it touches is backed up first.
+7. **Restart Claude Code.** Then open each skill's guide below to see it in action.
+
+## FAQ
+
+**I already have my own version of one of these. Will it be overwritten?**
+No. You tell Claude which of your skills matches which of Adi's. It lists what each one does that the other doesn't, and offers three choices: keep yours and add only the missing pieces, install Adi's next to yours, or switch to Adi's with your extras carried over. It does only what you pick.
+
+**What if I have an older version from Adi's zip?**
+Claude updates it to the latest and keeps every change you made yourself. If one of your changes clashes with the new version, it keeps yours and asks you.
+
+**How do I get updates later?**
+Say the same line again: "Install the skills from https://github.com/papiadi/adi-skills, following skills/INSTALL.md". It only offers what changed.
+
+**How often does this repo change?**
+At the end of Adi's day or batch, when a skill changed. Not after every small edit.
+
+**Do I have to use all of them?**
+No. Install the ones you want. If you generate with your own tool instead of /batch-gen, Claude can add a short credit-logging note to your setup so your credits are still counted the same way.
+
+**Where do my batch records go?**
+`/batch-dna` saves them to the team repo, Creative-Engine, in your own batch folders. They post straight away; only a suggested shared rule goes to Adi for a quick look.
+
+**Does it work on Windows?**
+Yes, with Claude Code and Python installed. /caption also needs ffmpeg, and it uses Arial Bold where the Mac uses Helvetica.
+
+**Something broke or looks wrong.**
+Your previous versions are in `~/.claude/skills/_backup-<date>/`. Tell Claude to put a skill back from there, and message Adi.
+
+## The skills
+
 Each skill below says what it does and how it helped on a real PureStream batch. Click a guide's picture for the full PDF.
 
 | Skill | What it's for |
