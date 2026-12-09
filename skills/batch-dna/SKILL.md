@@ -30,7 +30,7 @@ Run this before writing any prompt for a new batch, whether it is asked for or n
 
 ## /batch-dna save <batch> (when a batch is finished)
 
-Gather from the batch folder (the /batch-gen board state, `prompts.md`, the credit log, the Element ids) and from this chat. Write `<dna_folder>/batches/<batch> · <Name-From-The-Brief> (<editor>)/` (the batch code and name exactly as the brief names them, then the editor from `settings.json` in brackets, for example `B420 · It-Was-Never-Your-Cleaning (Adi)`), with the same layout as the B419 and B422 records:
+Gather from the batch folder (the /batch-gen board state, `prompts.md`, the credit log, the Element ids) and from this chat. Write `<dna_folder>/batches/<batch> · <Name-From-The-Brief> (<editor>)/` (the batch code and name exactly as the brief names them, then the editor from `settings.json` in brackets, for example `B420 · It-Was-Never-Your-Cleaning (Adi)`), with the same layout as the B419 and B422 records. **The folder may already exist:** the strategy side (Leo's Claude) makes `<batch> · <Name>/strategy/` at the brief, without an editor. Look for a folder starting with `<batch> ·`; if there is one, use it, and if its name has no editor, rename it with `git mv` to add ` (<editor>)`. Never make a second folder for the same batch, and never write in `strategy/` except to add `brief.md` when it is missing:
 
 - `strategy/brief.md`: the script and brief, word for word.
 - `editing/1_overview.md`: one page on the batch, in the B419 and B422 format: a table with **Status** (the review card, or launched), **Ad names**, **Delivered**, **References**, **Cost** (credits and dollars), **Re-makes**, **Mistakes** and **Brief**; a flowchart of how it was made; the hooks; the four costliest mistakes; the files.
