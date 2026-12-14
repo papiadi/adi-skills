@@ -12,6 +12,7 @@ For an update, replace the whole folder with the new one but keep your `settings
 ## 2. What you need
 - **Claude Code**, signed in to claude.ai (the review page is a private claude.ai page). It doesn't work in the Claude app or on claude.ai.
 - **Python** (Windows: from python.org or the Microsoft Store).
+- **ffmpeg**, which `recheck.py` uses to check every still and clip before you see them (Mac: `brew install ffmpeg`; Windows: `winget install ffmpeg`). Check it with `ffmpeg -version`.
 - **A Higgsfield connection** signed in to the Higgsfield account that should pay for your generations:
   - If that's the account on your claude.ai connectors, nothing to do.
   - If your Claude account is shared but your Higgsfield account isn't, add your own connection on your computer. Sign in to higgsfield.ai in your browser with your account first, then paste this into Claude Code: *Add a Higgsfield MCP server to my user-level Claude Code config: name "higgsfield-<team>", transport "http", URL "https://mcp.higgsfield.ai/mcp". Keep everything else in the file. Then tell me how to authenticate it.* Then type `/mcp`, pick it, and choose Authenticate.
@@ -26,6 +27,6 @@ Every run goes in the same order: it checks the Higgsfield account, asks for you
 
 1. It asks for the batch's settings (still model, video model, clip lengths) with a recommendation.
 2. If the batch uses character or scene references (song ads, dramas), it asks whether to make the missing ones first. On yes, the review page shows only the references; approve them, type **check**, and each approved reference is saved as an Element and in the batch's `references/` folder. When they're all done, it says so, and the next **check** starts the frames, which use those references.
-3. It makes the stills and gives you the review page link.
+3. It makes the stills, checks every one with `recheck.py` and re-makes the ones that fail, then gives you the review page link.
 4. On the page: click a thumbnail to choose a version, write a note and press **Send note**, press **Approve**, or press **Make video**. There's a search box and a Show filter.
 5. Type **check** in chat. It re-makes what you noted, makes the videos you queued, and saves every finished file to `Downloads/<batch>-new-clips/`.

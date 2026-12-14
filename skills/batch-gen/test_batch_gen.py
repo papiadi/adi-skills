@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as d:
     check(fetch.downloads_dir("B9").parts[-2:] == ("Downloads", "B9-new-clips"), "batch folder lives in Downloads")
 skill = (HERE / "SKILL.md").read_text(encoding="utf-8")
 check(not re.search(r"asset-generation/|/Users/|_practices/|\bsips\b|\bcurl\b", skill), "the skill reaches nothing outside its own folder and uses no Mac-only command")
-for f in ["review_page.html", "presets.md", "fetch.py", "overview.py", "settings.example.json", "SETUP.md"]:
+for f in ["review_page.html", "presets.md", "fetch.py", "overview.py", "settings.example.json", "SETUP.md", "recheck.py"]:
     check((HERE / f).exists() and f in skill + (HERE / "SETUP.md").read_text(encoding="utf-8"), f"{f} ships and is referenced")
 page = (HERE / "review_page.html").read_text(encoding="utf-8")
 check("window.claude" in page and "fetch(" in page, "page template is the live one")

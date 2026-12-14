@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rough Cut Review</title>
+<style>
+  :root{--bg:#14121a;--panel:#1d1a25;--line:#2e2a38;--text:#ece9f2;--dim:#a7a1b5;--accent:#8fb4ff;--warn:#ffb36b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:24px}
+  h1{font-size:24px;margin:0 0 4px}
+  #subtitle{color:var(--dim);margin:0 0 20px}
+  .wrap{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:28px;align-items:start}
+  @media (max-width:820px){.wrap{grid-template-columns:1fr}}
+  video{width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;display:block}
+  .now{margin-top:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+  .now b{font-variant-numeric:tabular-nums}
+  .help{color:var(--dim);font-size:15px;margin:0 0 14px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .stamp{font-size:14px;color:var(--accent);margin-bottom:6px;font-variant-numeric:tabular-nums}
+  textarea{width:100%;min-height:84px;resize:vertical;background:#100e15;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+  button{background:#2a2636;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+  button.primary{background:var(--accent);color:#0d1020;border-color:var(--accent);font-weight:600}
+  button:disabled{opacity:.5;cursor:default}
+  .hint{color:var(--dim);font-size:14px}
+  h2{font-size:18px;margin:24px 0 10px}
+  ol{list-style:none;margin:0;padding:0}
+  li.c{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  li.c .meta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  li.c .t{color:var(--accent);background:none;border:none;padding:0;font-variant-numeric:tabular-nums;font-weight:600}
+  li.c .clip{color:var(--dim);font-size:14px}
+  li.c .txt{margin-top:4px;white-space:pre-wrap}
+  li.c .del{margin-left:auto;font-size:13px;padding:2px 8px}
+  li.c.old{opacity:.6}
+  li.c .old-tag{color:var(--warn);font-size:13px}
+  #status{color:var(--warn)}
+  .nodict .mic{display:none}
+</style>
+</head>
+<body class="nodict">
+<main>
+  <h1 id="title">Rough cut</h1>
+  <p id="subtitle"></p>
+  <p id="status" role="status"></p>
+  <div class="wrap">
+    <div>
+      <video id="v" controls playsinline preload="metadata"></video>
+      <div class="now" aria-live="polite">Now playing: <b id="nowt">0:00</b> · <span id="nowc">–</span></div>
+    </div>
+    <div>
+      <p class="help">Play the cut. When something needs fixing, start typing: the video pauses and your comment is pinned to that moment and the clip on screen. Press <b>Add comment</b> (or Cmd/Ctrl+Enter). Click a time in the list to jump back to it. When you're done, type <b>check</b> in the chat.</p>
+      <div class="box">
+        <div class="stamp" id="stamp">Comment at 0:00 · –</div>
+        <label for="note" class="hint">Your comment</label>
+        <textarea id="note" placeholder="What should change here?"></textarea>
+        <div class="row">
+          <button class="primary" id="add" type="button">Add comment</button>
+          <button class="mic" id="mic" type="button" aria-pressed="false"><span>Speak</span></button>
+          <span class="hint" id="hint"></span>
+        </div>
+      </div>
+      <h2 id="count">Comments</h2>
+      <ol id="list"></ol>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  const v=document.getElementById('v'),note=document.getElementById('note'),list=document.getElementById('list');
+  let db=null,canWrite=true,meta=null,cuts=[],comments={},pinned=null,dict=null,listening=false;
+  const fmt=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=Math.floor(t%60),d=Math.floor((t%1)*10);return m+':'+String(s).padStart(2,'0')+'.'+d};
+  const cutAt=t=>cuts.find(c=>t>=c.t0&&t<c.t1)||cuts[cuts.length-1]||null;
+  const setStatus=s=>{document.getElementById('status').textContent=s};
+  function paintNow(){const c=cutAt(v.currentTime);document.getElementById('nowt').textContent=fmt(v.currentTime);document.getElementById('nowc').textContent=c?c.label:'–';if(pinned===null)paintStamp(v.currentTime)}
+  function paintStamp(t){const c=cutAt(t);document.getElementById('stamp').textContent='Comment at '+fmt(t)+' · '+(c?c.label:'–')}
+  v.addEventListener('timeupdate',paintNow);v.addEventListener('seeked',paintNow);
+  function pin(){if(pinned===null){pinned=v.currentTime;v.pause();paintStamp(pinned)}}
+  note.addEventListener('focus',()=>{if(note.value.trim())pin()});
+  note.addEventListener('input',()=>{if(note.value.trim())pin();else{pinned=null;paintNow()}});
+  note.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();add()}});
+  document.getElementById('add').addEventListener('click',add);
+  async function add(){const text=note.value.trim(),hint=document.getElementById('hint');if(!text)return;
+    if(!db||!canWrite){hint.textContent='Comments need edit access.';return}
+    const t=pinned===null?v.currentTime:pinned,c=cutAt(t);const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{await db.doc('comments/'+id).set({t:Math.round(t*100)/100,card:c?c.card:'',label:c?c.label:'',text,cut:meta&&meta.version||1,at:new Date().toISOString(),done:false});
+      note.value='';pinned=null;hint.textContent='Added.';paintNow();setTimeout(()=>{hint.textContent=''},1500)}catch(e){hint.textContent='Could not save the comment. Try again.'}}
+  function render(){const arr=Object.entries(comments).map(([id,d])=>({id,...d})).sort((a,b)=>(b.cut||1)-(a.cut||1)||a.t-b.t);
+    const cur=meta&&meta.version||1;document.getElementById('count').textContent=arr.filter(x=>(x.cut||1)===cur).length+' comments on this cut';
+    list.textContent='';arr.forEach(x=>{const li=document.createElement('li');li.className='c'+((x.cut||1)!==cur?' old':'');
+      const m=document.createElement('div');m.className='meta';const tb=document.createElement('button');tb.className='t';tb.type='button';tb.textContent=fmt(x.t);tb.setAttribute('aria-label','Jump to '+fmt(x.t));tb.addEventListener('click',()=>{v.currentTime=x.t;v.focus()});
+      const cl=document.createElement('span');cl.className='clip';cl.textContent=x.label||x.card||'';m.append(tb,cl);
+      if((x.cut||1)!==cur){const o=document.createElement('span');o.className='old-tag';o.textContent='on cut '+(x.cut||1);m.append(o)}
+      if(canWrite){const d=document.createElement('button');d.className='del';d.type='button';d.textContent='Delete';d.addEventListener('click',()=>{db.doc('comments/'+x.id).delete().catch(()=>{})});m.append(d)}
+      const tx=document.createElement('div');tx.className='txt';tx.textContent=x.text;li.append(m,tx);list.append(li)})}
+  async function startDict(){try{dict=await window.claude.use('dictation')}catch(e){dict=null}if(!dict)return;document.body.classList.remove('nodict');
+    const mic=document.getElementById('mic');
+    mic.addEventListener('click',()=>{if(listening){dict.stop().catch(()=>{});return}pin();dict.start().then(()=>{listening=true;mic.setAttribute('aria-pressed','true');mic.querySelector('span').textContent='Stop speaking'}).catch(()=>{document.getElementById('hint').textContent='Speaking did not start. Try again.'})});
+    dict.onFinal(({text})=>{note.value+=(note.value.trim()?' ':'')+String(text).trim();note.dispatchEvent(new Event('input'))});
+    dict.onState(({state})=>{if(state==='idle'){listening=false;mic.setAttribute('aria-pressed','false');mic.querySelector('span').textContent='Speak'}})}
+  (async function start(){
+    try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+    startDict();
+    if(!db){setStatus('Open this page on claude.ai while signed in to watch the cut and comment.');return}
+    try{const u=await window.claude.use('user');if(u){const w=await u.can('data.write');if(w===false)canWrite=false}}catch(e){}
+    db.doc('meta/cut').onSnapshot(s=>{const m=s.exists?s.data():null;if(!m){setStatus('The cut is not up yet.');return}setStatus('');
+      const changed=!meta||meta.video!==m.video;meta=m;cuts=Array.isArray(m.cuts)?m.cuts:[];
+      if(m.title)document.getElementById('title').textContent=m.title;document.getElementById('subtitle').textContent=m.subtitle||'';
+      if(changed&&typeof m.video==='string'&&m.video.startsWith('/_blob/'))v.src=m.video;render();paintNow()},()=>setStatus('The cut could not be loaded. Reload the page.'));
+    db.collection('comments').onSnapshot(snap=>{const n={};snap.docs.forEach(d=>{if(d.exists)n[d.id]=d.data()});comments=n;render()},()=>{});
+  })();
+})();
+</script>
+</body>
+</html>
