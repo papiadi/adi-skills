@@ -102,6 +102,44 @@ def test_starred_words_are_red_and_take_no_space():
     assert C.wrap(cap['words']) == ['That *Pink Film* Is Bacteria']
 
 
+def test_hook_without_headline_shows_its_own_line_until_its_bridge_ends():
+    # B429 (Adi, 2026-12-15): hook 1A's brief says "Caption: none"; its caption is the hook's own line, static from its
+    # first word to the end of its bridge. The bridge says "I'm a country vet" before hook 1B does, and 1B's
+    # headline must still start on 1B's own words.
+    words = [(w, i * 0.4, i * 0.4 + 0.3, 0.9) for i, w in enumerate(
+        "Stop changing the filter I'm a country vet I've seen it "
+        "I'm a country vet and I'll tell you true Nobody told you".split())]
+    caps = C.time_captions(C.parse_splits(
+        "[Stop changing | the filter] Stop changing the filter I'm a country vet I've seen it\n"
+        "[Your Cat's Fountain | Is Making Her Sick] I'm a country vet and I'll tell you true\n"
+        "Nobody told you"), words)
+    second_im = [w[1] for w in words if w[0] == "I'm"][1]
+    assert caps[0]['static'] and caps[0]['show'] == [0.0, second_im]   # hook 1A holds until hook 1B starts
+    assert caps[1]['static'] and caps[1]['show'][0] == second_im
+
+
+def test_outline_style_has_no_box_and_cream_text_in_a_dark_outline():
+    # B429's brief (2026-12-15): large cream type with a dark outline, easy to read for older eyes.
+    import numpy as np
+    from PIL import Image
+    try:
+        C.set_style('outline')
+        with tempfile.TemporaryDirectory() as d:
+            bw, bh = C.caption_png(['Lie one: if it moves,', "it's clean."], os.path.join(d, 'o.png'))
+            im = np.array(Image.open(os.path.join(d, 'o.png')))
+        big = C.text_w('Lie one: if it moves,')
+    finally:
+        C.set_style('box')
+    assert big > C.text_w('Lie one: if it moves,')                   # larger than the house style
+    assert im[0, 0, 3] == 0 and im[-1, -1, 3] == 0                   # corners clear: no box behind the text
+    opaque = im[..., 3] > 200
+    white = opaque & (im[..., :3].min(-1) > 250)
+    cream = opaque & (im[..., 0] > 240) & (im[..., 2] < 230) & (im[..., 2] > 180)
+    dark = opaque & (im[..., :3].max(-1) < 60)
+    assert white.sum() == 0 and cream.sum() > 2000 and dark.sum() > 2000
+    assert (im[..., 3] > 0).mean() < 0.6                             # mostly see-through
+
+
 if __name__ == '__main__':
     fns = [v for k, v in dict(globals()).items() if k.startswith('test_')]
     for f in fns: f()

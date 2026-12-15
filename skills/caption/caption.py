@@ -3,9 +3,11 @@
 Steps (each a subcommand; the work folder holds every intermediate file):
   prep   <video> <work> [--end S]  audio, word timings (faster-whisper), shot cuts, contact sheets per shot
   time   <work>                     reads <work>/splits.txt, matches it to the voice, writes caps.json
-  render <work>                     reads <work>/positions.json, writes guide.mp4 (safe zone on) and
-                                    captioned.mp4 (safe zone off), plus check sheets chk*.jpg
+  render <work> [--style outline]   reads <work>/positions.json, writes guide.mp4 (safe zone on) and
+                                    captioned.mp4 (safe zone off), plus check sheets chk*.jpg; --style outline draws
+                                    large cream text with a dark outline instead of the white boxes
 splits.txt: one script sentence per line, captions split by " / ", lines inside a caption by " | ".
+  "[Caption] hook words" is a hook's one static caption; a hook with "Caption: none" shows its own spoken line the same way.
 positions.json: {"<shot index>": y_centre, ..., "cap<k>": y_centre for each static hook caption k}; x is always centred.
   A value {"y": Y, "full_width": true} lets that caption use the safe zone's full width over the right strip (only when Adi placed it there).
 Run with this folder's .venv python. faster-whisper and OpenCV clash in one process, so each step imports only what it needs.
@@ -20,6 +22,12 @@ SNAP = 0.4              # a caption change this close to a shot cut moves onto t
 FONT_PATH, FONT_INDEX, FONT_SIZE = '/System/Library/Fonts/Helvetica.ttc', 1, 62   # Helvetica Bold
 LINE_H, PAD_X, PAD_Y, RADIUS = 66, 26, 16, 22
 RED = (225, 0, 0, 255)                          # highlighted hook words
+# box: Adi's Premiere preset, black text on white shapes (B420, 2026-12-08), the default.
+# outline: for a brief that asks for it, large cream text with a dark outline and no box (B429, 2026-12-15).
+STYLES = {'box': dict(FONT_SIZE=62, LINE_H=66, PAD_X=26, PAD_Y=16),
+          'outline': dict(FONT_SIZE=70, LINE_H=80, PAD_X=10, PAD_Y=10)}
+STYLE = 'box'
+CREAM, DARK, STROKE = (255, 243, 214, 255), (25, 18, 10, 255), 6
 SCENE = 0.25            # ffmpeg scene-change threshold for shot cuts
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAFEZONE = os.path.join(HERE, 'safezone.png')
@@ -27,6 +35,11 @@ SAFEZONE = os.path.join(HERE, 'safezone.png')
 
 NUMS = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7', 'eight': '8',
         'nine': '9', 'ten': '10', 'eleven': '11', 'twelve': '12'}
+
+
+def set_style(name):
+    global STYLE
+    STYLE = name; globals().update(STYLES[name])
 
 
 def norm(s):
@@ -184,6 +197,18 @@ def caption_png(lines, path):
     font = ImageFont.truetype(FONT_PATH, FONT_SIZE, index=FONT_INDEX)
     ws = [text_w(l, font) + 2 * PAD_X for l in lines]
     bw, bh = max(ws), len(lines) * LINE_H + 2 * PAD_Y
+    if STYLE == 'outline':                          # no background: cream letters inside a dark outline
+        im = Image.new('RGBA', (bw, bh), (0, 0, 0, 0)); t = ImageDraw.Draw(im)
+        for i, l in enumerate(lines):
+            plain = l.replace('*', ''); lw = text_w(plain, font)
+            x0, y = (bw - lw) / 2 - font.getbbox(plain)[0], PAD_Y + i * LINE_H + LINE_H / 2
+            done = ''
+            for j, part in enumerate(l.split('*')):
+                if part:
+                    t.text((x0 + font.getlength(done), y), part, font=font, fill=RED if j % 2 else CREAM, anchor='lm',
+                           stroke_width=STROKE, stroke_fill=DARK)
+                done += part
+        im.save(path); return bw, bh
     pad = RADIUS + 2
     m = np.zeros((bh + 2 * pad, bw + 2 * pad), np.uint8)
     for i, w in enumerate(ws):
@@ -269,6 +294,7 @@ def cmd_render(a):
     import numpy as np
     from PIL import Image
     CX = 540                                                   # captions are always centred (Adi, B420 2026-12-08)
+    set_style(a.style)
     caps = json.load(open(os.path.join(a.work, 'caps.json')))
     sh = json.load(open(os.path.join(a.work, 'shots.json')))
     pos = json.load(open(os.path.join(a.work, 'positions.json')))
@@ -331,8 +357,9 @@ def cmd_check(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     p = sp.add_parser('prep'); p.add_argument('video'); p.add_argument('work'); p.add_argument('--end', type=float)
-    for name in ['time', 'render', '_transcribe', '_sheets', '_check']:
+    for name in ['time', '_transcribe', '_sheets', '_check']:
         sp.add_parser(name).add_argument('work')
+    p = sp.add_parser('render'); p.add_argument('work'); p.add_argument('--style', choices=list(STYLES), default='box')
     a = ap.parse_args()
     {'prep': cmd_prep, 'time': cmd_time, 'render': cmd_render, '_transcribe': cmd_transcribe,
      '_sheets': cmd_sheets, '_check': cmd_check}[a.cmd](a)

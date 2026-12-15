@@ -25,6 +25,7 @@ CHECKLIST_VIDEO = [
     "Particles, dust or droplets fly that the shot never asked for (chalk dust).",
     "Faces smile or grin on a line that is worried, sad or disgusted.",
     "Mouths move on a b-roll clip where nobody should talk or sing.",
+    "A word is heard in the clip's sound (sung or spoken) while the singer's mouth is shut: every heard word needs a moving mouth on its frames.",
     "Faces, hands, paws or products morph, melt, gain or lose fingers or parts.",
     "Text or writing changes shape between frames.",
     "Things or people appear or vanish mid-shot.",
