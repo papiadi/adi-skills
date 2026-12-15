@@ -5,7 +5,10 @@ Steps (each a subcommand; the work folder holds every intermediate file):
   time   <work>                     reads <work>/splits.txt, matches it to the voice, writes caps.json
   render <work> [--style outline]   reads <work>/positions.json, writes guide.mp4 (safe zone on) and
                                     captioned.mp4 (safe zone off), plus check sheets chk*.jpg; --style outline draws
-                                    large cream text with a dark outline instead of the white boxes
+                                    large cream text with a dark outline instead of the white boxes;
+                                    --karaoke (outline only) lights up each word while it is sung
+tx.json, the word timings [[word, start, end, probability], ...], can come from a closer source than prep's: for a song,
+time each word against the isolated voice and write the file yourself before `time`.
 splits.txt: one script sentence per line, captions split by " / ", lines inside a caption by " | ".
   "[Caption] hook words" is a hook's one static caption; a hook with "Caption: none" shows its own spoken line the same way.
 positions.json: {"<shot index>": y_centre, ..., "cap<k>": y_centre for each static hook caption k}; x is always centred.
@@ -28,6 +31,9 @@ STYLES = {'box': dict(FONT_SIZE=62, LINE_H=66, PAD_X=26, PAD_Y=16),
           'outline': dict(FONT_SIZE=70, LINE_H=80, PAD_X=10, PAD_Y=10)}
 STYLE = 'box'
 CREAM, DARK, STROKE = (255, 243, 214, 255), (25, 18, 10, 255), 6
+GOLD = (255, 196, 0, 255)                       # the word being sung (--karaoke)
+POP = 0.05                                      # how much bigger it gets; less where the line has no room
+WORD_GAP = 0                                    # extra px between words; --karaoke uses 12, less where the line would not fit
 SCENE = 0.25            # ffmpeg scene-change threshold for shot cuts
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAFEZONE = os.path.join(HERE, 'safezone.png')
@@ -50,7 +56,7 @@ def norm(s):
 def text_w(s, font=None):
     from PIL import ImageFont
     font = font or ImageFont.truetype(FONT_PATH, FONT_SIZE, index=FONT_INDEX)
-    s = s.replace('*', ''); b = font.getbbox(s); return b[2] - b[0]
+    s = s.replace('*', ''); b = font.getbbox(s); return b[2] - b[0] + WORD_GAP * s.count(' ')
 
 
 def wrap(words, max_px=MAX_LINE_PX, lines=None):
@@ -107,10 +113,11 @@ def time_captions(caps, words, end=None, cuts=()):
     for k, c in enumerate(caps):
         for w in c.get('match', c['words']):
             sw.append(norm(w)); own.append(k)
-    st, en = {}, {}
+    st, en, heard = {}, {}, {}
     for a, b, n in difflib.SequenceMatcher(None, sw, tw, autojunk=False).get_matching_blocks():
         for t in range(n):
             k = own[a + t]; st.setdefault(k, words[b + t][1]); en[k] = words[b + t][2]
+            heard[a + t] = [words[b + t][1], words[b + t][2]]
     missing = [k for k in range(len(caps)) if k not in st]
     if missing:
         raise ValueError('no spoken match for captions: ' + ', '.join(' '.join(caps[k]['words']) for k in missing))
@@ -118,11 +125,34 @@ def time_captions(caps, words, end=None, cuts=()):
         near = [c for c in cuts if abs(c - st[k]) <= SNAP and c > st[k - 1] + 0.2]
         if near:
             st[k] = min(near, key=lambda c: abs(c - st[k]))
+    if st[0] <= SNAP:
+        st[0] = 0.0                                            # a video that opens on its caption has it from the first frame
     for k, c in enumerate(caps):
         nxt = st[k + 1] if k + 1 < len(caps) else en[k] + 0.5
         t1 = nxt if end is None else min(nxt, end)
         c['show'] = [round(st[k], 3), round(t1, 3)]
+        c['sung'] = sung_words(c, [heard.get(i) for i in range(len(own)) if own[i] == k])
     return caps
+
+
+def sung_words(c, heard):
+    """[start, end] of every word the caption shows, for --karaoke. A word the voice timing missed shares the gap between
+    its neighbours. A hook headline whose words are not what is sung gets None: nothing lights up."""
+    shown, said = [norm(w) for w in c['words']], [norm(w) for w in c.get('match', c['words'])]
+    at = next((i for i in range(len(said) - len(shown) + 1) if said[i:i + len(shown)] == shown), None)
+    if at is None:
+        return None
+    w = [h and list(h) for h in heard[at:at + len(shown)]]
+    if not any(w):
+        return None
+    for i in range(len(w)):
+        if w[i] is None:
+            j = next((j for j in range(i, len(w)) if w[j]), None)
+            a = w[i - 1][1] if i else w[j][0] - 0.25 * j
+            b = w[j][0] if j is not None else a + 0.25 * (len(w) - i)
+            step = max(0, b - a) / ((j if j is not None else len(w)) - i)
+            w[i] = [a, a + step]
+    return [[round(a, 3), round(b, 3)] for a, b in w]
 
 
 def cmd_prep(a):
@@ -204,10 +234,11 @@ def caption_png(lines, path):
             x0, y = (bw - lw) / 2 - font.getbbox(plain)[0], PAD_Y + i * LINE_H + LINE_H / 2
             done = ''
             for j, part in enumerate(l.split('*')):
-                if part:
-                    t.text((x0 + font.getlength(done), y), part, font=font, fill=RED if j % 2 else CREAM, anchor='lm',
-                           stroke_width=STROKE, stroke_fill=DARK)
-                done += part
+                for piece in re.findall(r'\S+\s*|\s+', part) if WORD_GAP else [part]:
+                    if piece:
+                        t.text((x0 + font.getlength(done) + WORD_GAP * done.count(' '), y), piece, font=font, fill=RED if j % 2 else CREAM,
+                               anchor='lm', stroke_width=STROKE, stroke_fill=DARK)
+                    done += piece
         im.save(path); return bw, bh
     pad = RADIUS + 2
     m = np.zeros((bh + 2 * pad, bw + 2 * pad), np.uint8)
@@ -233,6 +264,76 @@ def caption_png(lines, path):
                 t.text((x0 + font.getlength(done), y), part, font=font, fill=RED if j % 2 else (0, 0, 0, 255), anchor='lm')
             done += part
     im.save(path); return bw, bh
+
+
+def lit_frames(sung, f_end, fps):
+    """[first, last] frame each word is lit: from the frame it starts on until the next word starts, or a little past its
+    own end when the singer pauses."""
+    on = [int(a * fps + 1e-6) for a, _ in sung]
+    out = []
+    for i, (a, b) in enumerate(sung):
+        stop = round((b + 0.15) * fps)
+        if i + 1 < len(sung):
+            stop = on[i + 1] if sung[i + 1][0] - b < 0.5 else min(stop, on[i + 1])
+        out.append([on[i], max(on[i], min(stop, f_end + 1) - 1)])
+    return out
+
+
+def word_look(n, first, last, pop=POP):
+    """(how gold 0 to 1, size) of a word at frame n: gold at once, with a small pop that settles, then back within 2."""
+    if n < first or n > last + 2:
+        return 0.0, 1.0
+    if n > last:
+        k = [0.35, 0.1][n - last - 1]
+        return k, 1 + pop * k
+    k = n - first
+    return 1.0, 1 + pop * ([0.5, 1.1, 1.4, 1.2][k] if k < 4 else 1)
+
+
+class Karaoke:
+    """Draws one caption piece, frame by frame, with the sung word lit. Outline style only."""
+    def __init__(self, lines, sung, f_end, fps):
+        from PIL import ImageFont
+        self.font = ImageFont.truetype(FONT_PATH, FONT_SIZE, index=FONT_INDEX)
+        self.big = ImageFont.truetype(FONT_PATH, FONT_SIZE * 3, index=FONT_INDEX)
+        self.w = max(text_w(l, self.font) for l in lines) + 2 * PAD_X; self.h = len(lines) * LINE_H + 2 * PAD_Y
+        self.pad, self.words, self.cache = 24, [], {}
+        gap, self.pop = WORD_GAP, POP if WORD_GAP >= 8 else POP * .4
+        red = False
+        for i, l in enumerate(lines):
+            plain = l.replace('*', ''); x0 = (self.w - text_w(plain, self.font)) / 2 - self.font.getbbox(plain)[0]
+            done = ''
+            for raw in l.split(' '):
+                red_here = red or raw.startswith('*'); red = red ^ (raw.count('*') % 2 == 1)
+                t = raw.replace('*', ''); a = x0 + self.font.getlength(done) + gap * done.count(' '); done += t + ' '
+                self.words.append((t, a + self.font.getlength(t) / 2, PAD_Y + i * LINE_H + LINE_H / 2, RED if red_here else CREAM))
+        if len(sung) != len(self.words):
+            raise ValueError(f'{len(sung)} timings for {len(self.words)} words: {lines}')
+        self.lit = lit_frames(sung, f_end, fps)
+
+    def sprite(self, i, gold, size):
+        from PIL import Image, ImageDraw
+        key = (i, round(gold, 2), round(size, 3))
+        if key not in self.cache:
+            t, _, _, col = self.words[i]
+            W, H = int(self.big.getlength(t)) + 90, LINE_H * 3 + 90
+            im = Image.new('RGBA', (W, H), DARK[:3] + (0,))
+            fill = tuple(round(a + (b - a) * gold) for a, b in zip(col, GOLD))
+            ImageDraw.Draw(im).text((W / 2, H / 2), t, font=self.big, fill=fill, anchor='mm', stroke_width=STROKE * 3, stroke_fill=DARK)
+            self.cache[key] = im.resize((round(W * size / 3), round(H * size / 3)), Image.LANCZOS)
+        return self.cache[key]
+
+    def frame(self, n):
+        """RGBA picture of the caption at frame n, `pad` px larger on every side than its box."""
+        from PIL import Image
+        looks = tuple(word_look(n, *f, self.pop) for f in self.lit)
+        if looks not in self.cache:
+            im = Image.new('RGBA', (self.w + 2 * self.pad, self.h + 2 * self.pad), (0, 0, 0, 0))
+            for i in sorted(range(len(looks)), key=lambda i: looks[i]):          # the lit word goes on top
+                _, cx, cy, _ = self.words[i]; sp = self.sprite(i, *looks[i])
+                im.alpha_composite(sp, (max(0, round(cx + self.pad - sp.width / 2)), max(0, round(cy + self.pad - sp.height / 2))))
+            self.cache[looks] = im
+        return self.cache[looks]
 
 
 def segments(caps, cuts):
@@ -295,6 +396,7 @@ def cmd_render(a):
     from PIL import Image
     CX = 540                                                   # captions are always centred (Adi, B420 2026-12-08)
     set_style(a.style)
+    global WORD_GAP
     caps = json.load(open(os.path.join(a.work, 'caps.json')))
     sh = json.load(open(os.path.join(a.work, 'shots.json')))
     pos = json.load(open(os.path.join(a.work, 'positions.json')))
@@ -305,7 +407,9 @@ def cmd_render(a):
     half_wide = safe_half_widths(wide, CX)
     fps = eval(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate',
                                '-of', 'csv=p=0', os.path.join(a.work, 'src.mp4')], capture_output=True, text=True).stdout.strip())
-    segs, bad = [], []
+    segs, bad, sing, order = [], [], {}, []
+    if a.karaoke and STYLE != 'outline':
+        sys.exit('--karaoke needs --style outline')
     pdir = os.path.join(a.work, 'png'); os.makedirs(pdir, exist_ok=True)
     for n, (k, f0, f1, s) in enumerate(frame_spans(merge_static(segments(caps, sh['cuts']), caps), fps)):
         c = caps[k]; t0, t1 = f0 / fps, (f1 + 1) / fps
@@ -314,7 +418,14 @@ def cmd_render(a):
             sys.exit(f"positions.json has no '{key}' ({'static caption' if c['static'] else 'shot'} for '{' '.join(c['words'])}')")
         v = pos[key]; full = isinstance(v, dict) and v.get('full_width'); yc = v['y'] if isinstance(v, dict) else v
         ok_zone = wide if full else safe
-        lines = layout(c, yc, half_wide if full else half)
+        zone = half_wide if full else half
+        WORD_GAP = 0; lines = layout(c, yc, zone)
+        for gap in (12, 8, 4) if a.karaoke and lines else ():  # room for the word that grows, where the line allows it
+            WORD_GAP = gap; wider = layout(c, yc, zone)
+            if wider and len(wider) == len(lines):
+                lines = wider; break
+        else:
+            WORD_GAP = 0
         if not lines:
             bad.append(f"caption {k} '{' '.join(c['words'])}' does not fit centred at y={yc} (shot {s})"); continue
         p = os.path.join(pdir, f'c{n:03d}.png'); bw, bh = caption_png(lines, p)
@@ -322,11 +433,16 @@ def cmd_render(a):
         if x < 0 or y < 0 or not ok_zone[y:y + bh, x:x + bw].all():
             bad.append(f"caption {k} '{' '.join(lines)}' in shot {s} at ({x},{y},{bw}x{bh})"); continue
         segs.append((p, x, y, t0, t1, f0, f1))
+        if a.karaoke and c.get('sung'):
+            sing[n] = Karaoke(lines, c['sung'], f1, fps)
+        order.append(n)
     if bad:
         sys.exit('cannot place:\n' + '\n'.join(bad))
     json.dump(segs, open(os.path.join(a.work, 'segs.json'), 'w'))
     src = os.path.join(a.work, 'src.mp4')
-    for out, guide in [('guide.mp4', True), ('captioned.mp4', False)]:
+    if a.karaoke:
+        karaoke_video(a.work, src, segs, [sing.get(n) for n in order], fps)
+    for out, guide in [] if a.karaoke else [('guide.mp4', True), ('captioned.mp4', False)]:
         inp = ['-i', src] + sum([['-i', p] for p, *_ in segs], []) + (['-i', SAFEZONE] if guide else [])
         f, last = [], '0:v'
         for i, (p, x, y, t0, t1, f0, f1) in enumerate(segs):
@@ -338,6 +454,39 @@ def cmd_render(a):
                         os.path.join(a.work, out)], check=True)
     subprocess.run([sys.executable, __file__, '_check', a.work], check=True)
     print(f'{len(segs)} caption pieces, all centred inside the safe zone. {a.work}/captioned.mp4, guide.mp4, chk*.jpg')
+
+
+def karaoke_video(work, src, segs, sing, fps):
+    """Feeds ffmpeg one see-through caption picture per frame and writes captioned.mp4 and guide.mp4 together."""
+    import numpy as np
+    from PIL import Image
+    count = lambda f: int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets',
+                                          '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().strip(','))
+    total = count(src)
+    enc = ['-map', '0:a?', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart']
+    p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', str(fps), '-i', '-',
+                          '-i', SAFEZONE, '-filter_complex', # both count whole frames: times in decimals land a hair early and pair a frame with the caption before it
+                          f'[0:v]settb=1/{fps},setpts=N[v];[1:v]settb=1/{fps},setpts=N[c];[v][c]overlay=0:0,split[a][b];[b][2:v]overlay=0:0[g]',
+                          '-map', '[a]'] + enc + [os.path.join(work, 'captioned.mp4'), '-map', '[g]'] + enc + [os.path.join(work, 'guide.mp4')], stdin=subprocess.PIPE)
+    still = {}; at = 0; empty = bytes(1080 * 1920 * 4); last = None
+    for n in range(total):
+        while at < len(segs) and n > segs[at][6]:
+            at += 1
+        if at == len(segs) or n < segs[at][5]:
+            p.stdin.write(empty); continue
+        png, x, y = segs[at][:3]; k = sing[at]
+        if k:
+            im = k.frame(n); x -= k.pad; y -= k.pad
+        else:
+            im = still.setdefault(at, Image.open(png).convert('RGBA'))
+        if last is None or last[0] is not im or last[1] != (x, y):
+            f = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); f.paste(im, (x, y)); last = (im, (x, y), f.tobytes())
+        p.stdin.write(last[2])
+    p.stdin.close()
+    if p.wait():
+        sys.exit('ffmpeg could not write the karaoke captions')
+    if count(os.path.join(work, 'captioned.mp4')) != total:
+        sys.exit(f"the captioned video has {count(os.path.join(work, 'captioned.mp4'))} frames, the source {total}")
 
 
 def cmd_check(a):
@@ -360,6 +509,7 @@ if __name__ == '__main__':
     for name in ['time', '_transcribe', '_sheets', '_check']:
         sp.add_parser(name).add_argument('work')
     p = sp.add_parser('render'); p.add_argument('work'); p.add_argument('--style', choices=list(STYLES), default='box')
+    p.add_argument('--karaoke', action='store_true')
     a = ap.parse_args()
     {'prep': cmd_prep, 'time': cmd_time, 'render': cmd_render, '_transcribe': cmd_transcribe,
      '_sheets': cmd_sheets, '_check': cmd_check}[a.cmd](a)

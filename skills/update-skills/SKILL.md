@@ -1,6 +1,6 @@
 ---
 name: update-skills
-description: Get the latest versions of Adi's ad skills (/batch-gen, /prompter, /srt, /fountain-parts, /caption, /batch-dna) from https://github.com/papiadi/adi-skills. Shows what changed since your last update, asks before changing anything, and keeps every change you made yourself. Use when the editor types /update-skills, asks whether Adi's skills have updates, or wants to install one of them.
+description: Get the latest versions of Adi's ad skills (/batch-gen, /prompter, /srt, /fountain-parts, /caption, /draft, /batch-dna) from https://github.com/papiadi/adi-skills. Shows what changed since your last update, asks before changing anything, and keeps every change you made yourself. Use when the editor types /update-skills, asks whether Adi's skills have updates, or wants to install one of them.
 ---
 
 # /update-skills

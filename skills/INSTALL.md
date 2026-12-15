@@ -5,10 +5,10 @@ The editor asked you to install Adi's skills, or to update them. The latest vers
 The editor may already have older versions of these skills, or skills of their own that do the same job in their own way. Their setup is theirs: **look first, propose, and change nothing until they say yes.**
 
 ## 1. Get the latest
-If `~/adi-skills` holds a clone of the repo, run `git -C ~/adi-skills pull`. If not, clone it there: `gh repo clone papiadi/adi-skills ~/adi-skills` (or `git clone`). The skills are in `~/adi-skills/skills/`: batch-gen, prompter, srt, fountain-parts, caption, batch-dna, and update-skills (always install this one: it's how they get updates later).
+If `~/adi-skills` holds a clone of the repo, run `git -C ~/adi-skills pull`. If not, clone it there: `gh repo clone papiadi/adi-skills ~/adi-skills` (or `git clone`). The skills are in `~/adi-skills/skills/`: batch-gen, prompter, srt, fountain-parts, caption, draft, batch-dna, and update-skills (always install this one: it's how they get updates later).
 
 ## 2. Ask them first (a short interview)
-Before scanning anything, ask the editor in one message, listing Adi's six skills with one line each on what it does (from the repo's README):
+Before scanning anything, ask the editor in one message, listing Adi's seven skills with one line each on what it does (from the repo's README):
 1. "Do you already have any of these installed, maybe an older version from Adi?"
 2. "Do you use a skill, a saved prompt or a Claude project of your own that does the same job as any of these? Which one matches which?" (For example: "my `/gen-batch` is like /batch-gen", "my Claude project 'Prompt Engine' is like /prompter".)
 3. "Is there anything in your own version you'd never want to lose?"
@@ -46,6 +46,7 @@ Then ask: "Which of these should I do?" Do only what they approve, skill by skil
 - **Credits:** if they don't use /batch-gen to generate, offer to add the block in `skills/credit-logging.md` to `~/.claude/CLAUDE.md`, so their credits are logged the same way.
 - **Batch-dna:** offer to add this line to `~/.claude/CLAUDE.md`: "When a new ad batch starts, run `/batch-dna read` before writing any prompt. When a batch is finished, offer `/batch-dna save <batch>`." Then run the first-time setup in `batch-dna/SKILL.md`: it clones the team's records repo, https://github.com/PureStream-Company/Creative-Engine, to `~/batch-dna` (access comes from Victoria or Adi).
 - **Caption:** /caption needs ffmpeg and its own Python; its SKILL.md says how to set them up the first time it runs.
+- **Draft:** /draft needs ffmpeg 7 or newer (`ffmpeg -version`) and nothing else to install.
 
 ## 7. Check and report
-Run the tests for whatever you changed, each from inside `~/.claude/skills/`: `python3 batch-gen/test_batch_gen.py`, `python3 srt/test_srt_retext.py`, `python3 prompter/tools/test_tools.py`. Then report what was added, updated, merged and skipped, what of theirs was kept, any conflicts left for them, the test results, and where the backup is. Write today's date to `~/.claude/skills/update-skills/last_update.txt` and any pairings they told you ("my /gen-batch is my /batch-gen") to `pairings.md` beside it. Tell them to restart Claude Code, and that from now on `/update-skills` gets them Adi's latest. Most skill folders have a guide PDF; batch-dna and caption are explained in their SKILL.md.
+Run the tests for whatever you changed, each from inside `~/.claude/skills/`: `python3 batch-gen/test_batch_gen.py`, `python3 srt/test_srt_retext.py`, `python3 prompter/tools/test_tools.py`, `python3 draft/test_draft.py`. Then report what was added, updated, merged and skipped, what of theirs was kept, any conflicts left for them, the test results, and where the backup is. Write today's date to `~/.claude/skills/update-skills/last_update.txt` and any pairings they told you ("my /gen-batch is my /batch-gen") to `pairings.md` beside it. Tell them to restart Claude Code, and that from now on `/update-skills` gets them Adi's latest. Most skill folders have a guide PDF; batch-dna, caption and draft are explained in their SKILL.md.

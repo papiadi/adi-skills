@@ -140,6 +140,64 @@ def test_outline_style_has_no_box_and_cream_text_in_a_dark_outline():
     assert (im[..., 3] > 0).mean() < 0.6                             # mostly see-through
 
 
+def test_karaoke_knows_when_each_shown_word_is_sung():
+    caps = C.time_captions(C.parse_splits(SPLITS), WORDS)
+    assert caps[0]['sung'] is None                                   # a headline that is not what is sung never lights up
+    for c in caps[1:]:
+        assert len(c['sung']) == len(c['words']) and all(a < b for a, b in c['sung'])
+        assert all(p[1] <= q[0] + 1e-6 for p, q in zip(c['sung'], c['sung'][1:]))
+    own = C.time_captions(C.parse_splits("[Stop changing | the filter] Stop changing the filter I'm a vet"),
+                          [(w, i, i + .5, 1) for i, w in enumerate("Stop changing the filter I'm a vet".split())])[0]
+    assert own['sung'] == [[0, .5], [1, 1.5], [2, 2.5], [3, 3.5]]    # a hook that shows its own sung line does
+    missed = C.time_captions(C.parse_splits("one two three four"), [('one', 0, 1, 1), ('too', 1, 2, 1), ('three', 3, 4, 1), ('four', 4, 5, 1)])[0]
+    assert missed['sung'] == [[0, 1], [1, 3], [3, 4], [4, 5]]        # a misheard word gets the gap
+
+
+def test_karaoke_lights_one_word_at_a_time_and_on_its_own_frame():
+    sung = [[0.0, .3], [.3, .9], [2.0, 2.4]]
+    lit = C.lit_frames(sung, 89, 30)
+    assert [a for a, _ in lit] == [0, 9, 60]
+    assert lit[0][1] == 8                                            # until the next word
+    assert lit[1][1] < 40                                            # a pause: the word goes out
+    assert lit[2][1] <= 89
+    for n in range(90):
+        assert sum(a <= n <= b for a, b in lit) <= 1
+
+
+def test_karaoke_video_end_to_end():
+    import subprocess, sys
+    import numpy as np
+    with tempfile.TemporaryDirectory() as d:
+        p = lambda n: os.path.join(d, n)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=0x204060:s=1080x1920:r=30:d=4', '-f', 'lavfi', '-i', 'sine=300:d=4',
+                        '-vf', 'settb=1/30000,setpts=N*1000-gt(N\\,0)*10', '-video_track_timescale', '30000',      # times a hair early, like a joined cut
+                        '-pix_fmt', 'yuv420p', p('src.mp4')], check=True)
+        open(p('splits.txt'), 'w').write("[Pink Film] hey you\nLie one it moves / it is clean")
+        json.dump([['hey', .04, .3, 1], ['you', .3, .8, 1], ['Lie', 1, 1.5, 1], ['one', 1.5, 2, 1], ['it', 2, 2.2, 1], ['moves', 2.2, 2.5, 1],
+                   ['it', 2.5, 2.8, 1], ['is', 2.8, 3, 1], ['clean', 3, 3.5, 1]], open(p('tx.json'), 'w'))
+        json.dump({'cuts': [0, 59 / 30, 4.0], 'end': 4.0}, open(p('shots.json'), 'w'))
+        json.dump({'cap0': 1200, '0': 600, '1': 1300}, open(p('positions.json'), 'w'))
+        for a in (['time', d], ['render', d, '--style', 'outline', '--karaoke']):
+            r = subprocess.run([sys.executable, C.__file__] + a, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-600:]
+        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p('captioned.mp4'), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+        v = np.frombuffer(raw, np.uint8).reshape(-1, 1920, 1080, 3).astype(int)
+    assert len(v) == 120
+    gold = lambda n: np.argwhere((v[n][..., 0] > 220) & (v[n][..., 2] < 90) & (v[n][..., 1] > 150))
+    cream = lambda n: np.argwhere((v[n][..., 0] > 230) & (v[n][..., 2] > 170))
+    assert len(gold(15)) == 0 and len(cream(15)) > 500               # the headline shows, unlit
+    assert len(cream(0)) > 500                                       # the hook is there on the very first frame, though it is sung a hair later
+    assert abs(cream(58)[:, 0].mean() - 600) < 60 and abs(cream(59)[:, 0].mean() - 1300) < 60      # text and picture change on the same frame (59: one that decimals put a hair early)
+    xs = {}
+    for name, n in (('Lie', 36), ('one', 54), ('moves', 70), ('it', 80), ('clean', 98)):
+        g = gold(n); assert len(g) > 300, name; xs[name] = g[:, 1].mean()
+        want = 600 if n < 59 else 1300                               # the caption keeps to each shot's height
+        assert abs(g[:, 0].mean() - want) < 60 and abs(cream(n)[:, 0].mean() - want) < 60, name
+    assert xs['Lie'] < xs['one'] and xs['it'] < xs['clean']          # left to right
+    assert len(gold(29)) == 0 and len(gold(30)) > 100                # lit on the very frame it is sung
+    assert len(gold(44)) > 300 and gold(44)[:, 1].mean() < cream(44)[:, 1].mean()      # still "Lie" a frame before "one"
+    assert len(gold(119)) == 0                                       # the last word goes out after it is sung
+
+
 if __name__ == '__main__':
     fns = [v for k, v in dict(globals()).items() if k.startswith('test_')]
     for f in fns: f()
