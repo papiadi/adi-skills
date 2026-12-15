@@ -40,7 +40,7 @@ No. Install the ones you want. If you generate with your own tool instead of /ba
 `/batch-dna` saves them to the team repo, Creative-Engine, in your own batch folders. They post straight away; only a suggested shared rule goes to Adi for a quick look.
 
 **Does it work on Windows?**
-Yes, with Claude Code and Python installed. /caption also needs ffmpeg, and it uses Arial Bold where the Mac uses Helvetica.
+Yes, with Claude Code and Python installed. /caption and /draft also need ffmpeg (/draft needs version 7 or newer), and /caption uses Arial Bold where the Mac uses Helvetica. /draft hasn't been tried on Windows yet.
 
 **Something broke or looks wrong.**
 Your previous versions are in `~/.claude/skills/_backup-<date>/`. Tell Claude to put a skill back from there, and message Adi.
@@ -56,6 +56,7 @@ Each skill below says what it does and how it helped on a real PureStream batch.
 | [/fountain-parts](#fountain-parts) | real photos of a competitor fountain's inside |
 | [/srt](#srt) | fixes auto captions to the script's exact words |
 | [/caption](#caption) | burns captions into the finished ad in Adi's style |
+| [/draft](#draft) | puts a rough cut on a board where you comment by the second |
 | [/batch-dna](#batch-dna) | saves each finished batch so the next one learns from it |
 | `/update-skills` | gets Adi's latest versions, asks before changing anything |
 
@@ -95,11 +96,17 @@ Each skill below says what it does and how it helped on a real PureStream batch.
 
 ## /caption
 
-**What it does.** It burns captions into a finished 9:16 ad in Adi's style (bold black Helvetica on a white rounded box), word for word from the script. It times every word from the audio, gives each hook the brief's one static caption, and places every caption shot by shot inside the safe zone so it never covers a face, the product or the thing the line is about.
+**What it does.** It burns captions into a finished 9:16 ad in Adi's style (bold black Helvetica on a white rounded box), word for word from the script. It times every word from the audio, can turn each word gold as it is sung (karaoke style), gives each hook the brief's one static caption, and places every caption shot by shot inside the safe zone so it never covers a face, the product or the thing the line is about.
 
 **How it helps on PureStream.** B420's three hooks got their brief's captions with "Sick" and "Pink Film" in red, and every body caption was kept off the cat's face, the pink slime and the AquaOne. Notes like "cap 12 higher" are a re-render, not an hour in Premiere.
 
 [![The /caption guide](previews/caption.png)](skills/caption/caption_guide.pdf)
+
+## /draft
+
+**What it does.** It cuts a batch's clips in order onto the song or voiceover and puts that rough cut on a private board, like Frame.io. You pause at any second and leave a comment, draw on the picture, type on it or paste an image. Say "check" and Claude reads every comment, applies it, and puts the new cut on the same board with an answer under each comment.
+
+**How it helps on PureStream.** The Country Vet song ad had to be re-cut to a new song. Its 62 body clips went onto the song in one pass, three comments on the board became the next cut, and the shots nobody commented on stayed as they were. How to use it is in its [SKILL.md](skills/draft/SKILL.md).
 
 ## /batch-dna
 
