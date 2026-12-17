@@ -1,4 +1,5 @@
 <title>Still Review</title>
+<meta name="claude:search" content="A private review board for an ad batch: one card per line of the script, each with a button that plays that line of the voiceover or song and the pictures and clips that go with it. The editor browses versions, writes notes, approves, asks for another clip and queues videos. Also called a contact sheet or a storyboard review.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -43,6 +44,7 @@ h1{font-family:var(--mono);font-weight:600;font-size:1.35rem;margin:0;letter-spa
 .tnav{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-family:var(--mono);font-size:.78rem;font-variant-numeric:tabular-nums}
 .tnav button{font:inherit;border:0;background:none;color:var(--ink);cursor:pointer;padding:2px 8px;font-size:1rem;line-height:1}
 .tnav button:disabled{opacity:.35;cursor:default}
+.tnav.vnav{top:8px;bottom:auto;white-space:nowrap;z-index:1}
 .vtag{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:.72rem;background:var(--sheet);color:var(--ink);padding:2px 6px;border-radius:3px}
 .strip{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto}
 .thumb{flex:0 0 auto;width:46px;aspect-ratio:9/16;border:2px solid transparent;border-radius:3px;padding:0;background:var(--chip);cursor:pointer;position:relative;overflow:hidden}
@@ -75,6 +77,27 @@ button.b.done{background:transparent;color:var(--ok);border-color:var(--ok)}
 .emptystate{border:1px dashed var(--line);border-radius:6px;padding:32px;text-align:center;color:var(--muted)}
 /*nimg*/.nimgs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.nimgs:empty{display:none}.nimg{position:relative;width:72px;height:72px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg)}.nimg img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}.nimg button{position:absolute;top:2px;right:2px;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:12px;line-height:20px;cursor:pointer}.attach{font-size:.8rem;margin:4px 0 0;background:none;border:0;padding:0;color:var(--queue);cursor:pointer;text-decoration:underline}.nhint{font-size:.75rem;opacity:.7;margin-left:8px}textarea.drop{outline:2px dashed var(--queue)}
 .pages{display:flex;gap:6px;margin:14px 0 0}.pages button{font:inherit;font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;padding:6px 14px;border-radius:4px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}.pages button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+/* A line card: one line of the script with its sound on top, and every clip of that line inside it. */
+.lcard{background:var(--sheet);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;min-width:0}
+.lcard[data-state="done"]{border-color:var(--ok)}[hidden]{display:none!important}.lcard.bare{align-self:start}.lcard.one .card .top{display:none}.lcard.one .card .frame{margin-top:10px}
+.lcard .card{border:0;border-radius:0 0 6px 6px;flex:1;background:none}.lcard .card .line{display:none}
+.lhead{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:12px 12px 10px;align-items:start}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--sheet);cursor:pointer;display:grid;place-items:center;padding:0}
+.play svg{width:18px;height:18px;fill:currentColor}.play:disabled{opacity:.35;cursor:default}.play .stop{display:none}.play[aria-pressed="true"] .go{display:none}.play[aria-pressed="true"] .stop{display:block}
+.lmeta{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}.lmeta b{color:var(--ink);font-size:.95rem}
+.lwords{margin:2px 0 0;font-size:1.02rem;line-height:1.35;overflow-wrap:anywhere}
+.lprog{height:3px;background:var(--chip)}.lprog i{display:block;height:100%;width:0;background:var(--pencil)}
+.ltabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}
+.ltabs button{font:inherit;font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:4px;padding:6px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ltabs button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}.ltabs button.ok::before{content:"✓ ";color:var(--ok)}.ltabs button.add{background:none;color:var(--queue);border-style:dashed}.ltabs button.asked{color:var(--wait);border-style:dashed}
+.lask{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}.lask p{margin:0;font-size:.9rem}.lask .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lnone{color:var(--muted);font-size:.88rem;margin:0;padding:10px 12px 14px}.pill.done{color:var(--ok)}.pill.part,.pill.none{color:var(--muted)}.pill.asked{color:var(--wait)}
+/* The voiceover or song: its own page, one card a recording. */
+.card.sound .frame{aspect-ratio:auto;display:block;background:none;padding:4px 12px 0;overflow:visible}.card.sound audio{width:100%;display:block}
+.card.sound .vid,.card.sound .dl,.card.sound .settings,.card.sound .strip:has(>:only-child){display:none!important}
+.slines{list-style:none;margin:10px 0 0;padding:0;max-height:360px;overflow-y:auto;border:1px solid var(--line);border-radius:4px}
+.slines button{font:inherit;font-size:.92rem;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:6px 10px;cursor:pointer}.slines button:hover{background:var(--chip)}.slines button[aria-current="true"]{background:var(--chip);box-shadow:inset 3px 0 0 var(--pencil)}.slines small{font-family:var(--mono);font-size:.74rem;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.slines .who{display:block;color:var(--muted);font-size:.78rem}
 /*multisel*/.card.sel{outline:3px solid var(--queue);outline-offset:2px;background:color-mix(in srgb,var(--queue) 7%,var(--sheet))}
 .card.sel .clip::before{content:"✓ ";color:var(--queue)}
 .marquee{position:fixed;z-index:50;border:1.5px dashed var(--queue);background:color-mix(in srgb,var(--queue) 14%,transparent);pointer-events:none;border-radius:2px}
@@ -94,8 +117,10 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     </div>
     <div class="toolbar"><span id="counts" class="counts" aria-live="polite"></span><label for="q">Search</label><input id="q" type="search" placeholder="Clip, line, idea or note" autocomplete="off"><label for="show">Show</label><select id="show"><option value="all">All clips</option><option value="review">To review</option><option value="review_img">To review (img)</option><option value="review_vid">To review (vid)</option><option value="unsent">Notes not sent yet</option><option value="approved">Approved</option><option value="videos">Videos ready</option><option value="notdl">Not downloaded yet</option><option value="dl">Downloaded</option><option value="discarded">Discarded</option><option value="hidden">Hidden</option></select><button class="b" id="dlall" type="button" hidden>Download approved and finished</button><button class="b" id="undo" type="button" disabled title="Undo your last action (Ctrl+Z, or Cmd+Z on a Mac)">Undo</button></div>
   </header>
-  <nav class="pages" id="pages" aria-label="Pages" hidden><button type="button" data-page="references" aria-pressed="false">References</button><button type="button" data-page="frames" aria-pressed="false">Frames</button></nav>
-  <p class="how">Click a thumbnail to choose a version. Write a note and press <b>Send note</b> to get a new version, press <b>Approve</b> to keep the chosen version, or press <b>Make video</b> to queue it for video. Press <b>Discard</b> on a version you don't want; it hides under Show: Discarded, where <b>Restore</b> brings it back. Press <b>Hide</b> to tuck a card away without changing it; it stays under Show: Hidden, where <b>Unhide</b> brings it back. To act on several cards at once, select them like icons on a desktop: drag a box across them, Cmd/Ctrl-click to add or remove one, Shift-click to take everything between two cards, or Cmd/Ctrl+A for every card shown; then any button on one of the selected cards applies to all of them (Send note sends that card's note to all), and one Undo takes it all back. Whatever you type in a card's note box reaches Claude with any button you press, even <b>Approve</b> (a note on an approved still is taken as direction for its video), and Claude also reads notes you typed but didn't send. Then type <b>check</b> in the chat. Nothing gets generated and no credits are spent until you do.</p>
+  <nav class="pages" id="pages" aria-label="Pages" hidden><button type="button" data-page="sound" aria-pressed="false">Sound</button><button type="button" data-page="references" aria-pressed="false">References</button><button type="button" data-page="frames" aria-pressed="false">Frames</button></nav>
+  <p class="how" id="howcards">Click a thumbnail to choose a version. Write a note and press <b>Send note</b> to get a new version, press <b>Approve</b> to keep the chosen version, or press <b>Make video</b> to queue it for video. Press <b>Discard</b> on a version you don't want; it hides under Show: Discarded, where <b>Restore</b> brings it back. Press <b>Hide</b> to tuck a card away without changing it; it stays under Show: Hidden, where <b>Unhide</b> brings it back. To act on several cards at once, select them like icons on a desktop: drag a box across them, Cmd/Ctrl-click to add or remove one, Shift-click to take everything between two cards, or Cmd/Ctrl+A for every card shown; then any button on one of the selected cards applies to all of them (Send note sends that card's note to all), and one Undo takes it all back. Whatever you type in a card's note box reaches Claude with any button you press, even <b>Approve</b> (a note on an approved still is taken as direction for its video), and Claude also reads notes you typed but didn't send. Then type <b>check</b> in the chat. Nothing gets generated and no credits are spent until you do.</p>
+  <p class="how" id="howsound" hidden>This is what every picture will be made for, so it comes first. Press a line to hear the recording from there. Write a note, such as which line is wrong and how it should sound, and press <b>Send note</b>, or press <b>Approve</b> when it is right. Then type <b>check</b> in the chat. No picture is made before you approve it.</p>
+  <p class="how" id="howlines" hidden>Each card is one line of the script. Press the round button to hear that line with its picture. When a line has several clips, the numbered buttons switch between them, and <b>Approve</b>, <b>Discard</b> and your note act only on the one you see. Press <b>+ Clip</b> when a line needs another one. The card is done when every clip in it is approved.</p>
   <p class="note-bar" id="status" hidden></p>
   <p class="searchnote" id="searchnote" hidden></p>
   <div class="grid" id="grid">
@@ -114,22 +139,28 @@ body.dragsel{user-select:none;-webkit-user-select:none}
   const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ');
   function takesOf(v){return v?(Array.isArray(v.takes)&&v.takes.length?v.takes:(v.img?[{img:v.img,job:v.job}]:[])):[]}
   function takeIdx(id){const d=cards[id],p=chosen(id),n=takesOf((d.versions||[])[p]).length;let t=local[id]&&local[id].take!=null?local[id].take:(d.pick===p&&d.pick_take!=null?d.pick_take:0);return Math.max(0,Math.min(t,Math.max(0,n-1)))}
-  function hay(id){const d=cards[id];return norm([id,d.label,d.line,d.idea,d.adi_notes,d.note,d.draft,(d.versions||[]).map(v=>v.change+' '+v.model).join(' ')].join(' '))}
+  /* Earlier videos stay inside their card (Adi, 2026-12-16): old_videos [{url,job,from,what}] oldest first, then video, the newest. pick_video holds the url of an earlier one the editor went back to. */
+  function vidsOf(d){return [...(Array.isArray(d.old_videos)?d.old_videos:[]),d.video].filter(x=>x&&safeUrl(x.url))}
+  function shownVid(id){const d=cards[id],vl=vidsOf(d),p=chosen(id),fits=x=>x.from==null||x.from===p;if(!vl.length||!['video_ready','approved','revise'].includes(d.status))return -1;
+    const l=local[id]&&local[id].vid,want=l&&l.n===vl.length?l.url:d.pick_video,w=want?vl.findIndex(x=>x.url===want):-1;if(w>=0&&fits(vl[w]))return w;
+    for(let i=vl.length-1;i>=0;i--)if(fits(vl[i]))return i;return -1}
+  function hay(id){const d=cards[id],l=lines[d.line_id]||{};return norm([id,d.label,d.line,l.text,l.block,d.line_id,d.idea,d.adi_notes,d.note,d.draft,(d.versions||[]).map(v=>v.change+' '+v.model).join(' ')].join(' '))}
   function score(id){if(!query)return 1;const h=hay(id),words=norm(query).split(' ').filter(Boolean);let n=0;words.forEach(w=>{if(h.includes(w))n++;else if(w.length>3&&h.includes(w.slice(0,-1)))n+=.5});if(norm(id).replace(/ /g,'')===norm(query).replace(/ /g,''))n+=10;return words.length?n/words.length:1}
-  let db=null, dl=null, batch='', cards={}, local={}, canWrite=true, show='all', draftTimers={};
+  let db=null, dl=null, batch='', cards={}, lines={}, local={}, canWrite=true, show='all', draftTimers={};
   /* Pages: reference cards carry page:'references'; every other card is on Frames. The switch shows only when both exist. */
   let page=null;try{page=localStorage.getItem('page')}catch(e){}
-  const pageOf=id=>cards[id].page==='references'?'references':'frames';
-  function pagesOn(){const ids=Object.keys(cards);return ids.some(id=>pageOf(id)==='references')&&ids.some(id=>pageOf(id)==='frames')}
-  function curPage(){if(!pagesOn())return null;if(page!=='references'&&page!=='frames')page='frames';return page}
+  const PAGES=['sound','references','frames'];
+  const pageOf=id=>cards[id].page==='sound'?'sound':cards[id].page==='references'?'references':'frames';
+  function pagesOn(){const ids=Object.keys(cards);return PAGES.filter(p=>ids.some(id=>pageOf(id)===p)||(p==='frames'&&Object.keys(lines).length>0))}
+  function curPage(){const on=pagesOn();if(on.length<2)return null;if(!on.includes(page))page=on[on.length-1];return page}
   try{show=localStorage.getItem('show')||'all'}catch(e){}
   function draftOf(id){const d=cards[id];return ((local[id]&&local[id].draft!=null)?local[id].draft:(d.draft||'')).trim()}
   function isDownloaded(id){const f=fileFor(id),d=cards[id];return !!(f&&d.downloaded_url===f.url)}
   function finished(id){const st=cards[id].status;return st==='approved'||st==='video_ready'}
   function matches(id){const cp=curPage();if(cp&&pageOf(id)!==cp)return false;if(query){const sc=score(id);if(loose?sc<=0:sc<1)return false}return showMatch(id)}
-  function showMatch(id){const d=cards[id],st=d.status||'review';if(d.info)return show==='all';if(show==='hidden')return !!d.hidden;if(d.hidden)return false;if(show!=='discarded'&&st==='discarded')return false;switch(show){case 'discarded':return st==='discarded';case 'review':return st==='review'||st==='video_ready';case 'review_img':return st==='review';case 'review_vid':return st==='video_ready';case 'unsent':return draftOf(id)!==''&&draftOf(id)!==(d.note||'').trim();case 'approved':return st==='approved';case 'videos':return st==='video_ready';case 'notdl':return finished(id)&&!isDownloaded(id);case 'dl':return isDownloaded(id);default:return true}}
-  function fileFor(id){const d=cards[id],p=chosen(id),v=(d.versions||[])[p];const showsVid=(d.status==='video_ready'||d.status==='approved')&&d.video&&safeUrl(d.video.url)&&(d.video.from==null||d.video.from===p);
-    if(showsVid)return{url:safeUrl(d.video.url),name:(batch?batch+'-':'')+id+'-'+(v&&v.model?v.model+'-':'')+'video.mp4'};
+  function showMatch(id){const d=cards[id],st=d.status||'review';if(d.info)return show==='all';if(show==='hidden')return !!d.hidden;if(d.hidden)return false;if(show!=='discarded'&&st==='discarded')return false;switch(show){case 'discarded':return st==='discarded';case 'review':return st==='review'||st==='video_ready';case 'review_img':return st==='review';case 'review_vid':return st==='video_ready';case 'unsent':return draftOf(id)!==''&&draftOf(id)!==(d.note||'').trim();case 'approved':return st==='approved';case 'videos':return st==='video_ready';case 'notdl':return finished(id)&&!!fileFor(id)&&!isDownloaded(id);case 'dl':return isDownloaded(id);default:return true}}
+  function fileFor(id){const d=cards[id],p=chosen(id),v=(d.versions||[])[p];const vl=vidsOf(d),w=shownVid(id);
+    if(w>=0)return{url:safeUrl(vl[w].url),name:(batch?batch+'-':'')+id+'-'+(v&&v.model?v.model+'-':'')+'video'+(vl.length>1?(w+1):'')+'.mp4'};
     const tk=takesOf(v),ti=takeIdx(id),cur=tk[ti];
     if(cur&&safeUrl(cur.img))return{url:safeUrl(cur.img),name:(batch?batch+'-':'')+id+'-v'+(p+1)+(tk.length>1?'-'+(ti+1)+'of'+tk.length:'')+'-still.jpg'};return null}
   async function download(id,msg){const f=fileFor(id);if(!f||!dl)return;
@@ -146,7 +177,8 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     const c={},cp=curPage();Object.keys(cards).forEach(k=>{const d=cards[k];if(d.info||(cp&&pageOf(k)!==cp))return;c[d.status||'review']=(c[d.status||'review']||0)+1});
     const box=document.getElementById('counts');box.textContent='';
     Object.keys(LABEL).forEach(k=>{if(c[k])box.appendChild(el('span','count',c[k]+' '+LABEL[k]))});
-    const nd=Object.keys(cards).filter(id=>finished(id)&&!isDownloaded(id)).length;if(nd)box.appendChild(el('span','count',nd+' not downloaded'));
+    if((!cp||cp==='frames')&&Object.keys(lines).length){const ls=Object.keys(lines),dn=ls.filter(l=>lineState(l).state==='done').length;box.appendChild(el('span','count',dn+' of '+ls.length+' lines done'))}
+    const nd=Object.keys(cards).filter(id=>finished(id)&&fileFor(id)&&!isDownloaded(id)).length;if(nd)box.appendChild(el('span','count',nd+' not downloaded'));
   }
 
   function render(){
@@ -158,16 +190,18 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     const seen=new Set();
     ids.forEach(id=>{seen.add(id);let node=document.getElementById('card-'+id);if(!node){node=build(id);grid.appendChild(node)}fill(node,id)});
     grid.querySelectorAll('.card').forEach(n=>{if(!seen.has(n.dataset.id))n.remove()});
-    ids.forEach(id=>{document.getElementById('card-'+id).hidden=!matches(id)});
+    ids.forEach(id=>{if(!lineOf(id))document.getElementById('card-'+id).hidden=!matches(id)});
+    const units=placeLines(ids);
     // reorder only when the order really changed: moving the card that holds the note box drops the cursor out of it
-    const cur=[...grid.querySelectorAll('.card')].map(n=>n.dataset.id);
-    if(cur.join('|')!==ids.join('|')){const ae=document.activeElement,ss=ae&&ae.selectionStart,se=ae&&ae.selectionEnd;
-      ids.forEach(id=>grid.appendChild(document.getElementById('card-'+id)));
+    const cur=[...grid.querySelectorAll(':scope>.card,:scope>.lcard')].map(n=>n.id),want=units;
+    if(cur.join('|')!==want.join('|')){const ae=document.activeElement,ss=ae&&ae.selectionStart,se=ae&&ae.selectionEnd;
+      want.forEach(k=>grid.appendChild(document.getElementById(k)));
       if(ae&&ae.tagName==='TEXTAREA'&&document.activeElement!==ae){ae.focus({preventScroll:true});try{ae.setSelectionRange(ss,se)}catch(e){}}}
-    const vis=ids.filter(matches).length;empty.hidden=!(ids.length===0||vis===0);if(ids.length&&!vis)empty.textContent='No clips match this filter right now.';
+    const vis=grid.querySelectorAll(':scope>.card:not([hidden]),:scope>.lcard:not([hidden])').length;empty.hidden=vis>0;if(units.length&&!vis)empty.textContent='No clips match this filter right now.';
     counts();
     {const v=new Set(visibleIds());[...selected].forEach(k=>{if(!v.has(k))selected.delete(k)});paintSel()}
-    const nav=document.getElementById('pages'),cp=curPage();nav.hidden=!cp;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===cp)));
+    const nav=document.getElementById('pages'),cp=curPage();nav.hidden=!cp;const on=pagesOn();nav.querySelectorAll('button').forEach(b=>{b.hidden=!on.includes(b.dataset.page);b.setAttribute('aria-pressed',String(b.dataset.page===cp))});
+    document.getElementById('howsound').hidden=cp!=='sound';document.getElementById('howcards').hidden=cp==='sound';document.getElementById('howlines').hidden=!Object.keys(lines).length||(!!cp&&cp!=='frames');
   }
 
   function build(id){
@@ -199,10 +233,19 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     node.dataset.status=st;const info=!!d.info;node.classList.toggle('info',info);
     node.querySelector('.clip').textContent=d.label||id;
     const pill=node.querySelector('.pill');pill.className='pill '+st;pill.textContent=LABEL[st]||st;
-    const frame=node.querySelector('.frame');frame.textContent='';
-    const v=vs[p];
-    if((st==='video_ready'||st==='approved')&&d.video&&safeUrl(d.video.url)&&(d.video.from==null||d.video.from===p)){
-      const vid=document.createElement('video');vid.preload='none';{const pt=takesOf(v)[takeIdx(id)]||takesOf(v)[0]||{};if(safeUrl(pt.img))vid.poster=safeUrl(pt.img);}vid.src=safeUrl(d.video.url);vid.controls=true;vid.playsInline=true;vid.loop=true;frame.appendChild(vid);
+    const frame=node.querySelector('.frame');
+    const v=vs[p],vl=vidsOf(d),w=shownVid(id);
+    node.classList.toggle('sound',d.page==='sound');
+    const key=JSON.stringify([d.page,p,takeIdx(id),w,vl.map(x=>[x.url,x.from]),takesOf(v),v&&v.model,st==='waiting_ref']);
+    if(frame.dataset.key===key){}
+    else{frame.dataset.key=key;frame.textContent='';
+    if(d.page==='sound')fillSound(node,id,frame,v);
+    else if(w>=0){
+      const vid=document.createElement('video');vid.preload='none';{const pt=takesOf(v)[takeIdx(id)]||takesOf(v)[0]||{};if(safeUrl(pt.img))vid.poster=safeUrl(pt.img);}vid.src=safeUrl(vl[w].url);vid.controls=true;vid.playsInline=true;vid.loop=true;frame.appendChild(vid);
+      if(vl.length>1){const nav=el('div','tnav vnav'),prev=el('button',null,'‹'),cnt=el('span',null,'video '+(w+1)+'/'+vl.length+(w===vl.length-1?' · newest':' · earlier')),next=el('button',null,'›');
+        const go=i=>{local[id]=local[id]||{};local[id].vid={url:vl[i].url,n:vl.length};if(vl[i].from!=null){local[id].pick=vl[i].from;delete local[id].take}fill(node,id)};
+        prev.type=next.type='button';prev.setAttribute('aria-label','Earlier video');next.setAttribute('aria-label','Newer video');prev.disabled=w===0;next.disabled=w===vl.length-1;prev.addEventListener('click',()=>go(w-1));next.addEventListener('click',()=>go(w+1));
+        nav.append(prev,cnt,next);frame.appendChild(nav)}
     }else if(takesOf(v).some(t=>safeUrl(t.img))){
       const tk=takesOf(v),ti=takeIdx(id),cur=tk[ti]||{};
       const im=document.createElement('img');im.src=safeUrl(cur.img);im.alt=id+' version '+(p+1)+(tk.length>1?', image '+(ti+1)+' of '+tk.length:'');im.loading='lazy';frame.appendChild(im);
@@ -211,7 +254,7 @@ body.dragsel{user-select:none;-webkit-user-select:none}
         prev.type=next.type='button';prev.setAttribute('aria-label','Previous image');next.setAttribute('aria-label','Next image');prev.disabled=ti===0;next.disabled=ti===tk.length-1;
         prev.addEventListener('click',()=>{local[id]=local[id]||{};local[id].take=ti-1;fill(node,id)});next.addEventListener('click',()=>{local[id]=local[id]||{};local[id].take=ti+1;fill(node,id)});
         nav.append(prev,cnt,next);frame.appendChild(nav)}
-    }else frame.appendChild(el('div','empty',st==='waiting_ref'?'Send Claude your reference image in the chat, and the first version appears here.':'No version yet.'));
+    }else frame.appendChild(el('div','empty',st==='waiting_ref'?'Send Claude your reference image in the chat, and the first version appears here.':'No version yet.'))}
     const strip=node.querySelector('.strip');strip.textContent='';strip.hidden=vs.length<2;
     vs.forEach((x,i)=>{const b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed',String(i===p));b.setAttribute('aria-label','Show version '+(i+1));
       const t0=takesOf(x)[0];if(t0&&safeUrl(t0.img)){const im=document.createElement('img');im.src=safeUrl(t0.img);im.alt='';b.appendChild(im)}
@@ -221,7 +264,8 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     const tg=node.querySelector('.tog'),an=node.querySelector('.adi'),open=!!(local[id]&&local[id].open);
     tg.hidden=!d.adi_notes;an.textContent=d.adi_notes||'';an.hidden=!d.adi_notes||!open;tg.setAttribute('aria-expanded',String(open));tg.textContent=open?'Hide my notes':'Show my notes';
     node.querySelector('.idea').textContent=d.idea||'';
-    node.querySelector('.change').textContent=v&&v.change?'v'+(p+1)+': '+v.change:'';
+    node.querySelector('.change').textContent=w>=0&&vl.length>1&&vl[w].what?'Video '+(w+1)+': '+vl[w].what:(v&&v.change?'v'+(p+1)+': '+v.change:'');
+    node.querySelector('.approve').textContent=w>=0&&w<vl.length-1?'Approve this earlier video':'Approve';
     const s=d.video_settings;node.querySelector('.settings').textContent=s?('Video: '+[s.models?s.models.join(' + '):s.model,s.duration&&(s.duration+'s'),s.resolution,s.aspect].filter(Boolean).join(' · ')):'';
     const ta=node.querySelector('textarea');
     if(document.activeElement!==ta){ta.value=(local[id]&&local[id].draft!=null)?local[id].draft:(d.note||'')}
@@ -232,11 +276,104 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     const dsc=node.querySelector('.discard');dsc.disabled=!canWrite||busy;dsc.textContent=st==='discarded'?'Restore':'Discard';
     const hb=node.querySelector('.hide');hb.disabled=!canWrite;hb.textContent=d.hidden?'Unhide':'Hide';
     node.querySelector('.vid').textContent=st==='video_ready'?'Make video again':'Make video';
-    const dlb=node.querySelector('.dl'),showsVid=(st==='video_ready'||st==='approved')&&d.video&&safeUrl(d.video.url)&&(d.video.from==null||d.video.from===p);
+    const dlb=node.querySelector('.dl'),showsVid=w>=0;
     dlb.hidden=!dl||!(showsVid||takesOf(v).some(t=>safeUrl(t.img)));const got=isDownloaded(id);dlb.classList.toggle('done',got);dlb.textContent=got?(showsVid?'Downloaded video':'Downloaded still'):(showsVid?'Download video':'Download still');
     node.querySelector('.saved').textContent=d.updated_by_adi?'saved':'';
     renderNoteImgs(node,id,d);
   }
+
+  /* ---------- Lines (Adi, 2026-12-17): one card is one line of the script. lines/<id> holds {order, block, text, sound, t0, t1, want};
+     each clip of it is its own document in cards with line_id, clip (1, 2, 3 …) and at (seconds into the line where it starts). */
+  const onShow={},asking={};   // the clip each line shows; the lines whose "+ Clip" box is open
+  let playing=null;
+  const lineOf=id=>{const l=cards[id]&&cards[id].line_id;return l&&lines[l]?l:null};
+  const clipsOf=l=>Object.keys(cards).filter(id=>cards[id].line_id===l).sort((a,b)=>(cards[a].clip||0)-(cards[b].clip||0)||(cards[a].order||0)-(cards[b].order||0)||a.localeCompare(b));
+  const keptOf=l=>clipsOf(l).filter(id=>cards[id].status!=='discarded'&&!cards[id].info);
+  const wantOf=l=>Array.isArray(lines[l].want)?lines[l].want:[];
+  const lenOf=l=>Math.max(0,(Number(lines[l].t1)||0)-(Number(lines[l].t0)||0));
+  /* Where each clip starts inside its line: its own `at`, or the line split evenly. */
+  function spans(l){const ids=keptOf(l),len=lenOf(l),own=ids.every((id,i)=>i===0||(typeof cards[id].at==='number'&&cards[id].at>(i>1?cards[ids[i-1]].at:0)&&cards[id].at<len));
+    const st=ids.map((id,i)=>i===0?0:own?cards[id].at:len*i/ids.length);return ids.map((id,i)=>({id,from:st[i],to:i+1<ids.length?st[i+1]:len}))}
+  function lineState(l){const ids=keptOf(l),w=wantOf(l).length,ok=ids.filter(id=>cards[id].status==='approved').length,moving=ids.filter(id=>cards[id].needs_clip&&!cards[id].video).length;
+    if(w)return{state:'asked',text:w+' more asked for'};if(!ids.length)return{state:'none',text:'no picture yet'};
+    if(ok<ids.length)return{state:'part',text:ids.length===1?(LABEL[cards[ids[0]].status||'review']||'to review'):ok+' of '+ids.length+' approved'};
+    if(moving)return{state:'part',text:'picture'+(ids.length>1?'s':'')+' approved'};return{state:'done',text:'done'}}
+  const lineHay=l=>norm([l,lines[l].text,lines[l].block].join(' '));
+  function lineHit(l){if(!query)return true;const h=lineHay(l),ws=norm(query).split(' ').filter(Boolean);return ws.length>0&&ws.every(w=>h.includes(w))}
+  const PLAY='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
+  const MIC='<svg class="micon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg><span>Speak</span>';
+  function buildLine(l){const n=el('section','lcard');n.id='line-'+l;n.dataset.line=l;
+    n.innerHTML='<div class="lhead"><button class="play" type="button" aria-pressed="false">'+PLAY+'</button><div><p class="lmeta"></p><p class="lwords"></p></div><span class="pill"></span></div><div class="lprog"><i></i></div><div class="ltabs" role="group" aria-label="Clips of this line"></div><div class="lask" hidden><p></p><textarea placeholder="What should it show? You can leave this empty."></textarea><div class="row"><button class="b primary yes" type="button">Ask for it</button><button class="b no" type="button">Never mind</button><button class="mic" type="button" aria-pressed="false">'+MIC+'</button><span class="nhint"></span></div></div><p class="lnone"></p>';
+    const ask=n.querySelector('.lask');ask.id='ask-'+l;ask.dataset.id='line:'+l;
+    n.querySelector('.play').addEventListener('click',()=>playLine(l));
+    n.querySelector('.lask .mic').addEventListener('click',()=>toggleMic('line:'+l));
+    n.querySelector('.lask .no').addEventListener('click',()=>{delete asking[l];fillLine(l)});
+    n.querySelector('.lask .yes').addEventListener('click',()=>askClip(l,ask.querySelector('textarea').value.trim()));
+    return n}
+  function placeLines(ids){const cp=curPage(),byScore=query?ids.slice():null,units=[];
+    Object.keys(lines).forEach(l=>{let n=document.getElementById('line-'+l);if(!n){n=buildLine(l);grid.appendChild(n)}
+      clipsOf(l).forEach(id=>{const c=document.getElementById('card-'+id);if(c.parentNode!==n){const ae=document.activeElement,inside=c.contains(ae);n.appendChild(c);if(inside)ae.focus({preventScroll:true})}});
+      const hit=clipsOf(l).some(matches)||(!keptOf(l).length&&show==='all'&&lineHit(l));n.hidden=(!!cp&&cp!=='frames')||!hit;fillLine(l)});
+    ids.forEach(id=>{if(!lineOf(id)){const c=document.getElementById('card-'+id);if(c.parentNode!==grid)grid.appendChild(c);units.push({k:'card-'+id,o:cards[id].order||0,r:byScore?byScore.indexOf(id):0})}});
+    grid.querySelectorAll('.lcard').forEach(n=>{if(!lines[n.dataset.line])n.remove()});
+    Object.keys(lines).forEach(l=>{const at=byScore?clipsOf(l).map(id=>byScore.indexOf(id)).filter(i=>i>=0):[];units.push({k:'line-'+l,o:lines[l].order||0,r:at.length?Math.min(...at):lineHit(l)?0:1e6})});
+    return units.sort((a,b)=>a.r-b.r||a.o-b.o||a.k.localeCompare(b.k)).map(u=>u.k)}
+  function shownClip(l){const all=clipsOf(l),fits=all.filter(matches),pool=fits.length?fits:keptOf(l);if(playing&&playing.l===l&&playing.clip)return playing.clip;
+    return pool.includes(onShow[l])?onShow[l]:pool[0]||null}
+  function fillLine(l){const n=document.getElementById('line-'+l);if(!n)return;const d=lines[l],st=lineState(l),len=lenOf(l),cur=shownClip(l),sp=spans(l),tabIds=clipsOf(l).filter(id=>matches(id)||sp.some(s=>s.id===id));
+    n.dataset.state=st.state;n.classList.toggle('bare',!cur);n.classList.toggle('one',tabIds.length===1&&!wantOf(l).length);const meta=n.querySelector('.lmeta');meta.textContent='';meta.append(el('b',null,d.label||l),document.createTextNode([d.block,len?len.toFixed(1)+' s':''].filter(Boolean).map(t=>' · '+t).join('')));
+    n.querySelector('.lwords').textContent=d.text||'';const pill=n.querySelector('.pill');pill.className='pill '+st.state;pill.textContent=st.text;
+    const pb=n.querySelector('.play'),on=!!(playing&&playing.l===l),can=!!soundUrl(d.sound)&&len>0;pb.disabled=!can;pb.setAttribute('aria-pressed',String(on));pb.setAttribute('aria-label',can?(on?'Stop':'Play this line'):'This line has no sound yet');pb.title=can?'':'This line has no sound yet';
+    const tabs=n.querySelector('.ltabs'),tkey=JSON.stringify([tabIds.map(id=>[id,cards[id].status]),sp,cur,wantOf(l),canWrite]);
+    if(tabs.dataset.key!==tkey){tabs.dataset.key=tkey;const held=tabs.contains(document.activeElement)?document.activeElement.dataset.clip:null;tabs.textContent='';
+    tabIds.forEach(id=>{const s=sp.find(x=>x.id===id),k=sp.indexOf(s),b=el('button',cards[id].status==='approved'?'ok':'',s?(sp.length>1?'Clip '+(k+1)+' · '+s.from.toFixed(1)+'–'+s.to.toFixed(1)+' s':'Clip 1'):'Discarded');b.type='button';b.dataset.clip=id;b.setAttribute('aria-pressed',String(id===cur));
+      b.addEventListener('click',()=>{stopLine();onShow[l]=id;delete asking[l];fillLine(l);pruneSel()});tabs.appendChild(b)});
+    wantOf(l).forEach((w,i)=>{const b=el('button','asked','Clip '+(sp.length+i+1)+' · asked for ×');b.type='button';b.title=(w.note?'“'+w.note+'” ':'')+'Press to take this back.';b.setAttribute('aria-label','Take back the clip you asked for'+(w.note?': '+w.note:''));b.disabled=!canWrite;b.addEventListener('click',()=>saveWant(l,wantOf(l).filter(x=>x.id!==w.id),'Take back a clip on '+(d.label||l)));tabs.appendChild(b)});
+    const add=el('button','add','+ Clip');add.type='button';add.disabled=!canWrite;add.addEventListener('click',()=>{asking[l]=true;fillLine(l);document.getElementById('ask-'+l).querySelector('textarea').focus()});tabs.appendChild(add);
+    if(held){const b=[...tabs.children].find(x=>x.dataset.clip===held);if(b)b.focus({preventScroll:true})}}
+    const ask=n.querySelector('.lask');ask.hidden=!asking[l];ask.querySelector('p').textContent='Another clip for this line'+(len?' ('+len.toFixed(1)+' s long)':'')+'.';
+    const none=n.querySelector('.lnone');none.hidden=!!cur;none.textContent='Nothing to see here yet. Claude adds the first picture after the sound is approved.';
+    clipsOf(l).forEach(id=>{const c=document.getElementById('card-'+id);if(c)c.hidden=n.hidden||id!==cur})}
+  function pruneSel(){const v=new Set(visibleIds());[...selected].forEach(k=>{if(!v.has(k))selected.delete(k)});paintSel()}
+  async function saveWant(l,want,label){if(!db||!canWrite)return false;const id='line:'+l;
+    try{const before=snapOf(id,['want']);await docOf(id).update({want,touched_at:touch()});pushUndo(id,before,{want},label);return true}
+    catch(e){if(e&&e.code==='invalid_argument'){canWrite=false;setStatus('This page is read-only for you, so your changes are not saved.')}else setStatus('That change did not save ('+((e&&e.code)||'error')+'). Try the button again.');return false}}
+  async function askClip(l,note){const box=document.getElementById('ask-'+l),b=box.querySelector('.yes');b.disabled=true;
+    const ok=await saveWant(l,wantOf(l).concat({id:Math.random().toString(36).slice(2,9),note,at:touch()}),'Ask for a clip on '+(lines[l].label||l));b.disabled=false;
+    if(ok){box.querySelector('textarea').value='';delete asking[l];fillLine(l);setStatus('Asked for another clip on '+(lines[l].label||l)+'. Type check in chat.')}}
+
+  /* ---------- Sound. The file sits beside the page (sound/<name>.mp3). It is decoded once, so a line starts and stops on the sample. */
+  const soundUrl=u=>typeof u==='string'&&/^sound\/[A-Za-z0-9._-]+\.(mp3|wav)$/.test(u)?u:'';
+  let ctx=null;const buffers=new Map();
+  function soundBuffer(u){if(!buffers.has(u)){if(buffers.size>2)buffers.delete(buffers.keys().next().value);
+      const p=fetch(u).then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b));p.catch(()=>buffers.delete(u));buffers.set(u,p)}return buffers.get(u)}
+  function stopLine(){const p=playing;if(!p)return;playing=null;cancelAnimationFrame(p.raf);clearTimeout(p.end);try{p.src&&p.src.stop()}catch(e){}
+    document.querySelectorAll('.lcard video[data-playing]').forEach(v=>{v.pause();v.muted=false;v.loop=true;delete v.dataset.playing});
+    const n=document.getElementById('line-'+p.l);if(n)n.querySelector('.lprog i').style.width='0';if(lines[p.l])fillLine(p.l)}
+  async function playLine(l){if(playing&&playing.l===l){stopLine();return}stopLine();document.querySelectorAll('.card.sound audio').forEach(a=>a.pause());
+    const d=lines[l],u=soundUrl(d.sound),t0=Number(d.t0)||0,len=lenOf(l);if(!u||!len)return;
+    const me=playing={l,clip:null,raf:0,end:0,src:null};
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();fillLine(l);const buf=await soundBuffer(u);if(playing!==me)return;
+      if(ctx.state!=='running')await ctx.resume();
+      const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);const from=ctx.currentTime+.02;s.start(from,t0,len);me.src=s;
+      const sp=spans(l),bar=document.getElementById('line-'+l).querySelector('.lprog i');
+      const tick=()=>{if(playing!==me)return;const t=Math.max(0,ctx.currentTime-from);bar.style.width=Math.min(100,t/len*100)+'%';
+        const on=sp.length?(sp.filter(x=>x.from<=t).pop()||sp[0]).id:null;if(on&&on!==me.clip){me.clip=on;onShow[l]=on;fillLine(l);
+          document.querySelectorAll('.lcard video[data-playing]').forEach(v=>{v.pause();v.muted=false;v.loop=true;delete v.dataset.playing});
+          const v=document.querySelector('#'+CSS.escape('card-'+on)+' video');if(v){v.dataset.playing='1';v.muted=true;v.loop=false;try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}
+        me.raf=requestAnimationFrame(tick)};tick();
+      s.onended=()=>{if(playing===me)stopLine()};me.end=setTimeout(()=>{if(playing===me)stopLine()},(len+.4)*1000);
+    }catch(e){if(playing===me)stopLine();setStatus('The sound did not play. Reload the page and try again.')}}
+  /* A recording on the Sound page: the whole file, and its lines to jump to. */
+  function fillSound(node,id,frame,v){const tk=takesOf(v),ti=takeIdx(id),t=tk[ti]||{},u=soundUrl(t.sound);
+    if(!u){frame.appendChild(el('div','empty','No sound yet.'));return}
+    const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.src=u;a.addEventListener('play',()=>{stopLine();document.querySelectorAll('.card.sound audio').forEach(x=>{if(x!==a)x.pause()})});frame.appendChild(a);
+    if(tk.length>1){const bar=el('div','ltabs');bar.style.padding='10px 0 0';tk.forEach((x,i)=>{const b=el('button',null,x.label||'Take '+(i+1));b.type='button';b.setAttribute('aria-pressed',String(i===ti));b.addEventListener('click',()=>{local[id]=local[id]||{};local[id].take=i;fill(node,id)});bar.appendChild(b)});frame.appendChild(bar)}
+    const ls=Array.isArray(t.lines)?t.lines:[];if(!ls.length)return;const ul=el('ul','slines');
+    ls.forEach(x=>{const li=el('li'),b=el('button');b.type='button';const s=Number(x.t0)||0;b.append(el('small',null,Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')));const w=el('span',null,x.text||'');if(x.who)w.prepend(el('span','who',x.who));b.append(w);b.dataset.t=s;
+      b.addEventListener('click',()=>{a.currentTime=s;a.play().catch(()=>setStatus('The sound did not play. Reload the page and try again.'))});li.appendChild(b);ul.appendChild(li)});
+    a.addEventListener('timeupdate',()=>{const bs=[...ul.querySelectorAll('button')],now=bs.filter(b=>Number(b.dataset.t)<=a.currentTime+.05).pop();bs.forEach(b=>{if(b===now)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})});
+    frame.appendChild(ul)}
 
   async function toggleHide(id,grp,force){
     if(!db)return;
@@ -251,10 +388,10 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     if(!db)return;
     const node=document.getElementById('card-'+id), ta=node.querySelector('textarea'), note=(noteFor!=null&&noteFor!=='')?noteFor:ta.value.trim();
     if(status==='revise'&&!note){ta.focus();node.querySelector('.saved').textContent='Write a note first';return}
-    const pick=chosen(id),pick_take=takeIdx(id);
+    const pick=chosen(id),pick_take=takeIdx(id),vl=vidsOf(cards[id]),w=shownVid(id),pv=vl.length>1?{pick_video:w>=0&&w<vl.length-1?vl[w].url:''}:{};
     const btns=node.querySelectorAll('button.b');btns.forEach(b=>b.disabled=true);
     try{
-      clearTimeout(draftTimers[id]);const before=snapOf(id,['status','note','pick','pick_take','draft','updated_by_adi']);await db.doc('cards/'+id).update({status,note,pick,pick_take,draft:'',updated_by_adi:new Date().toISOString()});pushUndo(id,before,{status},(ACTN[status]||status)+' on '+(cards[id].label||id),grp);
+      clearTimeout(draftTimers[id]);const before=snapOf(id,['status','note','pick','pick_take','draft','updated_by_adi',...Object.keys(pv)]);await db.doc('cards/'+id).update({status,note,pick,pick_take,...pv,draft:'',updated_by_adi:new Date().toISOString(),touched_at:touch()});pushUndo(id,before,{status},(ACTN[status]||status)+' on '+(cards[id].label||id),grp);
       if(local[id]){delete local[id].draft}
       node.querySelector('.saved').textContent=status==='revise'?'Note sent. Type check in chat.':status==='approved'?'Approved':status==='discarded'?'Discarded. Find it under Show: Discarded.':status==='review'?'Restored':'Queued. Type check in chat.';
     }catch(e){
@@ -264,26 +401,30 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     }
   }
 
-  async function saveDraft(id,val){if(!db||!canWrite)return;try{await db.doc('cards/'+id).update({draft:val})}catch(e){}}
+  /* Every write the editor makes stamps touched_at, so "check" can read only the cards they touched: a press, a typed note that was never sent, an undo, an image on a note. */
+  const touch=()=>new Date().toISOString();
+  async function saveDraft(id,val){if(!db||!canWrite)return;try{await db.doc('cards/'+id).update({draft:val,touched_at:touch()})}catch(e){}}
   /* Undo: every saved action is recorded with the fields it changed and their previous values; Ctrl/Cmd+Z or the Undo button restores them one by one. */
   const ACTN={approved:'Approve',revise:'Send note',video_queued:'Make video',discarded:'Discard',review:'Restore'};const hist=[];const ub=document.getElementById('undo');
-  function snapOf(id,keys){const d=cards[id]||{},o={};keys.forEach(k=>{o[k]=(k in d)?d[k]:null});return o}
+  /* A line's undo carries the id 'line:<id>'; everything else is a card. */
+  const isLine=id=>String(id).startsWith('line:'),dataOf=id=>(isLine(id)?lines[id.slice(5)]:cards[id])||{},docOf=id=>db.doc(isLine(id)?'lines/'+id.slice(5):'cards/'+id),hostOf=id=>document.getElementById(isLine(id)?'ask-'+id.slice(5):'card-'+id);
+  function snapOf(id,keys){const d=dataOf(id),o={};keys.forEach(k=>{o[k]=(k in d)?d[k]:null});return o}
   function pushUndo(id,before,after,label,grp){if(grp){grp.push({id,before,after,label});return}hist.push({id,before,after,label});if(hist.length>200)hist.shift();showUndo()}
   function showUndo(){const h=hist[hist.length-1];ub.disabled=!h||!canWrite;ub.textContent=h?'Undo: '+h.label:'Undo'}
   async function undoLast(){if(hist.length&&hist[hist.length-1].group)return undoGroup();const h=hist.pop();showUndo();if(!h||!db||!canWrite)return;
-    const cur=cards[h.id]||{};const moved=Object.keys(h.after).some(k=>JSON.stringify(cur[k]??null)!==JSON.stringify(h.after[k]??null));
+    const cur=dataOf(h.id);const moved=Object.keys(h.after).some(k=>JSON.stringify(cur[k]??null)!==JSON.stringify(h.after[k]??null));
     if(moved){setStatus('Not undone: '+h.label+'. Claude has already changed that card since, so it stays as it is now.');return}
-    try{await db.doc('cards/'+h.id).update(h.before);if(local[h.id])delete local[h.id].draft;setStatus('Undone: '+h.label+'.');const n=document.getElementById('card-'+h.id);if(n){n.scrollIntoView({block:'center',behavior:'smooth'});const sv=n.querySelector('.saved');if(sv)sv.textContent='Undone'}}
+    try{await docOf(h.id).update({...h.before,touched_at:touch()});if(local[h.id])delete local[h.id].draft;setStatus('Undone: '+h.label+'.');const n=isLine(h.id)?document.getElementById('line-'+h.id.slice(5)):document.getElementById('card-'+h.id);if(n){n.scrollIntoView({block:'center',behavior:'smooth'});const sv=n.querySelector('.saved');if(sv)sv.textContent='Undone'}}
     catch(e){hist.push(h);showUndo();setStatus('The undo did not save ('+((e&&e.code)||'error')+'). Try again.')}}
   async function undoGroup(){const h=hist.pop();showUndo();if(!db||!canWrite)return;let ok=0,kept=0,bad=0;
     await Promise.all(h.group.map(async it=>{const cur=cards[it.id]||{};if(Object.keys(it.after).some(k=>JSON.stringify(cur[k]??null)!==JSON.stringify(it.after[k]??null))){kept++;return}
-      try{await db.doc('cards/'+it.id).update(it.before);if(local[it.id])delete local[it.id].draft;ok++}catch(e){bad++}}));
+      try{await db.doc('cards/'+it.id).update({...it.before,touched_at:touch()});if(local[it.id])delete local[it.id].draft;ok++}catch(e){bad++}}));
     setStatus('Undone: '+h.label+' ('+ok+' card'+(ok===1?'':'s')+')'+(kept?'. '+kept+' stay as they are: Claude has changed them since.':'')+(bad?'. '+bad+' did not save; try again.':'.'))}
   ub.addEventListener('click',undoLast);
   /* Multi-select (Adi, 2026-12-02): select cards like desktop icons (drag a box, Cmd/Ctrl-click, Shift-click, Cmd/Ctrl+A);
      a button pressed on a selected card applies to every selected card that has that button enabled, as one undo step. */
   const selected=new Set();let anchor=null,dragged=false;
-  const NOSEL='button,a,input,textarea,select,video,label,summary,.nimg,.tnav,.strip';
+  const NOSEL='button,a,input,textarea,select,video,audio,label,summary,.nimg,.tnav,.strip,.slines,.ltabs,.lhead,.lask';
   const selectable=n=>!n.hidden;  // every card on show can be selected (Adi, 2026-12-02); a button then acts only on the selected cards that have it
   function visibleIds(){return [...grid.querySelectorAll('.card')].filter(selectable).map(n=>n.dataset.id)}
   function paintSel(){grid.querySelectorAll('.card').forEach(n=>{const on=selected.has(n.dataset.id);n.classList.toggle('sel',on);n.setAttribute('aria-selected',String(on))});
@@ -326,15 +467,15 @@ body.dragsel{user-select:none;-webkit-user-select:none}
   /* Speak into any note box (Adi, 2026-12-02): the platform's dictation turns speech into text; words go into the note
      box whose Speak button was pressed last, and save like typing. Hidden where dictation isn't offered. */
   let dict=null,micId=null;document.body.classList.add('nodict');
-  function micHint(id,t){const n=id&&document.getElementById('card-'+id);if(n)n.querySelector('.nhint').textContent=t}
-  function paintMic(){grid.querySelectorAll('.card').forEach(n=>{const b=n.querySelector('.mic'),on=n.dataset.id===micId;b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Stop speaking':'Speak'})}
+  function micHint(id,t){const n=id&&hostOf(id);if(n)n.querySelector('.nhint').textContent=t}
+  function paintMic(){grid.querySelectorAll('.card,.lask').forEach(n=>{const b=n.querySelector('.mic'),on=n.dataset.id===micId;if(!b)return;b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Stop speaking':'Speak'})}
   function toggleMic(id){if(!dict){micHint(id,/Mac/i.test(navigator.platform||navigator.userAgent)?'This browser has no Speak. Use your Mac\'s dictation instead: click in the note box and press the Globe (fn) key twice. Speak also works in Chrome, Edge or the Claude desktop app.':'This browser has no Speak. Use Windows voice typing instead: click in the note box and press Windows+H. Speak also works in Chrome, Edge or the Claude desktop app.');return}
     if(micId===id){dict.stop().catch(()=>{});return}
     const listening=dict.active();micHint(micId,'');micId=id;paintMic();if(listening){micHint(id,'Listening…');return}
     dict.start().then(()=>micHint(micId,'Listening…')).catch(e=>{const c=e&&e.code;micHint(id,c==='not_granted'?'The microphone is off for this page. Turn it on in the page\'s Permissions menu.':c==='unavailable'?'Speaking is not available here.':c==='dismissed'||c==='stopped'?'':'Speaking did not start. Try again.');if(c==='unavailable')document.body.classList.add('nodict');micId=null;paintMic()})}
   async function startDict(){try{dict=await window.claude.use('dictation')}catch(e){dict=null}if(!dict)return;document.body.classList.remove('nodict');
     dict.onPartial(({text})=>{if(micId)micHint(micId,text?'… '+text:'Listening…')});
-    dict.onFinal(({text})=>{const n=micId&&document.getElementById('card-'+micId);if(!n)return;const ta=n.querySelector('textarea');ta.value+=ta.value.trim()?text:String(text).replace(/^\s+/,'');ta.dispatchEvent(new Event('input'));micHint(micId,'Listening…')});
+    dict.onFinal(({text})=>{const n=micId&&hostOf(micId);if(!n)return;const ta=n.querySelector('textarea');ta.value+=ta.value.trim()?text:String(text).replace(/^\s+/,'');ta.dispatchEvent(new Event('input'));micHint(micId,'Listening…')});
     dict.onState(({state,reason})=>{if(state==='idle'){micHint(micId,'');micId=null;paintMic();if(reason==='unavailable')document.body.classList.add('nodict')}})}
   grid.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'&&!e.target.closest('.nimg'))e.preventDefault()});
   let assetsNS=null;
@@ -344,8 +485,8 @@ body.dragsel{user-select:none;-webkit-user-select:none}
   async function addNoteImgs(id,files){const node=document.getElementById('card-'+id);const hint=node&&node.querySelector('.nhint');if(!db||!canWrite){if(hint)hint.textContent='Images need edit access.';return}
     const a=await getAssets();if(!a){if(hint)hint.textContent='Image upload is not available here.';return}
     const added=[];for(const f of files){if(hint)hint.textContent='Uploading '+(added.length+1)+' of '+files.length+'…';try{const r=await a.upload(f);added.push({id:r.id,url:r.url,name:String(f.name||'pasted image').slice(0,80)})}catch(e){if(hint)hint.textContent='One image failed to upload.'}}
-    if(!added.length)return;try{const before=snapOf(id,['note_imgs']);const cur=Array.isArray(cards[id].note_imgs)?cards[id].note_imgs:[];const nx=cur.concat(added);await db.doc('cards/'+id).update({note_imgs:nx});pushUndo(id,before,{note_imgs:nx},'Attach image on '+(cards[id].label||id));if(hint)hint.textContent=added.length+' image'+(added.length>1?'s':'')+' attached.'}catch(e){if(hint)hint.textContent='Could not save the image.'}}
-  async function removeNoteImg(id,aid){if(!db||!canWrite)return;try{const before=snapOf(id,['note_imgs']);const cur=Array.isArray(cards[id].note_imgs)?cards[id].note_imgs:[];const nx=cur.filter(x=>x.id!==aid);await db.doc('cards/'+id).update({note_imgs:nx});pushUndo(id,before,{note_imgs:nx},'Remove image on '+(cards[id].label||id))}catch(e){}}
+    if(!added.length)return;try{const before=snapOf(id,['note_imgs']);const cur=Array.isArray(cards[id].note_imgs)?cards[id].note_imgs:[];const nx=cur.concat(added);await db.doc('cards/'+id).update({note_imgs:nx,touched_at:touch()});pushUndo(id,before,{note_imgs:nx},'Attach image on '+(cards[id].label||id));if(hint)hint.textContent=added.length+' image'+(added.length>1?'s':'')+' attached.'}catch(e){if(hint)hint.textContent='Could not save the image.'}}
+  async function removeNoteImg(id,aid){if(!db||!canWrite)return;try{const before=snapOf(id,['note_imgs']);const cur=Array.isArray(cards[id].note_imgs)?cards[id].note_imgs:[];const nx=cur.filter(x=>x.id!==aid);await db.doc('cards/'+id).update({note_imgs:nx,touched_at:touch()});pushUndo(id,before,{note_imgs:nx},'Remove image on '+(cards[id].label||id))}catch(e){}}
   document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey||e.key.toLowerCase()!=='z')return;
     const t=e.target;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'||t.isContentEditable))return;e.preventDefault();undoLast()});
   document.getElementById('pages').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;page=b.dataset.page;try{localStorage.setItem('page',page)}catch(err){}render();window.scrollTo({top:0})});
@@ -359,6 +500,7 @@ body.dragsel{user-select:none;-webkit-user-select:none}
     try{dl=await window.claude.use('downloads');if(dl){const b=document.getElementById('dlall');b.hidden=false;b.addEventListener('click',downloadApproved);render()}}catch(e){dl=null}
     try{const u=await window.claude.use('user');if(u){const w=await u.can('data.write');if(w===false)canWrite=false}}catch(e){}
     db.doc('meta/batch').onSnapshot(s=>{const m=s.exists?s.data():null;if(m){if(m.batch)batch=String(m.batch).replace(/[^A-Za-z0-9_-]/g,'');if(m.title)document.getElementById('title').textContent=m.title;if(m.subtitle)document.getElementById('subtitle').textContent=m.subtitle}},()=>{});
+    db.collection('lines').onSnapshot(snap=>{const next={};snap.docs.forEach(d=>{if(d.exists)next[d.id]=d.data()});lines=next;render()},()=>{});
     db.collection('cards').onSnapshot(snap=>{
       if(!snap.metadata.fromCache){clearTimeout(timer);setStatus('')}
       const next={};snap.docs.forEach(d=>{if(d.exists)next[d.id]=d.data()});cards=next;render();

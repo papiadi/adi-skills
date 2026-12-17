@@ -75,6 +75,46 @@ def test_box_inside_safe_zone_at_a_legal_spot():
     assert not safe[y:y + bh, x:x + bw].all()
 
 
+def test_hook_label_starts_with_its_picture():
+    # B434 (2026-12-16): hook 4's voice came 0.6 s after its first frame, so hook 3's label sat on hook 4's picture.
+    words = [('one', 0, .3, 1), ('two', .4, .7, 1), ('three', 2.0, 2.3, 1), ('four', 2.4, 2.7, 1), ('five', 4.0, 4.3, 1)]
+    caps = C.time_captions(C.parse_splits("[A] one two\n[B] three four\nfive"), words, cuts=[1.2, 3.1])
+    assert [c['show'][0] for c in caps] == [0.0, 1.2, 3.1]
+
+
+def test_emoji_is_drawn_in_colour_and_counted():
+    import numpy as np
+    from PIL import Image
+    assert C.text_w('MARKETING 😡') > C.text_w('MARKETING') + C.FONT_SIZE * .9
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, 'c.png'); bw, bh = C.caption_png(['DO NOT', 'MARKETING 😡'], f)
+        a = np.array(Image.open(f)).astype(int)
+    col = (a[..., 3] > 200) & (a[..., 0] - a[..., 2] > 80)             # its red face
+    ys, xs = np.where(col)
+    assert col.sum() > 1000 and xs.max() < bw - C.PAD_X / 2 and ys.min() > C.LINE_H    # inside the box, on its own line
+
+
+def test_emoji_is_whole():
+    # B434 (2026-12-16): the top of the face was cut flat. A whole round face is as wide near its top as near its bottom.
+    import numpy as np
+    a = np.array(C.emoji_png('😡'))[..., 3] > 128
+    w = a.sum(1); rows = np.where(w)[0]; top, bottom = w[rows[0] + 2], w[rows[-1] - 2]
+    assert abs(top - bottom) < a.shape[1] * .15 and top < a.shape[1] * .6
+
+
+def test_label_moves_once_without_a_gap():
+    caps = [{'static': True}, {'static': False}]; spans = [(0, 0, 99, 0), (1, 100, 120, 1)]
+    out = C.label_moves(spans, caps, {'cap0': {'y': 856, 'then': [[2.0, 435]]}, '1': 1450}, 30)
+    assert [(o[1], o[2]) for o in out] == [(0, 59), (60, 99), (100, 120)]      # back to back, nothing lost
+    assert out[0][4]['y'] == 856 and out[1][4]['y'] == 435 and out[2][4] is None
+    assert C.label_moves(spans, caps, {'cap0': 856, '1': 1450}, 30)[0][1:3] == (0, 99)
+
+
+def test_own_size_and_back():
+    w = C.text_w('CAT FOUNTAIN'); C.set_size(58); small = C.text_w('CAT FOUNTAIN'); C.set_size()
+    assert small < w == C.text_w('CAT FOUNTAIN')
+
+
 def test_caption_never_blinks_at_a_cut():
     # B420-2 (Adi, 2026-12-08): the hook caption vanished for one frame at every cut. Times like 3.0334 s
     # against a frame at 3.0333 s fell in neither piece. Pieces are now whole frames, back to back.

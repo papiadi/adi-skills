@@ -14,8 +14,10 @@ plan.json:
       "camera": "the framing", "edit": ["added in the edit", ...], "ask": "a question for the editor",  (optional)
       "ref_img": "path or https url of the imitated ad's frame",   (optional)
       "under": "H1A",              (optional: indents this item under another, e.g. a talking line under its block)
-      "elements": [{"name": "B419 · E4 NOSE (cat)", "id": "<element id>", "role": "NOSE, in her pose 1", "thumb": "path or https url"}],
-      "prompt": "the exact prompt text, Elements tagged as <<<element id>>>"}]}
+      "elements": [{"name": "B419 · E4 NOSE (cat)", "id": "<element id>", "role": "NOSE, in her pose 1", "thumb": "path or https url, such as the first medias[].url of elements_get"}],
+      "prompt": "the exact prompt text, Elements tagged as <<<element id>>>",
+      "green": {"from": "where it was made before", "idea": "the old idea, word for word",   (optional: an idea that
+                "settled": {"pump": "the settled look in words"}}}]}                            already exists, shown in green)
 Nothing is generated and nothing is spent: it only lays out prompts that already exist.
 """
 import html, json, pathlib, shutil, sys, urllib.request
@@ -75,6 +77,8 @@ h2{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:
 .script{margin:0;font-style:italic} .sum{margin:0;font-weight:500}
 .cam,.ask{margin:0;font-size:.9rem} .cam b,.ask b,.editrow b{display:block;font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .ask{border-left:3px solid var(--ask);padding:4px 10px} .ask b{color:var(--ask)}
+.green{margin:0;font-size:.9rem;border-left:3px solid #2e7d32;background:#e8f5e9;color:#1b4d1e;padding:6px 10px;border-radius:4px} .green b{display:block;font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#2e7d32} .green ul{margin:4px 0 0;padding-left:18px}
+@media (prefers-color-scheme: dark){.green{background:#16301a;color:#bfe5c2}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chip{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:4px 8px 4px 4px;max-width:100%;min-width:0}
 .chip img,.chip .noimg{width:44px;height:44px;object-fit:cover;border-radius:4px;flex:none;background:var(--line)}
@@ -110,13 +114,19 @@ def build(plan, out):
         for el in it.get("elements", []):
             if el.get("id"):
                 full = full.replace(e(f"<<<{el['id']}>>>"), f'<mark>@{e(el["name"])}</mark>')
-        edit = "".join(f"<li>{e(x)}</li>" for x in it.get("edit", []))
+        ed = it.get("edit", [])
+        edit = "".join(f"<li>{e(x)}</li>" for x in ([ed] if isinstance(ed, str) else ed) if x)
+        g = it.get("green") or {}
+        green = (f'<div class="green"><b>Already made before · {e(g.get("from", ""))}</b>{e(g.get("idea", ""))}' +
+                 (f'<ul>{"".join(f"<li><i>{e(k)}</i>: {e(v)}</li>" for k, v in g.get("settled", {}).items())}</ul>' if g.get("settled") else "") +
+                 '</div>') if g else ""
         cards.append(f'''<article class="card{' under' if it.get('under') else ''}" id="i{n}">
   <header><span class="blk">{e(it['id'])}</span><span class="type">{e(it.get('type', ''))}</span>{f'<span class="tag">{e(it["tag"])}</span>' if it.get('tag') else ''}</header>
   <div class="row{'' if ref else ' noref'}">
     {f'<figure class="ref"><img src="{e(ref)}" alt="Imitated ad frame for {e(it["id"])}"><figcaption>Same shot as this</figcaption></figure>' if ref else ''}
     <div class="body">
       {f'<p class="script">{e(it["script"])}</p>' if it.get('script') else ''}
+      {green}
       {f'<p class="sum">{e(it["summary"])}</p>' if it.get('summary') else ''}
       {f'<p class="cam"><b>Camera</b>{e(it["camera"])}</p>' if it.get('camera') else ''}
       <ul class="chips">{chips}</ul>

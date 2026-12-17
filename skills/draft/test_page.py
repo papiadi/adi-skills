@@ -49,7 +49,7 @@ class H(http.server.BaseHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 prof = tempfile.mkdtemp()
-chrome = subprocess.Popen([CHROME, "--headless=new", f"--user-data-dir={prof}", "--no-first-run", "--remote-debugging-port=0", "--autoplay-policy=no-user-gesture-required",
+chrome = subprocess.Popen([CHROME, "--headless=new", "--mute-audio", f"--user-data-dir={prof}", "--no-first-run", "--remote-debugging-port=0", "--autoplay-policy=no-user-gesture-required",
                            "--window-size=1280,1100", "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

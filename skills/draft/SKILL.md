@@ -12,7 +12,7 @@ description: Make a rough cut of a batch (its clips in order on the song or voic
 This folder holds `draft.py` (builds the cut, its board copy and check sheets; shows the moment a comment is about), `draft_page.html` (the board) and two tests. It needs Python, ffmpeg and the claude-artifacts tools. Every reply while a draft is up ends with the board's link.
 
 ## 1. Gather
-- The batch's approved clips in script order, the song or voiceover, and where each line falls on it. Time the lines by transcribing the track, then give each shot the stretch its line needs. Read the batch's latest cut sheet, retime note or `roughcut/` plan first, and reuse its times.
+- The batch's approved clips in script order, the song or voiceover, and where each line falls on it. Time the lines by transcribing the track, then give each shot the stretch its line needs. Read the batch's latest cut sheet, retime note or `roughcut/` plan first, and reuse its times. When the batch has a `times.json`, its lines are timed already and every clip has its place: `/batch-gen`'s `lines.py cut "<batch folder>" --ad 1A` writes the plan (its `finish.md`, "Rough cut").
 - Every clip is muted; only the track plays. A hook or a part Adi says to keep comes straight from his own export, picture and sound.
 - A clip too short for its slot: look for a longer original of it before holding a frame or re-making it.
 - Files in the batch's SSD folders may be linked in Adi's Premiere project: never rename, move, trim or replace them. New or changed clips go in a new subfolder.

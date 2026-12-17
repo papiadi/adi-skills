@@ -13,6 +13,8 @@ splits.txt: one script sentence per line, captions split by " / ", lines inside 
   "[Caption] hook words" is a hook's one static caption; a hook with "Caption: none" shows its own spoken line the same way.
 positions.json: {"<shot index>": y_centre, ..., "cap<k>": y_centre for each static hook caption k}; x is always centred.
   A value {"y": Y, "full_width": true} lets that caption use the safe zone's full width over the right strip (only when Adi placed it there).
+  {"y": Y, "size": S} draws it at S px, for a label that does not fit its spot at the style's size.
+  {"y": Y, "then": [[T, Y2]]} moves a hook's label to Y2 at T seconds, for a hook with no height that is clean in every shot.
 Run with this folder's .venv python. faster-whisper and OpenCV clash in one process, so each step imports only what it needs.
 """
 import argparse, json, os, re, subprocess, sys, difflib
@@ -53,10 +55,37 @@ def norm(s):
     return NUMS.get(s, s)                       # the voice says "six", the script writes "6"
 
 
+EMOJI = re.compile('([\U0001F300-\U0001FAFF\u2600-\u27BF]\uFE0F?)')      # a hook label can end in one (B434, 2026-12-16: 😡)
+EMOJI_FONT = '/System/Library/Fonts/Apple Color Emoji.ttc'
+
+
+def run_len(s, font):
+    """Width of a text with emojis in it, each drawn as a square a little larger than the capitals."""
+    return font.getlength(EMOJI.sub('', s)) + round(FONT_SIZE * 1.08) * len(EMOJI.findall(s))
+
+
+def emoji_png(ch):
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new('RGBA', (320, 320), (0, 0, 0, 0))           # twice its size: on a tight canvas the top was cut flat
+    ImageDraw.Draw(im).text((80, 80), ch[0], font=ImageFont.truetype(EMOJI_FONT, 160), embedded_color=True)
+    im = im.crop(im.getbbox()); side = round(FONT_SIZE * 1.08); k = side / max(im.size)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    out = Image.new('RGBA', (side, side), (0, 0, 0, 0)); out.paste(im, ((side - im.width) // 2, (side - im.height) // 2)); return out
+
+
+def set_size(size=None):
+    """One caption's own text size (positions.json {"y": Y, "size": S}); None goes back to the style's."""
+    global FONT_SIZE, LINE_H
+    st = STYLES[STYLE]; FONT_SIZE = size or st['FONT_SIZE']; LINE_H = round(st['LINE_H'] * FONT_SIZE / st['FONT_SIZE'])
+
+
 def text_w(s, font=None):
     from PIL import ImageFont
     font = font or ImageFont.truetype(FONT_PATH, FONT_SIZE, index=FONT_INDEX)
-    s = s.replace('*', ''); b = font.getbbox(s); return b[2] - b[0] + WORD_GAP * s.count(' ')
+    s = s.replace('*', '')
+    if EMOJI.search(s):
+        return round(run_len(s, font))
+    b = font.getbbox(s); return b[2] - b[0] + WORD_GAP * s.count(' ')
 
 
 def wrap(words, max_px=MAX_LINE_PX, lines=None):
@@ -123,6 +152,8 @@ def time_captions(caps, words, end=None, cuts=()):
         raise ValueError('no spoken match for captions: ' + ', '.join(' '.join(caps[k]['words']) for k in missing))
     for k in range(1, len(caps)):
         near = [c for c in cuts if abs(c - st[k]) <= SNAP and c > st[k - 1] + 0.2]
+        if not near and (caps[k].get('static') or caps[k - 1].get('static')):
+            near = [c for c in cuts if en[k - 1] <= c <= st[k]]    # a hook's label starts with its picture, even when the voice comes later
         if near:
             st[k] = min(near, key=lambda c: abs(c - st[k]))
     if st[0] <= SNAP:
@@ -260,9 +291,12 @@ def caption_png(lines, path):
         x0, y = (bw - lw) / 2 - font.getbbox(plain)[0], PAD_Y + i * LINE_H + LINE_H / 2
         done = ''
         for j, part in enumerate(l.split('*')):
-            if part:
-                t.text((x0 + font.getlength(done), y), part, font=font, fill=RED if j % 2 else (0, 0, 0, 255), anchor='lm')
-            done += part
+            for piece in EMOJI.split(part):
+                if EMOJI.fullmatch(piece):
+                    e = emoji_png(piece); im.alpha_composite(e, (round(x0 + run_len(done, font)), round(y - e.height / 2)))
+                elif piece:
+                    t.text((x0 + run_len(done, font), y), piece, font=font, fill=RED if j % 2 else (0, 0, 0, 255), anchor='lm')
+                done += piece
     im.save(path); return bw, bh
 
 
@@ -364,6 +398,20 @@ def frame_spans(segs, fps):
     return [(k, round(t0 * fps), round(t1 * fps) - 1, sh) for k, t0, t1, sh in segs]
 
 
+def label_moves(spans, caps, pos, fps):
+    """Cuts a hook's label at each "then" of its position. Returns [(k, f0, f1, shot, position)]."""
+    out = []
+    for k, f0, f1, s in spans:
+        v = pos.get(f'cap{k}') if caps[k]['static'] else None
+        for t, y in (v.get('then', []) if isinstance(v, dict) else []):
+            f = round(t * fps)
+            if not f0 < f <= f1:
+                raise ValueError(f'cap{k} moves at {t} s, outside its own time')
+            out.append((k, f0, f - 1, s, v)); f0, v = f, {**v, 'y': y}
+        out.append((k, f0, f1, s, v))
+    return out
+
+
 def safe_half_widths(safe, cx=540):
     """Per row, the largest half-width around cx that stays inside the safe zone (0 where cx itself is unsafe)."""
     import numpy as np
@@ -384,8 +432,13 @@ def layout(c, yc, half):
     for n in ([len(c['lines'])] if c['lines'] else [1, 2]):
         bh = n * LINE_H + 2 * PAD_Y; y0 = int(yc - bh / 2)
         if y0 < 0 or y0 + bh > len(half): continue
+        if c['lines']:                                         # forced lines: each needs room only where it sits itself
+            room = [2 * int(half[y0 + i * LINE_H:y0 + (i + 1) * LINE_H + 2 * PAD_Y].min()) - 2 * PAD_X for i in range(n)]
+            if all(text_w(l) <= m for l, m in zip(c['lines'], room)):
+                return c['lines']
+            continue
         max_px = min(2 * int(half[y0:y0 + bh].min()) - 2 * PAD_X, MAX_LINE_PX if not c['static'] else 10 ** 6)
-        lines = c['lines'] or wrap(c['words'], max_px, lines=n)
+        lines = wrap(c['words'], max_px, lines=n)
         if lines and all(text_w(l) <= max_px for l in lines):
             return lines
     return None
@@ -410,15 +463,18 @@ def cmd_render(a):
     segs, bad, sing, order = [], [], {}, []
     if a.karaoke and STYLE != 'outline':
         sys.exit('--karaoke needs --style outline')
+    if STYLE == 'outline' and any(EMOJI.search(w) for c in caps for w in c['words']):
+        sys.exit('emojis are drawn in the box style only')
     pdir = os.path.join(a.work, 'png'); os.makedirs(pdir, exist_ok=True)
-    for n, (k, f0, f1, s) in enumerate(frame_spans(merge_static(segments(caps, sh['cuts']), caps), fps)):
+    for n, (k, f0, f1, s, v) in enumerate(label_moves(frame_spans(merge_static(segments(caps, sh['cuts']), caps), fps), caps, pos, fps)):
         c = caps[k]; t0, t1 = f0 / fps, (f1 + 1) / fps
         key = f'cap{k}' if c['static'] else str(s)             # a hook keeps one spot for its whole length
         if key not in pos:
             sys.exit(f"positions.json has no '{key}' ({'static caption' if c['static'] else 'shot'} for '{' '.join(c['words'])}')")
-        v = pos[key]; full = isinstance(v, dict) and v.get('full_width'); yc = v['y'] if isinstance(v, dict) else v
+        v = pos[key] if v is None else v; full = isinstance(v, dict) and v.get('full_width'); yc = v['y'] if isinstance(v, dict) else v
         ok_zone = wide if full else safe
         zone = half_wide if full else half
+        set_size(v.get('size') if isinstance(v, dict) else None)
         WORD_GAP = 0; lines = layout(c, yc, zone)
         for gap in (12, 8, 4) if a.karaoke and lines else ():  # room for the word that grows, where the line allows it
             WORD_GAP = gap; wider = layout(c, yc, zone)
@@ -430,7 +486,8 @@ def cmd_render(a):
             bad.append(f"caption {k} '{' '.join(c['words'])}' does not fit centred at y={yc} (shot {s})"); continue
         p = os.path.join(pdir, f'c{n:03d}.png'); bw, bh = caption_png(lines, p)
         x, y = int(CX - bw / 2), int(yc - bh / 2)
-        if x < 0 or y < 0 or not ok_zone[y:y + bh, x:x + bw].all():
+        ink = np.array(Image.open(p))[..., 3] > 0
+        if x < 0 or y < 0 or ok_zone[y:y + bh, x:x + bw].shape != ink.shape or not ok_zone[y:y + bh, x:x + bw][ink].all():
             bad.append(f"caption {k} '{' '.join(lines)}' in shot {s} at ({x},{y},{bw}x{bh})"); continue
         segs.append((p, x, y, t0, t1, f0, f1))
         if a.karaoke and c.get('sung'):

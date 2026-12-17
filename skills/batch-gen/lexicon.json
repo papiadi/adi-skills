@@ -1,0 +1,169 @@
+{
+ "_about": "Words and elements already settled in past batches. Each entry: the words that trigger it, the established look in words, the names of the Elements to tag (find each id with elements_search; ids never go in this file, it is shared publicly), and where it was settled. Add an entry whenever Adi approves a new recurring look.",
+ "filter": {
+  "triggers": [
+   "filter",
+   "filters",
+   "cartridge"
+  ],
+  "look": "Catit: a flat round disc filter in a spoked holder under the green top. Mogobaba: a white rectangular carbon filter with two square grid windows. Used filter: grey-black, wet, furred with hair (B403 prop-used-filter).",
+  "elements": [
+   "b405-mogobaba-parts",
+   "catit-flower-fountain-exploded-parts",
+   "catit-flower-fountain-top-underside"
+  ],
+  "source": "asset-generation/CONTEXT.md, Facts for prompt writing; B403 ideas.md; B405"
+ },
+ "pump": {
+  "triggers": [
+   "pump",
+   "impeller",
+   "motor"
+  ],
+  "look": "Catit: a small black box pump with a grey slotted grille, alone on the floor of the white base; behind the cover a white four-blade impeller. Mogobaba: a small white box pump with a cord.",
+  "elements": [
+   "b405-mogobaba-parts",
+   "catit-flower-fountain-pump",
+   "catit-flower-fountain-pump-impeller",
+   "catit-flower-fountain-pump-parts"
+  ],
+  "source": "asset-generation/CONTEXT.md; reference/products/catit-flower-fountain/references.md; B405"
+ },
+ "catit": {
+  "triggers": [
+   "catit",
+   "flower",
+   "plastic",
+   "lime"
+  ],
+  "look": "The lime Catit Flower Fountain: green flower top over a white base.",
+  "elements": [
+   "catit-flower-fountain"
+  ],
+  "source": "reference/products/catit-flower-fountain/references.md"
+ },
+ "mogobaba": {
+  "triggers": [
+   "mogobaba",
+   "steel",
+   "stainless"
+  ],
+  "look": "Compact square brushed-steel tank, about as wide as an adult's head, one hand and forearm can cradle it; flower-shaped spout. Never a big flat tray.",
+  "elements": [
+   "b405-mogobaba-parts"
+  ],
+  "source": "asset-generation/CONTEXT.md; B403 prop-steel-fountain; B405"
+ },
+ "loop": {
+  "triggers": [
+   "loop",
+   "round",
+   "circle",
+   "cycle",
+   "again"
+  ],
+  "look": "THE LOOP SIGN (B410 recut, approved): one bold red circular arrow, flat, thick outline, a closed ring with a single arrowhead, floating just above the fountain at the fountain's size. First drawn on 'Down the pump and round again' (b4-V2.1); the cat chalks it at the chalkboard on the chorus (b7-V2); it snaps and falls apart on 'one that doesn't loop' (b29-V2). The prompter rule: if a model garbles it, lay it on in the edit.",
+  "elements": [],
+  "source": "B410/recut_clips.json b4-V2.1, b7-V2, b8-V2, b16-V2, b17-V2, b29-V2; prompter/prompter.md"
+ },
+ "chalkboard": {
+  "triggers": [
+   "chalk",
+   "slate",
+   "board",
+   "lie",
+   "lies",
+   "teach"
+  ],
+  "look": "The three lies on a board: the box opens and Lie 1, 2, 3 unfold (b2-V2); each Lie card flips to its other side when tapped (b3-V2.1, b11-V2.1). Words go on in the edit.",
+  "elements": [],
+  "source": "B410/recut_clips.json b2-V2, b3-V2.1, b11-V2.1"
+ },
+ "litter": {
+  "triggers": [
+   "litter"
+  ],
+  "look": "The cat does her business in the tray, walks straight to the fountain and plays in the water; grey dots drop from her paws and ride the red loop round (b5-V2.1, b5-V2.2).",
+  "elements": [],
+  "source": "B410/recut_clips.json b5-V2.1, b5-V2.2"
+ },
+ "slime": {
+  "triggers": [
+   "slime",
+   "germ",
+   "germs",
+   "bacteria",
+   "film",
+   "biofilm"
+  ],
+  "look": "Pink slime (Serratia) on the pump and bowl; a time lapse where the pump is opened again and the slime is back (b9-V2); on steel a clock spins and slime spreads (b14-V2).",
+  "elements": [],
+  "source": "B410/recut_clips.json b9-V2, b14-V2; Catit references.md"
+ },
+ "sink": {
+  "triggers": [
+   "sink",
+   "faucet"
+  ],
+  "look": "The cat drinks from the tap at the kitchen sink, the fountain ignored behind her (B403 b18; B410 Hook 4).",
+  "elements": [],
+  "source": "B403 ideas.md b18; B410 prompts.md Hook 4"
+ },
+ "smell": {
+  "triggers": [
+   "smell",
+   "sniff",
+   "nose",
+   "scent"
+  ],
+  "look": "The cat's nose close up with many smell lines (b20-V2), then the human's small nose with a few faint smell lines (b21-V2); the fact card is added in the edit. She sniffs the water and pulls her head back (b19-V2).",
+  "elements": [],
+  "source": "B410/recut_clips.json b19-V2, b20-V2, b21-V2"
+ },
+ "kidney": {
+  "triggers": [
+   "kidney",
+   "kidneys",
+   "uti",
+   "utis",
+   "bladder"
+  ],
+  "look": "Side view of the cat: the same bacteria climb from the bladder to the kidneys (b24b-V2); five cats in a row, four turn grey (b25-V2).",
+  "elements": [],
+  "source": "B410/recut_clips.json b24b-V2, b25-V2"
+ },
+ "receipt": {
+  "triggers": [
+   "receipt",
+   "dollars",
+   "cost",
+   "thousand"
+  ],
+  "look": "The long receipt (B403 b35); a pile of used filters taller than the cat (B403 b36).",
+  "elements": [],
+  "source": "B403 prompts.md b35, b36"
+ },
+ "aquaone": {
+  "triggers": [
+   "aquaone",
+   "tanks",
+   "sealed",
+   "tank"
+  ],
+  "look": "The AquaOne from its render Elements, fresh water left, used water right; the red loop snaps and the AquaOne's straight-line sign takes its place (b29-V2); the used side closes off with a click (b33-V2). Cat-drinking shots pick from the eight angle Elements.",
+  "elements": [],
+  "source": "B410/recut_clips.json b29-V2, b33-V2; asset-generation/CONTEXT.md angle Elements"
+ },
+ "neighbour": {
+  "triggers": [
+   "neighbour",
+   "neighbor",
+   "tom",
+   "ellis",
+   "biscuit"
+  ],
+  "look": "The neighbour's scruffy orange tabby squeezes in through the window (B403 b38), drinks while the cat glares (b39).",
+  "elements": [],
+  "source": "B403 prompts.md b38, b39"
+ }
+}
